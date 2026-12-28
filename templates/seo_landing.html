@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titulo }} — Kábita</title>
+<meta name="description" content="{{ descripcion[:160] }}">
+<link rel="canonical" href="{{ canonico }}">
+{% if not indexable %}<meta name="robots" content="noindex, follow">{% endif %}
+{% for esq in esquemas %}{{ esq | safe }}
+{% endfor %}
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #faf8f4; color: #1c1917; }
+  .seo-envol { max-width: 980px; margin: 0 auto; padding: 16px; }
+  .seo-miga { font-size: .8rem; color: #78716c; margin-bottom: 10px; }
+  .seo-miga a { color: #a07d3a; text-decoration: none; }
+  h1 { font-size: 1.5rem; margin: 6px 0 2px; }
+  .seo-sub { color: #78716c; font-size: .9rem; margin-bottom: 4px; }
+  .seo-resumen { background: #fff; border: 1px solid #e7e5e4; border-radius: 12px; padding: 10px 14px; font-size: .88rem; margin: 12px 0; }
+  .seo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .seo-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: box-shadow .15s; }
+  .seo-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.09); }
+  .seo-card .cuerpo { padding: 10px 12px; }
+  .seo-card h3 { margin: 0 0 4px; font-size: .98rem; }
+  .seo-card .zona { font-size: .78rem; color: #78716c; }
+  .seo-card .precio { color: #a07d3a; font-weight: 700; font-size: .88rem; margin-top: 4px; }
+  .seo-enlaces { margin: 18px 0; }
+  .seo-enlaces h2 { font-size: 1.05rem; }
+  .seo-pill-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seo-pill-lista a { background: #fff; border: 1px solid #e7e5e4; border-radius: 999px; padding: 7px 14px; font-size: .84rem; text-decoration: none; color: #1c1917; }
+  .seo-pill-lista a small { color: #a07d3a; margin-left: 4px; }
+  .seo-faq { margin: 18px 0; }
+  .seo-faq details { background: #fff; border: 1px solid #e7e5e4; border-radius: 10px; margin-bottom: 8px; padding: 10px 14px; }
+  .seo-faq summary { font-weight: 600; cursor: pointer; font-size: .92rem; }
+  .seo-faq p { font-size: .88rem; color: #44403c; }
+  .seo-volver { margin-top: 22px; }
+  .seo-volver a { color: #a07d3a; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="seo-envol">
+  <nav class="seo-miga">
+    <a href="/">Inicio</a> › <a href="/cr">Costa Rica</a> › {{ titulo }}
+  </nav>
+  <h1>{{ titulo }}</h1>
+  {% if subtitulo %}<div class="seo-sub">{{ subtitulo }}</div>{% endif %}
+  <p style="font-size:.92rem;color:#44403c">{{ descripcion }}</p>
+
+  {% if resumen %}
+  <div class="seo-resumen">
+    Precios por noche desde <strong>₡{{ '{:,}'.format(resumen['min']).replace(',', '.') }}</strong>
+    hasta <strong>₡{{ '{:,}'.format(resumen['max']).replace(',', '.') }}</strong>
+    — {{ total }} alojamiento{{ 's' if total != 1 }} con reservación directa.
+  </div>
+  {% endif %}
+
+  <div class="seo-grid">
+    {% for p in propiedades[:60] %}
+    <a class="seo-card" href="{{ url_prop(p) }}">
+      <div class="cuerpo">
+        <h3>{{ p['nombre'] }}</h3>
+        <div class="zona">{{ p['tipo'] or 'Estancia' }} · {{ p['canton'] or p['provincia'] }}</div>
+        {% if p['precio_crc'] %}<div class="precio">₡{{ '{:,}'.format(p['precio_crc']).replace(',', '.') }} / noche</div>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% if enlaces %}
+  <section class="seo-enlaces">
+    <h2>Explorar más</h2>
+    <div class="seo-pill-lista">
+      {% for e in enlaces %}
+      <a href="{{ e['url'] }}">{{ e['nombre'] }}{% if e.get('detalle') %}<small>{{ e['detalle'] }}</small>{% endif %}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if faqs %}
+  <section class="seo-faq">
+    <h2 style="font-size:1.05rem">Preguntas frecuentes</h2>
+    {% for pregunta, respuesta in faqs %}
+    <details><summary>{{ pregunta }}</summary><p>{{ respuesta }}</p></details>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <div class="seo-volver"><a href="/">← Volver a Kábita</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diccionario — Kábita</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/static/favicon-144.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/favicon-192.png">
+  <link rel="shortcut icon" href="/static/favicon.ico">
+  <link rel="apple-touch-icon" href="/static/favicon-192.png">
+<style>
+  :root { --crema: #faf6ef; --tinta: #2c2418; --verde: #2e7d5b; --dorado: #b8860b; --borde: #e2d9c8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: var(--crema); color: var(--tinta); padding: 16px; max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 12px 0 4px; }
+  .sub { color: #6b5f4c; font-size: 0.88rem; margin-bottom: 18px; }
+  .tarjeta { background: #fffdf7; border: 1px solid var(--borde); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(60,40,10,0.06); }
+  input { width: 100%; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 10px; font-size: 1rem; background: #fff; color: var(--tinta); }
+  input:focus { outline: 2px solid var(--verde); outline-offset: -1px; }
+  button { padding: 11px 20px; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-verde { background: var(--verde); color: #fff; }
+  .btn-dorado { background: var(--dorado); color: #fff; }
+  .fila { display: flex; gap: 10px; margin-top: 10px; }
+  .resultado { margin-top: 14px; padding: 14px; border-radius: 10px; font-size: 1rem; display: none; }
+  .existe { background: #e8f5ec; border: 1px solid #bfe3cc; }
+  .noexiste { background: #fdf0e6; border: 1px solid #f0d9bb; }
+  .trad { font-size: 1.3rem; font-weight: 700; color: var(--verde); }
+  .fuente { font-size: 0.78rem; color: #8a7c64; margin-top: 4px; }
+  .aviso { font-size: 0.8rem; color: #8a7c64; margin-top: 10px; }
+  a { color: var(--verde); }
+  .volver { display: inline-block; margin-bottom: 8px; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="volver" href="/">← volver atrás</a>
+<h1>📖 Diccionario del traductor</h1>
+<p class="sub">Consultá si una palabra existe y agregá las que falten — se integran al instante al traductor del sitio.</p>
+
+<div class="tarjeta">
+  <label for="buscarPalabra"><b>Consultar palabra</b></label>
+  <div class="fila">
+    <input type="text" id="buscarPalabra" placeholder="Escribí la palabra en español — ej: tuanis" onkeydown="if(event.key==='Enter')consultar()">
+    <button class="btn-verde" onclick="consultar()">Buscar</button>
+  </div>
+  <div id="resultado" class="resultado"></div>
+  <p class="aviso" id="contador"></p>
+</div>
+
+{% if es_super %}
+<div class="tarjeta">
+  <label><b>Agregar palabra nueva</b> <span style="font-weight:400;color:#8a7c64">(solo superusuarios)</span></label>
+  <div class="fila">
+    <input type="text" id="nuevaEs" placeholder="en español — ej: chineado">
+  </div>
+  <div class="fila">
+    <input type="text" id="nuevaEn" placeholder="en inglés — ej: pampered" onkeydown="if(event.key==='Enter')agregar()">
+    <button class="btn-dorado" onclick="agregar()">Agregar</button>
+  </div>
+  <div id="resultadoAgregar" class="resultado"></div>
+</div>
+{% endif %}
+
+<script>
+async function consultar() {
+  const palabra = document.getElementById('buscarPalabra').value.trim();
+  if (!palabra) return;
+  const r = await fetch('/api/diccionario/consultar?palabra=' + encodeURIComponent(palabra));
+  const d = await r.json();
+  const caja = document.getElementById('resultado');
+  caja.style.display = 'block';
+  document.getElementById('contador').textContent = d.total_diccionario
+    ? 'El diccionario tiene ' + d.total_diccionario.toLocaleString('es-CR') + ' palabras.'
+    : '';
+  if (!d.ok) { caja.className = 'resultado noexiste'; caja.innerHTML = 'Error: ' + (d.error || 'desconocido'); return; }
+  if (d.existe) {
+    caja.className = 'resultado existe';
+    caja.innerHTML = '<div>La palabra <b>' + palabra + '</b> existe:</div>' +
+      '<div class="trad">' + d.traduccion + '</div>' +
+      '<div class="fuente">fuente: ' + d.fuente + '</div>' +
+      (d.alias ? '<div style="margin-top:8px;font-size:0.85rem"><b>formas alias:</b> ' +
+        Object.entries(d.alias).map(([p, t]) => p + ' → ' + t).join(' · ') + '</div>' : '');
+  } else {
+    caja.className = 'resultado noexiste';
+    caja.innerHTML = 'La palabra <b>' + palabra + '</b> no está en el diccionario todavía.' +
+      {% if es_super %}'<br>Podés agregarla en el formulario de abajo.'{% else %}''{% endif %};
+  }
+}
+
+{% if es_super %}
+async function agregar() {
+  const espanol = document.getElementById('nuevaEs').value.trim();
+  const ingles = document.getElementById('nuevaEn').value.trim();
+  const caja = document.getElementById('resultadoAgregar');
+  if (!espanol || !ingles) { caja.style.display = 'block'; caja.className = 'resultado noexiste'; caja.textContent = 'Escribí las dos: la española y la inglesa.'; return; }
+  const r = await fetch('/api/diccionario/agregar', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ espanol, ingles })
+  });
+  const d = await r.json();
+  caja.style.display = 'block';
+  if (d.ok) {
+    caja.className = 'resultado existe';
+    caja.innerHTML = 'Agregada: <b>' + d.palabra + '</b> → <span class="trad">' + d.traduccion + '</span><div class="fuente">total palabras propias: ' + d.total_propias + ' — el traductor la usa de inmediato</div>';
+    document.getElementById('nuevaEs').value = '';
+    document.getElementById('nuevaEn').value = '';
+  } else {
+    caja.className = 'resultado noexiste';
+    caja.textContent = 'Error: ' + (d.error || 'desconocido');
+  }
+}
+{% endif %}
+</script>
+</body>
+</html>

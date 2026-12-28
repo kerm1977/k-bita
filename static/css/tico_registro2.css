@@ -1,0 +1,144 @@
+/* modal doble confirmacion para mover el pin */
+.modal-mover-pin {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(20, 14, 8, 0.55); backdrop-filter: blur(3px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-mover-card {
+  background: var(--bg-surface, #fff); border-radius: 18px; padding: 24px;
+  max-width: 380px; width: 100%; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+.modal-mover-card h3 { font-family: var(--font-serif, Georgia, serif); font-size: 1.25rem; margin: 0 0 8px; color: var(--cafe, #7a5230); }
+.modal-mover-card p { font-size: 0.87rem; color: var(--text-secondary, #777); margin: 0 0 18px; line-height: 1.5; }
+.modal-mover-acciones { display: flex; flex-direction: column; gap: 9px; }
+.modal-mover-acciones button {
+  padding: 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; border: none; font-family: inherit;
+}
+#btnMoverSi { background: var(--cafe, #7a5230); color: #fff; }
+#btnMoverSi.segunda { background: #a03e2e; animation: pulsoSi 1s infinite; }
+@keyframes pulsoSi { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+#btnMoverNo { background: var(--surface, #f2ebe1); color: var(--text-primary, #444); border: 1px solid var(--borde, #e5d9c8) !important; }
+
+/* horario dia por dia */
+.dia-horario {
+  display: grid; grid-template-columns: 110px 110px 1fr; align-items: center; gap: 12px;
+  padding: 9px 14px; margin-bottom: 7px;
+  background: var(--surface, #faf6f1); border: 1px solid var(--borde, #e5d9c8); border-radius: 12px;
+}
+.dia-horario.dia-cerrado { opacity: 0.55; background: transparent; }
+.dia-flag-cerrado { display: none; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: rgba(170,51,51,0.12); color: #a33; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; vertical-align: 1px; }
+.dia-horario.dia-cerrado .dia-flag-cerrado { display: inline-block; }
+/* aire entre las pestañas de disponibilidad y el configurador de dias — pc y movil (orden 2026-12-20) */
+#notaHorario { margin-top: 18px !important; margin-bottom: 12px !important; padding-top: 14px; border-top: 1px dashed var(--borde, #e5d9c8); }
+#horarioSemana { margin-top: 4px; }
+.dia-nombre { font-weight: 700; font-size: 0.9rem; }
+.dia-toggle { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 0.82rem; color: var(--text-secondary, #888); }
+.dia-toggle input { width: 17px; height: 17px; accent-color: var(--cafe, #7a5230); cursor: pointer; }
+.dia-horas { display: flex; align-items: center; gap: 8px; }
+.dia-horas input[type=time] {
+  padding: 7px 9px; border: 1px solid var(--borde, #e5d9c8); border-radius: 9px;
+  font-size: 0.88rem; background: var(--bg, #fff); color: inherit; font-family: inherit;
+}
+.dia-sep { font-size: 0.8rem; color: var(--text-secondary, #999); }
+@media (max-width: 640px) {
+  .dia-horario { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 10px 12px; }
+  .dia-nombre { grid-column: 1; grid-row: 1; }
+  .dia-toggle { grid-column: 2; grid-row: 1; justify-self: end; }
+  .dia-horas { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  .dia-horas input[type=time] { flex: 1; max-width: 130px; }
+}
+
+@media (max-width: 380px) {
+  .dia-horas { flex-wrap: wrap; }
+  .dia-horas input[type=time] { max-width: none; }
+  .dia-horas input[name^="apertura"] { flex: 1 1 100%; }
+  .dia-sep { display: none; }
+  .dia-horas input[name^="cierre"] { flex: 1 1 100%; margin-top: 6px; }
+}
+
+/* centrar titulos movil — encabezados de seccion dentro de su card */
+@media (max-width: 640px) {
+  .registro-seccion h2 { text-align: center; width: 100%; }
+  .seccion-nota { text-align: center; display: block; }
+  .grupo-titulo { text-align: center; display: block; width: 100%; }
+}
+
+/* grilla dos columnas pc — tarjetas lado a lado sobre 1250px */
+@media (min-width: 1250px) {
+  .registro-wrap { max-width: 1120px; }
+  #formRegistro { display: block; columns: 2; column-gap: 22px; }
+  #formRegistro .registro-seccion { margin-bottom: 22px; break-inside: avoid; display: inline-block; width: 100%; box-sizing: border-box; }
+  #formRegistro .registro-acciones { grid-column: 1 / -1; }
+}
+
+/* fechas especiales personalizadas */
+.esp-fila { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.esp-fila input[type=date], .esp-fila select, .esp-fila input[type=text] {
+  padding: 9px 10px; border: 1px solid var(--linea-suave, #d8cfc0); border-radius: 9px;
+  font-family: inherit; font-size: 0.88rem; background: var(--blanco-calido, #fffdf9); color: var(--tinta, #3d3429);
+}
+.esp-fila input[type=text] { flex: 1; min-width: 120px; }
+.esp-fila button {
+  padding: 9px 16px; border: none; border-radius: 9px; cursor: pointer;
+  background: var(--verde-bosque, #5b7553); color: #fff; font-weight: 600; font-size: 0.88rem;
+}
+.lista-especiales { list-style: none; margin: 10px 0 0; padding: 0; }
+.lista-especiales li {
+  padding: 8px 12px; margin-bottom: 6px; border-radius: 9px; font-size: 0.88rem;
+  background: rgba(212, 160, 32, 0.12); border: 1px solid rgba(212, 160, 32, 0.4); color: var(--tinta, #3d3429);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.esp-quitar { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #a33; padding: 0 4px; }
+
+/* aviso amarillo — visible en tarjetas y modal un dia antes */
+.aviso-especial {
+  margin: 10px 0 4px; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+  background: rgba(212, 160, 32, 0.16); border: 1px solid rgba(212, 160, 32, 0.55); color: #8a6a10;
+}
+.aviso-card { margin: 8px 0 0; font-size: 0.82rem; padding: 8px 12px; }
+
+/* tipo de alojamiento — una columna en movil para que no se aplaste */
+@media (max-width: 640px) {
+  .tipo-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tipo-card { padding: 10px 10px; font-size: 0.82rem; }
+}
+@media (max-width: 380px) {
+  .tipo-grid { grid-template-columns: 1fr; }
+}
+
+/* indispensable arriba del titulo — orden explicita 2026-12-19 */
+#seccionCuenta h2 { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#seccionCuenta h2 .marca-indispensable { order: -1; margin-left: 0; }
+
+/* tarjetas ajustadas en pantallas pequenas — que nada se salga ni se aplaste (orden 2026-12-19) */
+@media (max-width: 560px) {
+  .registro-wrap { padding: 22px 10px 60px; }
+  .registro-seccion { padding: 46px 14px 20px; border-radius: 14px; }
+  .registro-seccion h2 { font-size: 1.12rem; }
+  .barraColapsoTodo button { padding: 7px 14px; font-size: 0.8rem; }
+}
+@media (max-width: 380px) {
+  .registro-wrap { padding-left: 6px; padding-right: 6px; }
+  .registro-seccion { padding: 44px 10px 16px; }
+}
+
+/* todos los titulos de las tarjetas a la izquierda — orden explicita 2026-12-19 */
+.registro-seccion h2 { text-align: left !important; width: 100%; }
+#seccionCuenta h2 { align-items: flex-start; }
+.h2-colapsable-todo { justify-content: flex-start; }
+
+/* paso 10 — bloques de alojamiento independientes con trigger no aplica (orden 2026-12-20) */
+.bloque-alojamiento { border: 1px solid var(--borde, #e5d9c8); border-radius: 14px; padding: 12px 14px; margin: 12px 0; background: var(--surface, #faf6f1); }
+.bloque-aloj-titulo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.bloque-aloj-titulo .grupo-titulo { margin: 0; }
+.trigger-noaplica { border: 1.5px solid var(--borde, #d8c9b4); background: var(--bg-card, #fff); color: var(--text-secondary, #8a7c68); font-weight: 700; border-radius: 999px; padding: 5px 14px; cursor: pointer; font-family: inherit; font-size: 0.78rem; }
+.trigger-noaplica.trigger-activo { border-color: rgba(74,122,61,0.5); color: #4a7a3d; }
+/* no aplica colapsa el bloque entero — solo queda el titulo con el boton (orden 2026-12-20) */
+.bloque-apagado .bloque-aloj-cuerpo { display: none; }
+.bloque-apagado { background: transparent; border-style: dashed; }
+
+/* condiciones de camping/glamping — el mismo aire de las amenidades (orden 2026-12-20) */
+#bloqueCamping .checks-grid, #bloqueGlamping .checks-grid { margin-top: 10px; margin-bottom: 10px; gap: 10px; }
+#bloqueCamping .grupo-titulo, #bloqueGlamping .grupo-titulo { margin-top: 14px; display: block; }
+#bloqueCamping .check-card, #bloqueGlamping .check-card { padding: 10px 14px; }

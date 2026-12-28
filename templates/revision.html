@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/static/favicon-144.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/favicon-192.png">
+  <link rel="shortcut icon" href="/static/favicon.ico">
+  <link rel="apple-touch-icon" href="/static/favicon-192.png">
+  <title>Verificación de comercio — Kábita</title>
+  <link rel="stylesheet" href="{{ PAQUETE_REVISION_CSS }}" />
+  <style>
+    .revision-wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px;}
+    .revision-tarjeta{background:var(--surface,#fff);border-radius:20px;box-shadow:0 4px 24px rgba(20,12,4,0.09);padding:22px;margin-bottom:18px;border:1px solid rgba(160,125,58,0.14);}
+    .revision-titulo{font-size:1.25rem;font-weight:800;color:var(--text-primary,#2c2418);margin:0 0 4px;}
+    .revision-sub{font-size:0.85rem;color:var(--text-secondary,#8a7c68);margin-bottom:14px;}
+    .dato-fila{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(160,125,58,0.2);font-size:0.92rem;align-items:baseline;flex-wrap:wrap;}
+    .dato-fila strong{min-width:130px;color:var(--text-secondary,#8a7c68);font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.04em;}
+    .dato-fila a{color:#7a5230;font-weight:700;}
+    #mapaRevision{height:230px;border-radius:14px;overflow:hidden;margin-top:10px;}
+    .mensaje-editar{width:100%;min-height:130px;padding:13px;border-radius:12px;border:1.5px solid rgba(122,82,48,0.3);font-family:inherit;font-size:0.92rem;resize:vertical;box-sizing:border-box;background:var(--surface,#fff);color:var(--text-primary,#2c2418);}
+    .fila-botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+    .btn-rev{padding:11px 18px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:0.88rem;}
+    .btn-copiar{background:rgba(160,125,58,0.12);color:#6b5320;border:1.5px solid rgba(160,125,58,0.4);}
+    .btn-guardar-msg{background:#7a5230;color:#fff;}
+    .btn-verificar-grande{width:100%;padding:16px;font-size:1.05rem;background:#2d6a3f;color:#fff;border-radius:16px;}
+    .btn-quitar-verif{background:#a03c30;color:#fff;}
+    .aviso-rev{font-size:0.84rem;margin-top:8px;font-weight:700;min-height:1.2em;}
+    .tri-modal{position:fixed;inset:0;background:rgba(20,12,4,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:18px;}
+    .tri-caja{background:var(--surface,#fff);border-radius:20px;padding:24px;max-width:430px;width:100%;box-shadow:0 12px 44px rgba(20,12,4,0.35);}
+    .tri-caja h3{margin:0 0 8px;font-size:1.05rem;color:var(--text-primary,#2c2418);}
+    .tri-caja p{font-size:0.9rem;color:var(--text-secondary,#8a7c68);line-height:1.5;}
+    .tri-pasos{display:flex;gap:6px;margin:10px 0 14px;}
+    .tri-paso{flex:1;height:5px;border-radius:99px;background:rgba(160,125,58,0.18);}
+    .tri-paso.hecho{background:#2d6a3f;}
+    .registro-tabla{width:100%;border-collapse:collapse;font-size:0.83rem;margin-top:10px;}
+    .registro-tabla th{text-align:left;padding:7px 8px;color:var(--text-secondary,#8a7c68);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;border-bottom:2px solid rgba(160,125,58,0.25);}
+    .registro-tabla td{padding:7px 8px;border-bottom:1px dashed rgba(160,125,58,0.15);}
+    .volver-perfil{display:inline-block;margin-bottom:14px;color:#7a5230;font-weight:700;text-decoration:none;font-size:0.9rem;}
+  </style>
+</head>
+<body>
+  <div class="revision-wrap">
+    <a href="/perfil" class="volver-perfil">&larr; Volver a estancias registradas</a>
+    <div class="revision-tarjeta">
+      <h1 class="revision-titulo">Verificación del comercio</h1>
+      <p class="revision-sub" id="resumenEstancia">Cargando…</p>
+      <div id="datosAnfitrion"></div>
+      <div id="mapaRevision"></div>
+    </div>
+    <div class="revision-tarjeta">
+      <h1 class="revision-titulo" style="font-size:1.05rem;">Mensaje de contacto al anfitrión</h1>
+      <p class="revision-sub">Editable — copialo y envialo por WhatsApp, mensajería o correo. El nombre entre llaves se reemplaza solo.</p>
+      <textarea id="mensajeContacto" class="mensaje-editar"></textarea>
+      <div class="fila-botones">
+        <button type="button" class="btn-rev btn-copiar" id="btnCopiarMensaje">Copiar mensaje</button>
+        <button type="button" class="btn-rev btn-guardar-msg" id="btnGuardarContacto">Guardar como predeterminado</button>
+      </div>
+      <div class="aviso-rev" id="avisoContacto"></div>
+    </div>
+    <div class="revision-tarjeta">
+      <h1 class="revision-titulo" style="font-size:1.05rem;">Mensaje público del escudo verde</h1>
+      <p class="revision-sub">El que se abre cuando alguien toca el escudito verde en la tarjeta del home.</p>
+      <textarea id="mensajeEscudo" class="mensaje-editar"></textarea>
+      <div class="fila-botones">
+        <button type="button" class="btn-rev btn-guardar-msg" id="btnGuardarEscudo">Guardar como predeterminado</button>
+      </div>
+      <div class="aviso-rev" id="avisoEscudo"></div>
+    </div>
+    <div class="revision-tarjeta">
+      <div id="zonaVerificar"></div>
+    </div>
+    <div class="revision-tarjeta">
+      <h1 class="revision-titulo" style="font-size:1.05rem;">Registro de verificaciones</h1>
+      <p class="revision-sub">Inmutable — se puede exportar e importar como respaldo, jamás editar.</p>
+      <div class="fila-botones" style="margin-top:0;">
+        <button type="button" class="btn-rev btn-copiar" id="btnExportarRegistro">Exportar JSON</button>
+        <button type="button" class="btn-rev btn-copiar" id="btnImportarRegistro">Importar JSON</button>
+        <input type="file" id="archivoImportar" accept=".json,application/json" style="display:none;">
+      </div>
+      <div id="tablaRegistro"></div>
+    </div>
+  </div>
+  <script>window.REVISION_ID = {{ id_estancia }};</script>
+  <script src="{{ PAQUETE_REVISION_JS }}"></script>
+</body>
+</html>

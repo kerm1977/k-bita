@@ -1,0 +1,137 @@
+
+    .date-cell + .date-cell {
+      border-left: 1px solid var(--border-subtle);
+      padding-left: 10px;
+    }
+
+    .date-input {
+      border: none;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      outline: none;
+      width: 100%;
+    }
+
+    html.dark .date-input::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+    }
+
+    /* Guest Popover Trigger & Dropdown */
+    .guest-trigger {
+      text-align: left;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .guest-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 290px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-elevated);
+      z-index: 50;
+      display: none;
+    }
+
+    .guest-popover.open {
+      display: block;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stepper-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .stepper-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .stepper-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .step-val {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .popover-done {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px;
+      border-radius: 10px;
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .search-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 24px;
+      min-height: 56px;
+      border-radius: 12px;
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .search-cta:hover {
+      background-color: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+

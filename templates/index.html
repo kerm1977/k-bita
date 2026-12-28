@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/static/favicon-144.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/favicon-192.png">
+  <link rel="shortcut icon" href="/static/favicon.ico">
+  <link rel="apple-touch-icon" href="/static/favicon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+  <link rel="manifest" href="/static/pwa/manifest.json" />
+  <meta name="theme-color" content="#7a5230" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kábita" />
+  <title>Kábita · Costa Rica</title>
+  <link rel="stylesheet" href="{{ PAQUETE_HOME_CSS }}" />
+</head>
+<body>
+{% include 'partials/hero.html' %}
+<!-- anuncio principal — imagen grande con contenido, editable por superusuarios (orden 2026-12-14) -->
+<section id="anuncioPrincipal" class="anuncio-principal" style="display:none;" role="button" tabindex="0" aria-label="Ver anuncio completo"></section>
+{% include 'partials/listados.html' %}
+{% include 'partials/modal.html' %}
+{% include 'partials/footer.html' %}
+<script src="{{ PAQUETE_HOME_JS }}"></script>
+</body>
+</html>

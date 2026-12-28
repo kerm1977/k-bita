@@ -1,0 +1,347 @@
+.comentario-item {
+  background: var(--bg-card, #fff); border: 1px solid rgba(160,125,58,0.2);
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+}
+.comentario-estrellas { color: #d4af37; font-size: 1rem; letter-spacing: 2px; }
+.comentario-texto { font-size: 0.92rem; margin: 6px 0; line-height: 1.5; }
+.comentario-fecha { font-size: 0.72rem; color: var(--text-secondary, #999); }
+
+/* el corazon de favorito flota arriba del whatsapp — pila flotante a la derecha */
+.btn-favorito.btn-favorito-flotante {
+  position: fixed; bottom: 158px; right: 18px; z-index: 955;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--bg-card, #fff); border: 1.5px solid rgba(192,57,43,0.35);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(192,57,43,0.25); cursor: pointer; padding: 0;
+}
+.btn-favorito.btn-favorito-flotante:hover { transform: scale(1.1); }
+.btn-favorito.btn-favorito-flotante svg { width: 24px; height: 24px; }
+
+/* acordeon por clase — la seccion abierta muestra su cuerpo, las demas no */
+.colapsable-cuerpo { display: none; }
+.registro-seccion.colapsable-abierto .colapsable-cuerpo { display: block !important; }
+
+/* los controles del mapa mandan — ni los precios ni los iconos de los pines
+   les pasan por encima jamas (zoom, minimizar, pantalla completa, centro) */
+.maplibregl-ctrl-top-right,
+.maplibregl-ctrl-top-left,
+.maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-bottom-left {
+  z-index: 2000 !important;
+}
+/* solo el modal del pin (que nace dentro del mapa) puede cubrir los controles */
+.modal-pin-centrado { z-index: 3000 !important; }
+
+/* el footer del sitio se viste igual que el footer de los detalles —
+   cafe oscuro, esquinas superiores redondeadas y la frase de la tribu centrada */
+.site-footer {
+  background: linear-gradient(160deg, #2c2418, #3d3125) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-radius: 22px 22px 0 0 !important;
+  margin-top: 34px !important;
+  padding-bottom: 26px !important;
+}
+.site-footer .footer-titulo,
+.site-footer .footer-columna-titulo { color: #fff !important; }
+.site-footer .footer-sub,
+.site-footer .footer-nota,
+.site-footer .footer-lista li { color: rgba(255, 255, 255, 0.72) !important; }
+.site-footer .footer-pastilla {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.footer-tribu {
+  text-align: center !important;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 20px;
+}
+.footer-tribu .corazon-latiente {
+  display: inline-block;
+  color: #e74c3c;
+  animation: latidoCorazon 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* footer pegado al borde inferior del navegador — el hueco blanco murio para siempre.
+   cuando el contenido es corto el footer baja al borde; cuando es largo queda al final */
+html, body { min-height: 100vh; }
+body { display: flex; flex-direction: column; }
+body > main, body > .contenido-principal, body > .estancia-wrap { flex: 1 0 auto; }
+.site-footer { margin-top: auto !important; }
+/* el margen por defecto del navegador tampoco separa nada del borde */
+body { margin-bottom: 0 !important; }
+
+/* cerrar sesion vive en el pie del perfil — discreto, rojizo, fuera de la barra */
+.btn-cerrar-sesion {
+  margin-left: 14px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(192, 57, 43, 0.4);
+  background: rgba(192, 57, 43, 0.08);
+  color: #c0392b;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.btn-cerrar-sesion:hover { background: rgba(192, 57, 43, 0.16); }
+
+/* la pildora del perfil — icono redondo estilo boton de tema + nombre corto */
+.pill-perfil-redonda {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  padding: 4px 12px 4px 4px !important;
+  border-radius: 999px !important;
+}
+.perfil-icono-redondo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.28);
+  flex: none;
+}
+.perfil-icono-redondo svg { width: 15px; height: 15px; }
+.pill-perfil-redonda .perfil-texto {
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* icono del sitio a la izquierda del titulo — orden 2026-12-14 */
+/* el logo cubre toda la altura del bloque titulo+subtitulo y el espacio entre lineas es minimo — orden 2026-12-14 */
+.brand-fila { display: flex; align-items: stretch; justify-content: center; gap: 14px; }
+.brand-fila-logo { display: flex; align-items: center; justify-content: center; gap: 6px; }
+@media (min-width: 720px) {
+  .brand-fila-logo { justify-content: flex-start; }
+}
+.brand-textos { display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; }
+.brand-textos .brand-title { line-height: 1.05; }
+.brand-textos .brand-sub { margin-top: 1px; line-height: 1; }
+.brand-icono { height: calc((clamp(0.85rem, 3.4vw, 1.45rem) * 1.05 + clamp(0.5rem, 1.1vw, 0.66rem) + 2px) * 0.9); width: auto; object-fit: contain; flex: none; align-self: center; }
+@media (max-width: 640px) { .brand-fila { gap: 9px; }  }
+
+/* anuncios de la plataforma — orden 2026-12-14 */
+/* banner principal en el home */
+.anuncio-principal { max-width: 1100px; margin: 18px auto 4px; padding: 0 16px; cursor: pointer; }
+.anuncio-principal-inner { display: flex; gap: 18px; align-items: stretch; background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle, #e3d9c8); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-soft, 0 2px 12px rgba(0,0,0,0.07)); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.anuncio-principal:hover .anuncio-principal-inner { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(0,0,0,0.12); }
+.anuncio-principal-imagen { flex: 0 0 42%; min-height: 210px; background-size: cover; background-position: center; }
+.anuncio-principal-texto { flex: 1; padding: 20px 22px 18px; display: flex; flex-direction: column; justify-content: center; }
+.anuncio-principal-titulo { font-family: var(--font-serif, 'Lora', serif); font-size: 1.45rem; font-weight: 600; margin: 0 0 6px; color: var(--text-primary, #33291f); }
+.anuncio-principal-fechas { margin: 0 0 8px; font-size: 0.86rem; font-weight: 700; color: var(--accent-primary, #7a5230); }
+.anuncio-principal-resumen { margin: 0 0 10px; font-size: 0.93rem; line-height: 1.5; color: var(--text-secondary, #8a7c68); }
+.anuncio-principal-ver { font-size: 0.88rem; font-weight: 700; color: var(--accent-primary, #7a5230); }
+@media (max-width: 640px) {
+  .anuncio-principal-inner { flex-direction: column; }
+  .anuncio-principal-imagen { flex: none; min-height: 170px; }
+}
+
+/* cinta desplazable bajo el buscador */
+.cinta-anuncios { margin-top: 12px; overflow: hidden; white-space: nowrap; background: rgba(160,125,58,0.09); border: 1px solid rgba(160,125,58,0.18); border-radius: 999px; padding: 8px 0; }
+.cinta-pista { display: inline-flex; will-change: transform; animation: cinta-mover 40s linear infinite; }
+.cinta-anuncios:hover .cinta-pista { animation-play-state: paused; }
+.cinta-corrida { font-size: 0.88rem; font-weight: 600; color: var(--accent-primary, #7a5230); padding-right: 0; }
+@keyframes cinta-mover {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* modal del anuncio principal — flota encima de toda la interfaz (orden 2026-12-14) */
+.anuncio-modal-velo { position: fixed; inset: 0; background: rgba(30,22,14,0.62); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(3px); }
+.anuncio-modal-caja { position: relative; background: var(--bg-surface, #fff); border-radius: 22px; max-width: 620px; width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: 0 18px 60px rgba(0,0,0,0.35); }
+.anuncio-modal-x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(0,0,0,0.55); color: #fff; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.anuncio-modal-x:hover { background: rgba(0,0,0,0.8); }
+.anuncio-modal-imagen { width: 100%; max-height: 320px; object-fit: cover; display: block; }
+.anuncio-modal-cuerpo { padding: 20px 24px 24px; }
+.anuncio-modal-titulo { font-family: var(--font-serif, 'Lora', serif); font-size: 1.5rem; font-weight: 600; margin: 0 0 8px; color: var(--text-primary, #33291f); }
+.anuncio-modal-fechas { margin: 0 0 12px; font-size: 0.88rem; font-weight: 700; color: var(--accent-primary, #7a5230); }
+.anuncio-modal-mensaje { font-size: 0.98rem; line-height: 1.6; color: var(--text-primary, #33291f); overflow-wrap: break-word; }
+.anuncio-modal-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.anuncio-modal-enlace { background: var(--accent-primary, #7a5230); color: #fff; text-decoration: none; border-radius: 11px; padding: 11px 20px; font-weight: 700; font-size: 0.92rem; }
+.anuncio-modal-pagina { border: 1px solid var(--accent-primary, #7a5230); color: var(--accent-primary, #7a5230); text-decoration: none; border-radius: 11px; padding: 11px 18px; font-weight: 600; font-size: 0.9rem; }
+.anuncio-modal-nomas { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 0.84rem; color: var(--text-secondary, #8a7c68); cursor: pointer; }
+
+/* formato del arte del anuncio — el marco recorta segun la razon elegida (orden 2026-12-14) */
+.anuncio-modal-imagenmarco { width: 100%; overflow: hidden; background: #1d150c; }
+.anuncio-modal-imagenmarco .anuncio-modal-imagen { width: 100%; height: 100%; object-fit: cover; max-height: none; }
+.anuncio-imagen-marco { width: 100%; overflow: hidden; background: #1d150c; }
+.anuncio-imagen-marco .anuncio-imagen-grande { width: 100%; height: 100%; object-fit: cover; max-height: none; }
+.anu-btn-grande { font-size: 1.05rem !important; padding: 15px 22px !important; font-weight: 700 !important; }
+
+/* interruptor deslizante del "no volver a mostrar" — orden 2026-12-14 */
+.anuncio-modal-nomas { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 0.84rem; color: var(--text-secondary, #8a7c68); cursor: pointer; user-select: none; }
+.anu-switch { position: relative; display: inline-block; width: 44px; height: 24px; flex: none; }
+.anu-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.anu-switch-pista { position: absolute; inset: 0; border-radius: 24px; background: rgba(138,124,104,0.4); transition: background 0.25s; cursor: pointer; }
+.anu-switch-bola { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.25); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.anu-switch input:checked + .anu-switch-pista { background: var(--accent-primary, #7a5230); }
+.anu-switch input:checked + .anu-switch-pista .anu-switch-bola { transform: translateX(20px); }
+.anuncio-modal-nomas:active .anu-switch-bola { width: 21px; }
+
+/* formulario de ingreso dentro del modal de reservacion — orden 2026-12-14 */
+.res-login-input { width: 100%; box-sizing: border-box; border: 1px solid rgba(138,124,104,0.35); border-radius: 10px; padding: 11px 13px; font-size: 0.92rem; font-family: inherit; background: var(--bg-surface, #fff); color: var(--text-primary, #33291f); margin-top: 4px; }
+.res-login-input:focus { outline: none; border-color: var(--accent-secondary, #a07d3a); box-shadow: 0 0 0 3px rgba(160,125,58,0.15); }
+.res-login-google { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; box-sizing: border-box; padding: 11px; margin: 8px 0 0; border: 1.5px solid rgba(0,0,0,0.14); border-radius: 11px; background: #fff; color: #3c4043; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+.res-login-google:hover { box-shadow: 0 4px 12px rgba(60,64,67,0.16); }
+
+/* dia amarillo — ocupacion parcial, todavia quedan espacios (orden 2026-12-14) */
+.res-dia.parcial { background: rgba(214, 170, 60, 0.3); color: #7a5c10; border-color: rgba(214, 170, 60, 0.55); }
+
+/* el elegido siempre gana sobre el amarillo parcial — orden 2026-12-14 */
+.res-dia.parcial.elegido, .res-dia.elegido { background: var(--accent-secondary, #a07d3a); color: #fff; border-color: var(--accent-secondary, #a07d3a); font-weight: 700; }
+.res-dia.parcial.en-rango, .res-dia.en-rango { background: rgba(160,125,58,0.35); }
+
+
+/* boton confirmar parpadeando tras aceptar el resumen inmediato (orden 2026-12-14) */
+@keyframes resParpadeo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(160, 125, 58, 0.75); transform: scale(1); }
+  50% { box-shadow: 0 0 0 12px rgba(160, 125, 58, 0); transform: scale(1.04); }
+}
+.res-boton-parpadeando { animation: resParpadeo 0.9s ease-in-out infinite; }
+
+
+/* candado de reserva sin sesion — marca de agua que bloquea toda el area (orden 2026-12-14) */
+.res-candado {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 247, 240, 0.78);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  border-radius: inherit;
+}
+.res-candado-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 18px;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1.5px solid rgba(160, 125, 58, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(60, 45, 20, 0.12);
+}
+.res-candado-txt {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary, #3d3125);
+}
+
+
+/* mis dias reservados — indicador naranja parpadeante para distinguirlos de los ajenos (orden 2026-12-14) */
+@keyframes resPulsoMio {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(230, 126, 34, 0.95), 0 0 0 0 rgba(230, 126, 34, 0.45); }
+  50% { box-shadow: 0 0 0 2px rgba(230, 126, 34, 0.95), 0 0 0 7px rgba(230, 126, 34, 0); }
+}
+.res-dia.mia {
+  background: rgba(230, 126, 34, 0.28) !important;
+  border-color: rgba(230, 126, 34, 0.9) !important;
+  color: #8a4d0f !important;
+  animation: resPulsoMio 1.4s ease-in-out infinite;
+  font-weight: 700;
+}
+.res-punto.mia-punto { animation: resPulsoMio 1.4s ease-in-out infinite; }
+
+
+/* saludo personalizado arriba del hero — hola fulanito te saluda el lugar (orden 2026-12-14) */
+.est-saludo {
+  margin: 0 auto 10px;
+  padding: 10px 18px;
+  max-width: 720px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-primary, #3d3125);
+  background: rgba(160, 125, 58, 0.1);
+  border: 1px solid rgba(160, 125, 58, 0.3);
+  border-radius: 999px;
+}
+.est-saludo strong { color: var(--accent-secondary, #a07d3a); }
+
+
+/* la frase tribu se toca — manita de clic y sin seleccion de texto (orden 2026-12-14) */
+.footer-tribu, #estFooterTribu, [id$="FooterTribu"] {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* saludo mas grande y con efecto de entrada — la persona nota que la saludan (orden 2026-12-14) */
+@keyframes estSaludoEntra {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.94); }
+  55% { opacity: 1; transform: translateY(2px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes estSaludoBrillo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(160, 125, 58, 0); }
+  50% { box-shadow: 0 0 22px 4px rgba(160, 125, 58, 0.35); }
+}
+.est-saludo {
+  font-size: 1.15rem;
+  padding: 14px 24px;
+  margin-bottom: 14px;
+  font-weight: 500;
+  animation: estSaludoEntra 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) both, estSaludoBrillo 2.2s ease-in-out 0.7s 2;
+  box-shadow: 0 4px 16px rgba(60, 45, 20, 0.1);
+}
+.est-saludo strong { font-size: 1.2rem; }
+@media (max-width: 640px) {
+  .est-saludo { font-size: 1.02rem; padding: 12px 16px; }
+  .est-saludo strong { font-size: 1.08rem; }
+}
+
+
+/* ============================================================================
+   BLINDAJE CSS — ORDEN DIRECTA DE KENNETH 2026-12-14
+   Estos estilos sostienen comportamientos protegidos — no se tocan:
+   .res-candado (bloqueo sin sesion), .res-boton-parpadeando (pulso del boton
+   confirmar), .res-dia.mia / resPulsoMio (anillo naranja de mis reservas),
+   .res-dia.parcial (amarillo de ocupacion parcial), .est-saludo y sus
+   animaciones, la manita de la frase tribu, el switch de anuncios (.anu-switch)
+   ============================================================================ */
+
+
+/* mini editor de instrucciones adicionales — mismo look que los textarea del tema (orden 2026-12-14) */
+.mini-editor {
+  width: 100%;
+  border: 1.5px solid rgba(122, 82, 48, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card, #fff);
+}
+.mini-editor-barra {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  background: rgba(160, 125, 58, 0.08);
+  border-bottom: 1px solid rgba(122, 82, 48, 0.18);
+}
+.mini-editor-barra button {
+  border: 1px solid rgba(122, 82, 48, 0.25);
+  background: var(--bg-card, #fff);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--text-primary, #3d3125);
+}
+
+/* la frase de la tribu sube — margen inferior para que ningun boton flotante la tape (orden literal 2026-12-22) */
+.footer-tribu { margin-bottom: 64px; }

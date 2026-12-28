@@ -1,0 +1,31 @@
+/* panel de superusuario — sobrio y claro */
+.panel-wrap { max-width: 640px; margin: 0 auto; padding: 32px 18px 60px; font-family: inherit; }
+.panel-cabeza { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.panel-cabeza h1 { font-size: 1.5rem; color: var(--text-primary, #3d3429); margin: 0; }
+.panel-volver { font-size: 0.85rem; color: var(--accent-primary, #7a5230); text-decoration: none; font-weight: 600; }
+.panel-card { background: var(--bg-surface, #fffdf9); border: 1px solid var(--border-subtle, #e5d9c8); border-radius: 16px; padding: 24px; }
+.panel-card h2 { margin: 0 0 6px; font-size: 1.1rem; color: var(--text-primary, #3d3429); }
+.panel-nota { font-size: 0.85rem; color: var(--text-secondary, #8a7c68); margin: 0 0 16px; line-height: 1.5; }
+.panel-fila { display: flex; align-items: center; gap: 8px; }
+.panel-colon { font-weight: 700; color: var(--text-primary, #3d3429); font-size: 1.05rem; }
+.panel-fila input { flex: 1; max-width: 180px; padding: 10px 12px; border: 1px solid var(--border-subtle, #e5d9c8); border-radius: 10px; font-size: 1rem; background: var(--bg-elevated, #fff); color: var(--text-primary, #3d3429); }
+.panel-fila button { padding: 10px 20px; border: none; border-radius: 10px; background: var(--accent-primary, #7a5230); color: #fff; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+.panel-fila button:disabled { opacity: 0.6; cursor: wait; }
+.panel-actual { margin: 14px 0 0; font-size: 0.88rem; color: var(--text-secondary, #8a7c68); }
+.panel-actual strong { color: var(--accent-primary, #7a5230); }
+.panel-feedback { margin-top: 12px; font-size: 0.85rem; min-height: 1.2em; }
+.panel-feedback.exito { color: #4a7a3d; }
+.panel-feedback.error { color: #a33; }
+
+/* equipo de administracion */
+.panel-sub { margin: 4px 0 0; font-size: 0.82rem; color: var(--text-secondary, #8a7c68); }
+.panel-subtitulo { margin: 20px 0 4px; font-size: 0.95rem; color: var(--text-primary, #3d3429); }
+.panel-equipo { list-style: none; margin: 8px 0 4px; padding: 0; }
+.panel-equipo li { padding: 10px 12px; margin-bottom: 6px; border-radius: 10px; font-size: 0.9rem; background: var(--surface, #f6f0e7); border: 1px solid var(--border-subtle, #e5d9c8); color: var(--text-primary, #3d3429); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.panel-equipo .panel-cargando { background: none; border: none; color: var(--text-secondary, #8a7c68); }
+.panel-insignia { margin-left: auto; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 20px; background: var(--border-subtle, #e5d9c8); color: var(--text-secondary, #8a7c68); }
+.panel-insignia.super { background: var(--accent-primary, #7a5230); color: #fff; }
+.panel-fila-admin { flex-wrap: wrap; }
+.panel-fila-admin input { flex: 1; min-width: 150px; padding: 10px 12px; border: 1px solid var(--border-subtle, #e5d9c8); border-radius: 10px; font-size: 0.92rem; background: var(--bg-elevated, #fff); color: var(--text-primary, #3d3429); }
+.panel-card { margin-bottom: 20px; }
+body { background: var(--bg-primary, #f3ede3); color: var(--text-primary, #3d3429); }

@@ -1,0 +1,352 @@
+#manitaAsistente {
+  position: fixed; z-index: 1300; pointer-events: none;
+  width: 44px; height: 44px;
+  animation: manitaApunta 0.7s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+}
+@keyframes manitaApunta {
+  0%, 100% { transform: translate(0, 0) rotate(-15deg); }
+  50% { transform: translate(7px, 5px) rotate(-15deg); }
+}
+
+/* el tooltip por encima de TODO — incluido el chat */
+.asis-tooltip { z-index: 1400 !important; }
+
+/* durante el tour el chat no estorba */
+body.tour-activo #chatBurbuja, body.tour-activo .chat-burbuja,
+body.tour-activo #btnChat { opacity: 0.25; pointer-events: none; transition: opacity 0.3s; }
+
+/* X redonda del tooltip — mismo degradado dorado del boton siguiente */
+.asis-cerrar {
+  position: absolute; top: -10px; right: -10px; width: 28px; height: 28px;
+  border-radius: 50%; border: none; cursor: pointer; color: #fff; font-weight: 700;
+  font-size: 0.85rem; line-height: 1; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #d4af37, #a07d3a);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.asis-cerrar:hover { transform: scale(1.12); }
+
+/* numerito de cada tarjeta del registro — circulito dorado arriba a la derecha */
+.registro-seccion { position: relative; }
+.num-paso {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #d4af37, #a07d3a); color: #fff;
+  font-weight: 800; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(122, 82, 48, 0.35);
+  pointer-events: none;
+}
+
+/* seccion colapsable — promociones */
+.h2-colapsable { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 8px; }
+.h2-colapsable .marca-opcional { font-size: 0.72rem; font-weight: 600; color: #999; text-transform: none; letter-spacing: 0; }
+.chevron-colapso { display: inline-block; transition: transform 0.25s; font-size: 0.8rem; color: #a07d3a; margin-left: auto; }
+.h2-colapsable.abierto .chevron-colapso { transform: rotate(90deg); }
+
+/* acciones de la estancia — estadisticas arriba, reporte centrado abajo, con aire */
+.acciones-estancia {
+  display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 18px;
+  margin: 26px auto 10px; width: 100%;
+}
+.acciones-estancia .btn-favorito { flex: none; }
+.acciones-estancia .btn-reportar { margin: 0 auto; display: flex; align-items: center; gap: 6px; }
+.acciones-estancia .btn-estadisticas { margin: 0 auto; }
+
+/* aviso flotante del tema — jamas un alert nativo */
+.aviso-flotante-tema {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--bg-card, #fff); border: 1.5px solid rgba(160,60,48,0.5);
+  color: #a03c30; padding: 12px 20px; border-radius: 12px; z-index: 1600;
+  font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  opacity: 0; transition: opacity 0.3s, transform 0.3s; max-width: min(420px, 90vw); text-align: center;
+}
+.aviso-flotante-tema.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* corazon de favoritos — flotante arriba a la derecha del detalle */
+.btn-favorito {
+  width: 46px; height: 46px; border-radius: 50%; flex: none;
+  background: var(--bg-card, #fff); border: 1.5px solid rgba(160,125,58,0.4);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: #a07d3a; box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  transition: transform 0.18s;
+}
+.btn-favorito:hover { transform: scale(1.12); }
+.btn-favorito.guardado { border-color: rgba(192,57,43,0.5); }
+
+/* espacio final anti-chat — la fila de acciones siempre sube completa */
+body:has(.acciones-estancia) main, body:has(.acciones-estancia) .estancia-detalle {
+  padding-bottom: 160px !important;
+}
+
+/* margen-anti-chat-global — el espacio final lleva el MISMO color del footer,
+   dinamicamente: si el tema cambia el color, el espacio lo sigue solo */
+body::after { content: none; display: none; }
+
+/* color por tipo de alojamiento — el mismo del pin del mapa, en pestañas y tarjetas */
+
+/* Hotel */
+.cat-tab[data-category="Hotel"] { border-color: #4a708666; color: #4a7086; }
+.cat-tab[data-category="Hotel"] svg { stroke: #4a7086; }
+.cat-tab[data-category="Hotel"].active, .cat-tab[data-category="Hotel"]:hover {
+  background: #4a7086; color: #fff; border-color: #4a7086;
+}
+.cat-tab[data-category="Hotel"].active svg, .cat-tab[data-category="Hotel"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Hotel"]) { border-color: #4a708655; }
+.tipo-card:has(input[value="Hotel"]) span { color: #4a7086; }
+.tipo-card:has(input[value="Hotel"]:checked) {
+  background: #4a7086; border-color: #4a7086;
+}
+.tipo-card:has(input[value="Hotel"]:checked) span { color: #fff; }
+
+
+/* Cabina */
+.cat-tab[data-category="Cabina"] { border-color: #8c4a3c66; color: #8c4a3c; }
+.cat-tab[data-category="Cabina"] svg { stroke: #8c4a3c; }
+.cat-tab[data-category="Cabina"].active, .cat-tab[data-category="Cabina"]:hover {
+  background: #8c4a3c; color: #fff; border-color: #8c4a3c;
+}
+.cat-tab[data-category="Cabina"].active svg, .cat-tab[data-category="Cabina"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Cabina"]) { border-color: #8c4a3c55; }
+.tipo-card:has(input[value="Cabina"]) span { color: #8c4a3c; }
+.tipo-card:has(input[value="Cabina"]:checked) {
+  background: #8c4a3c; border-color: #8c4a3c;
+}
+.tipo-card:has(input[value="Cabina"]:checked) span { color: #fff; }
+
+
+/* Cabaña / Chalé */
+.cat-tab[data-category="Cabaña / Chalé"] { border-color: #7a523066; color: #7a5230; }
+.cat-tab[data-category="Cabaña / Chalé"] svg { stroke: #7a5230; }
+.cat-tab[data-category="Cabaña / Chalé"].active, .cat-tab[data-category="Cabaña / Chalé"]:hover {
+  background: #7a5230; color: #fff; border-color: #7a5230;
+}
+.cat-tab[data-category="Cabaña / Chalé"].active svg, .cat-tab[data-category="Cabaña / Chalé"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Cabaña / Chalé"]) { border-color: #7a523055; }
+.tipo-card:has(input[value="Cabaña / Chalé"]) span { color: #7a5230; }
+.tipo-card:has(input[value="Cabaña / Chalé"]:checked) {
+  background: #7a5230; border-color: #7a5230;
+}
+.tipo-card:has(input[value="Cabaña / Chalé"]:checked) span { color: #fff; }
+
+
+/* Hostal */
+.cat-tab[data-category="Hostal"] { border-color: #a07d3a66; color: #a07d3a; }
+.cat-tab[data-category="Hostal"] svg { stroke: #a07d3a; }
+.cat-tab[data-category="Hostal"].active, .cat-tab[data-category="Hostal"]:hover {
+  background: #a07d3a; color: #fff; border-color: #a07d3a;
+}
+.cat-tab[data-category="Hostal"].active svg, .cat-tab[data-category="Hostal"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Hostal"]) { border-color: #a07d3a55; }
+.tipo-card:has(input[value="Hostal"]) span { color: #a07d3a; }
+.tipo-card:has(input[value="Hostal"]:checked) {
+  background: #a07d3a; border-color: #a07d3a;
+}
+.tipo-card:has(input[value="Hostal"]:checked) span { color: #fff; }
+
+
+/* Apartotel / Apartamento */
+.cat-tab[data-category="Apartotel / Apartamento"] { border-color: #3d6e8c66; color: #3d6e8c; }
+.cat-tab[data-category="Apartotel / Apartamento"] svg { stroke: #3d6e8c; }
+.cat-tab[data-category="Apartotel / Apartamento"].active, .cat-tab[data-category="Apartotel / Apartamento"]:hover {
+  background: #3d6e8c; color: #fff; border-color: #3d6e8c;
+}
+.cat-tab[data-category="Apartotel / Apartamento"].active svg, .cat-tab[data-category="Apartotel / Apartamento"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Apartotel / Apartamento"]) { border-color: #3d6e8c55; }
+.tipo-card:has(input[value="Apartotel / Apartamento"]) span { color: #3d6e8c; }
+.tipo-card:has(input[value="Apartotel / Apartamento"]:checked) {
+  background: #3d6e8c; border-color: #3d6e8c;
+}
+.tipo-card:has(input[value="Apartotel / Apartamento"]:checked) span { color: #fff; }
+
+
+/* Glamping */
+.cat-tab[data-category="Glamping"] { border-color: #5b755366; color: #5b7553; }
+.cat-tab[data-category="Glamping"] svg { stroke: #5b7553; }
+.cat-tab[data-category="Glamping"].active, .cat-tab[data-category="Glamping"]:hover {
+  background: #5b7553; color: #fff; border-color: #5b7553;
+}
+.cat-tab[data-category="Glamping"].active svg, .cat-tab[data-category="Glamping"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Glamping"]) { border-color: #5b755355; }
+.tipo-card:has(input[value="Glamping"]) span { color: #5b7553; }
+.tipo-card:has(input[value="Glamping"]:checked) {
+  background: #5b7553; border-color: #5b7553;
+}
+.tipo-card:has(input[value="Glamping"]:checked) span { color: #fff; }
+
+
+/* Zona de camping */
+.cat-tab[data-category="Zona de camping"] { border-color: #6d6a4f66; color: #6d6a4f; }
+.cat-tab[data-category="Zona de camping"] svg { stroke: #6d6a4f; }
+.cat-tab[data-category="Zona de camping"].active, .cat-tab[data-category="Zona de camping"]:hover {
+  background: #6d6a4f; color: #fff; border-color: #6d6a4f;
+}
+.cat-tab[data-category="Zona de camping"].active svg, .cat-tab[data-category="Zona de camping"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Zona de camping"]) { border-color: #6d6a4f55; }
+.tipo-card:has(input[value="Zona de camping"]) span { color: #6d6a4f; }
+.tipo-card:has(input[value="Zona de camping"]:checked) {
+  background: #6d6a4f; border-color: #6d6a4f;
+}
+.tipo-card:has(input[value="Zona de camping"]:checked) span { color: #fff; }
+
+
+/* Villa / Casa de vacaciones */
+.cat-tab[data-category="Villa / Casa de vacaciones"] { border-color: #8c5a8c66; color: #8c5a8c; }
+.cat-tab[data-category="Villa / Casa de vacaciones"] svg { stroke: #8c5a8c; }
+.cat-tab[data-category="Villa / Casa de vacaciones"].active, .cat-tab[data-category="Villa / Casa de vacaciones"]:hover {
+  background: #8c5a8c; color: #fff; border-color: #8c5a8c;
+}
+.cat-tab[data-category="Villa / Casa de vacaciones"].active svg, .cat-tab[data-category="Villa / Casa de vacaciones"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Villa / Casa de vacaciones"]) { border-color: #8c5a8c55; }
+.tipo-card:has(input[value="Villa / Casa de vacaciones"]) span { color: #8c5a8c; }
+.tipo-card:has(input[value="Villa / Casa de vacaciones"]:checked) {
+  background: #8c5a8c; border-color: #8c5a8c;
+}
+.tipo-card:has(input[value="Villa / Casa de vacaciones"]:checked) span { color: #fff; }
+
+
+/* Eco-lodge */
+.cat-tab[data-category="Eco-lodge"] { border-color: #3f7a6e66; color: #3f7a6e; }
+.cat-tab[data-category="Eco-lodge"] svg { stroke: #3f7a6e; }
+.cat-tab[data-category="Eco-lodge"].active, .cat-tab[data-category="Eco-lodge"]:hover {
+  background: #3f7a6e; color: #fff; border-color: #3f7a6e;
+}
+.cat-tab[data-category="Eco-lodge"].active svg, .cat-tab[data-category="Eco-lodge"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Eco-lodge"]) { border-color: #3f7a6e55; }
+.tipo-card:has(input[value="Eco-lodge"]) span { color: #3f7a6e; }
+.tipo-card:has(input[value="Eco-lodge"]:checked) {
+  background: #3f7a6e; border-color: #3f7a6e;
+}
+.tipo-card:has(input[value="Eco-lodge"]:checked) span { color: #fff; }
+
+
+/* Bed & Breakfast */
+.cat-tab[data-category="Bed & Breakfast"] { border-color: #b0693a66; color: #b0693a; }
+.cat-tab[data-category="Bed & Breakfast"] svg { stroke: #b0693a; }
+.cat-tab[data-category="Bed & Breakfast"].active, .cat-tab[data-category="Bed & Breakfast"]:hover {
+  background: #b0693a; color: #fff; border-color: #b0693a;
+}
+.cat-tab[data-category="Bed & Breakfast"].active svg, .cat-tab[data-category="Bed & Breakfast"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Bed & Breakfast"]) { border-color: #b0693a55; }
+.tipo-card:has(input[value="Bed & Breakfast"]) span { color: #b0693a; }
+.tipo-card:has(input[value="Bed & Breakfast"]:checked) {
+  background: #b0693a; border-color: #b0693a;
+}
+.tipo-card:has(input[value="Bed & Breakfast"]:checked) span { color: #fff; }
+
+
+/* Estancia económica */
+.cat-tab[data-category="Estancia económica"] { border-color: #3f7a6e66; color: #3f7a6e; }
+.cat-tab[data-category="Estancia económica"] svg { stroke: #3f7a6e; }
+.cat-tab[data-category="Estancia económica"].active, .cat-tab[data-category="Estancia económica"]:hover {
+  background: #3f7a6e; color: #fff; border-color: #3f7a6e;
+}
+.cat-tab[data-category="Estancia económica"].active svg, .cat-tab[data-category="Estancia económica"]:hover svg { stroke: #fff; }
+.tipo-card:has(input[value="Estancia económica"]) { border-color: #3f7a6e55; }
+.tipo-card:has(input[value="Estancia económica"]) span { color: #3f7a6e; }
+.tipo-card:has(input[value="Estancia económica"]:checked) {
+  background: #3f7a6e; border-color: #3f7a6e;
+}
+.tipo-card:has(input[value="Estancia económica"]:checked) span { color: #fff; }
+
+/* el popup de los pines por encima de TODO — iconos, precios y demas pines */
+.maplibregl-popup {
+  z-index: 1000 !important;
+}
+.maplibregl-popup-content {
+  box-shadow: 0 14px 40px rgba(30, 20, 10, 0.35) !important;
+}
+
+/* modal del pin — uno solo, centrado exacto vertical y horizontal dentro del mapa */
+.modal-pin-centrado {
+  position: absolute; inset: 0; z-index: 1100;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 14, 8, 0.28);
+  animation: modalPinIn 0.18s ease;
+}
+@keyframes modalPinIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-pin-carta {
+  position: relative; background: var(--bg-card, #fff);
+  border: 1.5px solid rgba(160,125,58,0.45); border-radius: 16px;
+  padding: 18px 16px 14px; width: min(280px, calc(100% - 48px));
+  box-shadow: 0 18px 50px rgba(30, 20, 10, 0.4);
+  animation: cartaPinIn 0.2s ease;
+}
+@keyframes cartaPinIn { from { transform: scale(0.92) translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-pin-x {
+  position: absolute; top: -10px; right: -10px; width: 28px; height: 28px;
+  border-radius: 50%; border: none; cursor: pointer; color: #fff; font-weight: 700;
+  background: linear-gradient(135deg, #d4af37, #a07d3a);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 2;
+}
+
+/* whatsapp flotante del comercio — arriba del chat, verde whatsapp */
+#btnWhatsAppFlotante {
+  position: fixed; bottom: 74px; right: 18px; z-index: 955;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25d366; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+  transition: transform 0.15s; text-decoration: none;
+}
+#btnWhatsAppFlotante:hover { transform: scale(1.1); }
+
+/* BLINDAJE 2026-12-18 — PROHIBIDO modificar el escudito ni su animacion */
+/* escudito de comercio verificado — verde parpadeante, solo si el superusuario lo confirmo */
+.escudito-verificado {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #2d8a4e; color: #fff; border: none; cursor: pointer;
+  padding: 0; animation: escudito-pulso 2s ease-in-out infinite;
+  box-shadow: 0 2px 8px rgba(45,138,78,0.45);
+}
+.escudito-verificado:hover { transform: scale(1.12); }
+@keyframes escudito-pulso {
+  0%, 100% { box-shadow: 0 2px 8px rgba(45,138,78,0.45); }
+  50% { box-shadow: 0 2px 14px rgba(45,138,78,0.9), 0 0 0 5px rgba(45,138,78,0.18); }
+}
+.escudito-detalle { width: 30px; height: 30px; vertical-align: middle; }
+
+/* boton de verificacion del superusuario en el perfil */
+.btn-verificar-super {
+  width: 100%; margin-top: 10px; padding: 10px; border-radius: 10px;
+  border: 2px dashed #2d8a4e; background: rgba(45,138,78,0.07);
+  color: #2d8a4e; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+  font-family: inherit;
+}
+.btn-verificar-super.ya-verificado {
+  border-style: solid; background: #2d8a4e; color: #fff;
+}
+.btn-verificar-super:hover { opacity: 0.85; }
+
+/* el escudito en las tarjetas — debajo de la imagen a la derecha, fuera de ella */
+
+/* el escudito en las tarjetas — justo debajo de la imagen, alineado a la derecha */
+/* BLINDAJE 2026-12-22 — POSICION DEL ESCUDITO SELLADA DE POR VIDA: esquina inferior
+   derecha ENCIMA de la foto de la tarjeta. PROHIBIDO moverlo, quitarlo del card-visual
+   o cambiar bottom/right — orden literal del dueno, no se vuelve a tocar jamas. */
+.escudito-tarjeta {
+  position: absolute; bottom: 8px; right: 8px; z-index: 7; display: flex;
+}
+
+/* compartir la invitacion a calificar — solo el anfitrion */
+.btn-compartir-calif {
+  display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 999px;
+  border: 2px solid #d4af37; background: rgba(212,175,55,0.08); color: #a07d3a;
+  font-weight: 800; font-size: 0.8rem; cursor: pointer; font-family: inherit;
+}
+.btn-compartir-calif:hover { background: rgba(212,175,55,0.18); }
+
+/* comentarios publicos de huespedes */
+.comentarios-publicos { max-width: 640px; margin: 18px auto; padding: 0 16px; }
+.comentarios-titulo { font-size: 1.05rem; color: var(--text-primary, #3d2c1e); margin-bottom: 10px; }
+
+/* modal de contacto para visitantes sin cuenta (orden 2026-12-21) */
+.chat-contacto-capa { position: absolute; inset: 0; background: rgba(20,14,8,0.5); display: flex; align-items: center; justify-content: center; z-index: 30; border-radius: inherit; padding: 14px; }
+.chat-contacto-modal { background: var(--bg-surface, #fff); border-radius: 15px; padding: 18px; width: 100%; max-width: 300px; box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+.chat-contacto-modal h3 { margin: 0 0 8px; font-size: 1rem; color: var(--accent-primary, #7a5230); font-family: 'Lora', Georgia, serif; }
+.chat-contacto-modal p { font-size: 0.82rem; color: var(--text-secondary, #8a7c68); margin: 0 0 10px; line-height: 1.45; }
+.chat-contacto-modal input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1.5px solid var(--border-subtle, #e5d9c8); border-radius: 10px; font-size: 0.88rem; font-family: inherit; margin-bottom: 8px; background: var(--bg-elevated, #fff); color: var(--text-primary, #3d3225); }
+.chat-contacto-error { color: #a03c30 !important; font-size: 0.78rem !important; }
+.chat-contacto-fila { display: flex; justify-content: flex-end; }
+.chat-contacto-fila .btn-primario { width: auto; padding: 8px 22px; font-size: 0.85rem; }

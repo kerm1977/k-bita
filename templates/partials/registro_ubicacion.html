@@ -1,0 +1,82 @@
+            <section class="registro-seccion">
+        <span class="num-paso" aria-hidden="true">4</span>
+        <h2>¿Dónde está?</h2>
+        <div class="campo-doble" style="margin-bottom:12px;">
+          <button type="button" id="btnModoEnlace" class="check-card modo-direccion" style="cursor:pointer; padding:12px; font-weight:600; text-align:center;">Agregar dirección por medio de enlace</button>
+          <button type="button" id="btnModoManual" class="check-card modo-direccion" style="cursor:pointer; border-style:dashed; padding:12px; font-weight:600; text-align:center;">Agregar la dirección manualmente</button>
+        </div>
+        <div class="campo" style="margin-bottom:12px;">
+          <button type="button" id="btnModoGps" class="check-card modo-direccion" style="width:100%; cursor:pointer; border-style:dashed; padding:12px; font-weight:600; text-align:center;">Ubicación actual — estoy en el local</button>
+        </div>
+
+        <div id="bloqueManual" style="display:none;">
+        <div class="guia-promo" style="margin-bottom:12px;">
+          <p>Con la dirección manual el mapa no adivina tu punto: en el paso siguiente, <strong>Ubicación exacta en el mapa</strong>, tocá el mapa con el dedo o el mouse y plantá el pin <strong>exactamente donde está tu estancia</strong> — ese punto es el que verán tus huéspedes para llegar. Podés acercar el mapa con zoom para que el pin caiga preciso.</p>
+        </div>
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="provincia">Provincia</label>
+            <select id="provincia" name="provincia">
+              <option value="">Elegí la provincia...</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="canton">Cantón</label>
+            <select id="canton" name="canton" required disabled>
+              <option value="">Primero la provincia...</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="direccion">Dirección exacta</label>
+          <input type="text" id="direccion" name="direccion" placeholder="Ej: 300m norte de la escuela, barrio Los Ángeles" maxlength="150">
+        </div>
+        </div>
+
+        <div id="bloqueEnlaces" style="display:none;">
+        <div class="guia-enlace" style="background:rgba(74,122,61,0.07); border:1.5px solid rgba(74,122,61,0.25); border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:0.85rem; line-height:1.55; color:var(--text-secondary,#8a7c68);">
+          <strong style="color:var(--accent-secondary,#a07d3a); display:block; margin-bottom:6px;">¿Cómo funciona la dirección por enlace?</strong>
+          <span style="display:block;">1. Abrí <strong>Google Maps</strong> o <strong>Waze</strong> en tu celular o computadora y buscá tu estancia.</span>
+          <span style="display:block;">2. Tocá <strong>compartir</strong> y copiá el enlace del lugar exacto.</span>
+          <span style="display:block;">3. Pegalo en el campo de abajo y tocá <strong>Cargar en el mapa</strong> — el pin cae solo en el punto exacto, sin que tengás que buscarlo a mano.</span>
+          <span style="display:block; margin-top:4px;">Si estás físicamente en el local, el botón <strong>Ubicación actual</strong> hace lo mismo con tu GPS.</span>
+        </div>
+        <div class="campo">
+          <label for="maps">Agregá enlace de Google Maps</label>
+          <input type="url" id="maps" name="maps" placeholder="https://maps.google.com/..." maxlength="300">
+        </div>
+        <div class="campo">
+          <label for="waze">Agregá enlace de Waze</label>
+          <input type="url" id="waze" name="waze" placeholder="https://waze.com/ul?ll=..." maxlength="300">
+        </div>
+        <div class="campo">
+          <button type="button" id="btnCargarEnlace" class="btn-reserve" style="width:100%; margin-bottom:10px; padding:11px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Cargar en el mapa</button>
+          <p class="nota-campo" style="margin-top:6px;">Pegá el enlace de Google Maps o Waze arriba y el pin cae solo en el mapa con el ícono de tu tipo de alojamiento.</p>
+        </div>
+        </div>
+
+        <div id="bloqueGps" style="display:none;">
+        <div class="guia-promo" style="margin-bottom:12px;">
+          <p>La vía más exacta si estás físicamente en tu estancia: tocá el botón y el pin cae <strong>exactamente donde estás parado</strong>, usando el GPS de tu celular o computadora. El navegador te pedirá permiso de ubicación — aceptalo. Verificá en el mapa del paso siguiente que el pin haya caído en el punto correcto.</p>
+        </div>
+        <div class="campo">
+          <button type="button" id="btnUbicacionActual" class="btn-whatsapp" style="width:100%; margin-bottom:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex:none"><path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg> Poner el pin donde estoy</button>
+        </div>
+        </div>
+      </section>
+
+<section class="registro-seccion">
+        <span class="num-paso" aria-hidden="true">5</span>
+        <h2>Ubicación exacta en el mapa</h2>
+        <p class="nota-campo">Elegí el tipo de pin y tocá el mapa — el pin toma el color de tu tipo de alojamiento.</p>
+        <div class="campo">
+          <div id="selectorPin" class="selector-pin"></div>
+          <div id="mapaRegistro" style="height: 280px; border-radius: 14px; border: 1px solid var(--border-subtle); z-index: 1;"></div>
+          <div id="leyendaPin" style="display:none; margin-top:8px; font-size:0.8rem; color: var(--accent-secondary); font-weight:600;"></div>
+          <p style="font-size:0.78rem; color: var(--text-secondary); margin-top:6px;">Elegí el tipo arriba y tocá el punto exacto del mapa — el pin toma el color de tu tipo de alojamiento.</p>
+        </div>
+        <div class="campo">
+          <label for="como_llegar">¿Cómo llegar? — indicaciones para tus huéspedes <small class="marca-opcional">(opcional)</small></label>
+          <textarea id="como_llegar" name="como_llegar" rows="3" placeholder="Desde San José tomá la ruta 27 hacia..."></textarea>
+        </div>
+      </section>

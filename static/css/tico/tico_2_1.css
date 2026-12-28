@@ -1,0 +1,134 @@
+
+    .card-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-rating svg {
+      color: var(--accent-primary);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      margin-bottom: 14px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .attr-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .attr-tag.sinpe {
+      background-color: var(--accent-secondary-soft);
+      border-color: rgba(62, 107, 72, 0.35);
+      color: var(--accent-secondary);
+    }
+
+    .card-footer {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-surface);
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-nightly {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .price-nightly span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .price-total {
+      font-size: 0.75rem;
+      color: var(--accent-secondary);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .details-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .property-card:hover .details-btn {
+      background-color: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 16px;
+      display: none;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+

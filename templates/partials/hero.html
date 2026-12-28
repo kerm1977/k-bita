@@ -1,0 +1,185 @@
+
+  <!-- ========================================================================
+       STICKY HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand brand-centrada">
+        <div style="width:100%;">
+          <div class="brand-fila brand-fila-logo"><img src="/static/logo_kabita.png" alt="Kábita" id="brandKabita" role="button" tabindex="0" title="¿Qué significa Kábita?" style="cursor:pointer;height:clamp(28px,3.4vw,36px);width:auto;display:inline-block;"><div class="brand-sub" style="display:inline-flex;align-items:center;margin-top:0;"><span style="margin:0 5px;color:var(--text-secondary,#8a7c68);font-weight:700;">—</span><svg class="bandera-cr" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="3.33" y="0" fill="#002B7F"/><rect width="30" height="3.33" y="3.33" fill="#fff"/><rect width="30" height="6.67" y="6.66" fill="#CE1126"/><rect width="30" height="3.33" y="13.33" fill="#fff"/><rect width="30" height="3.34" y="16.66" fill="#002B7F"/></svg> Costa Rica <svg class="bandera-cr" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="3.33" y="0" fill="#002B7F"/><rect width="30" height="3.33" y="3.33" fill="#fff"/><rect width="30" height="6.67" y="6.66" fill="#CE1126"/><rect width="30" height="3.33" y="13.33" fill="#fff"/><rect width="30" height="3.34" y="16.66" fill="#002B7F"/></svg></div></div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="currency-group" role="group" aria-label="Seleccionar moneda">
+          <button id="btnCRC" class="currency-opt active" type="button">₡ CRC</button>
+          <button id="btnUSD" class="currency-opt" type="button">$ USD</button>
+        </div>
+
+        <button id="themeToggle" class="control-btn btn-icono-solo" type="button" aria-label="Cambiar tema de color" title="Cambiar tema">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <span id="themeLabel" style="display:none;">Modo Oscuro</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO & AVIANCA-INSPIRED SEARCH CAPSULE
+       ======================================================================== -->
+  <section class="hero-section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:10px;">
+        <a href="/registro" class="btn-promo-hero">Promociónate gratis — publicá tu estancia hoy</a>
+      </div>
+      {% if not session.get('usuario') %}
+      <div class="hero-header" id="heroBienvenida" style="position:relative; display:none;">
+        <script>
+          /* antiparpadeo total (2026-12-21): el bloque nace oculto en el html y
+             este script — que corre antes de cualquier pintado — solo lo muestra
+             si el visitante no lo apago con el ojito. jamas hay flashazo */
+          try {
+            if (localStorage.getItem('kabita_bienvenida_oculta') !== '1') {
+              document.currentScript.parentElement.style.display = '';
+            }
+          } catch (e) {
+            document.currentScript.parentElement.style.display = '';
+          }
+        </script>
+        <div class="hero-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span>Hospitalidad Costarricense Verificada &bull; Trato Directo</span>
+        </div>
+        <h1 class="hero-title">Estancias auténticas y <em>accesibles</em> en toda Costa Rica</h1>
+        <p class="hero-desc">
+          Compare cabinas, hoteles de montaña y alojamientos locales con tarifas transparentes, acceso inclusivo Ley 7600 y pago vía SINPE Móvil.
+        </p>
+      </div>
+      {% endif %}
+
+      <div class="search-widget">
+        <!-- Category Tabs -->
+        <div class="category-tabs" role="tablist">
+          <button class="cat-tab active" data-category="all" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
+            </svg>
+            Todas las estancias
+          </button>
+          <button class="cat-tab" data-category="Hotel" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/><path d="M10 21v-3h4v3"/></svg>
+            Hotel
+          </button>
+          <button class="cat-tab" data-category="Cabina" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V10l9-7 9 7v11"/><path d="M9 21v-6h6v6"/><path d="M3 10h18"/></svg>
+            Cabina
+          </button>
+          <button class="cat-tab" data-category="Cabaña / Chalé" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V12l8-8 8 8v9"/><path d="M2 21h20"/><path d="M10 21v-5h4v5"/><path d="M12 4v4"/></svg>
+            Cabaña / Chalé
+          </button>
+          <button class="cat-tab" data-category="Hostal" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h4v8"/><path d="M13 21v-6h4v6"/></svg>
+            Hostal
+          </button>
+          <button class="cat-tab" data-category="Apartotel / Apartamento" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.25 12l8.954-8.955a1.125 1.125 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+            Apartotel / Apartamento
+          </button>
+          <button class="cat-tab" data-category="Glamping" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4L3 20h18L12 4zm0 5.5L8 20h8l-4-10.5z"/></svg>
+            Glamping
+          </button>
+          <button class="cat-tab" data-category="Camping" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4L2.5 20h19L12 4z"/><path d="M12 11l-3.5 9h7L12 11z"/><path d="M9 3.5c1.5-1 4.5-1 6 0"/></svg>
+            Camping
+          </button>
+          <button class="cat-tab" data-category="Villa / Casa de vacaciones" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><rect x="9" y="13" width="6" height="8"/><circle cx="17.5" cy="5" r="1.6"/></svg>
+            Villa / Casa de vacaciones
+          </button>
+          <button class="cat-tab" data-category="Eco-lodge" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 6H3l9-6zM5 9v11h14V9M10 20v-5h4v5"/></svg>
+            Eco-lodge
+          </button>
+          <button class="cat-tab" data-category="Bed & Breakfast" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="4.5"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/><path d="M12 4.5c-1 0-1.8.8-1.8 1.8"/></svg>
+            Bed & Breakfast
+          </button>
+          <button class="cat-tab" data-category="Estancia económica" type="button" role="tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5c0 3.5 6 1.5 6 5 0 1.4-1.3 2.5-3 2.5s-3-1.1-3-2.5"/></svg>
+            Estancia económica
+          </button>
+        </div>
+
+        <!-- Floating Search Capsule -->
+        <div class="search-capsule">
+          <div class="search-grid">
+            <!-- Destination -->
+            <div class="field-box">
+              <div class="field-header">
+                <label class="field-label" for="destinationSelect">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Destino / Zona
+                </label>
+              </div>
+              <button id="destinationSelect" class="field-select destino-boton" type="button">
+                <span id="destinoTexto">Todo Costa Rica</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </div>
+
+            <!-- Buscador en vivo — filtra mientras escribis, sin boton -->
+            <input id="liveSearch" class="live-search-input" type="search" autocomplete="off"
+              placeholder="Buscá estancias: Monteverde, pet friendly, ley 7600, sinpe, ₡19500…"
+              aria-label="Buscar estancias por cualquier criterio" />
+          </div>
+        </div>
+
+        <!-- cinta de anuncios — avisos cortos desplazables bajo el buscador (orden 2026-12-14) -->
+        <div id="cintaAnuncios" class="cinta-anuncios" style="display:none;" aria-label="Anuncios de la plataforma">
+          <div class="cinta-pista" id="cintaPista"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<script>
+// modal del significado de KÁBITA — al tocar el nombre en el logo (orden 2026-12-14)
+(function () {
+  function abrirKabita() {
+    if (document.getElementById('modalKabita')) return;
+    const capa = document.createElement('div');
+    capa.id = 'modalKabita';
+    capa.style.cssText = 'position:fixed; inset:0; z-index:4200; background:rgba(20,14,8,0.55); display:flex; align-items:center; justify-content:center; padding:20px;';
+    capa.innerHTML = '<div style="background:var(--bg-primary,#fffdf9); color:var(--text-primary,#3d3225); border-radius:20px; max-width:430px; width:100%; padding:26px 24px 20px; box-shadow:0 18px 60px rgba(0,0,0,0.35); position:relative; text-align:center;">' +
+      '<button type="button" id="modalKabitaX" style="position:absolute; top:10px; right:12px; border:none; background:none; font-size:1.3rem; cursor:pointer; color:var(--text-secondary,#8a7c68); line-height:1;">&times;</button>' +
+      '<div style="font-family:Ronda,Lora,serif; font-size:1.9rem; font-weight:800; color:var(--accent-primary,#7a5230); margin-bottom:2px;">Kábita</div>' +
+      '<div style="font-size:0.78rem; color:var(--text-secondary,#8a7c68); margin-bottom:14px;">6 letras — 3 sílabas</div>' +
+      '<div style="text-align:left; font-size:0.94rem; line-height:1.55;">' +
+      '<p style="margin:0 0 10px;"><strong>Significado:</strong> <strong>Ká</strong> (lugar/tierra en bribri) + <strong>habita</strong> (vivir/alojarse).</p>' +
+      '<p style="margin:0 0 10px;">Une la raíz indígena costarricense con el verbo habitar en una sola palabra con fuerza de marca global.</p>' +
+      '<p style="margin:0;">Mantenemos nuestra esencia costarricense y damos fuerza a la <strong>Tierra de Alojamientos</strong> — sin dependencias de empresas extranjeras.</p>' +
+      '</div></div>';
+    capa.addEventListener('click', function (e) { if (e.target === capa || e.target.id === 'modalKabitaX') capa.remove(); });
+    document.body.appendChild(capa);
+  }
+  function cablearKabita() {
+    const t = document.getElementById('brandKabita');
+    if (!t || t.dataset.kabitaLista) return;
+    t.dataset.kabitaLista = '1';
+    t.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); abrirKabita(); });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirKabita(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cablearKabita);
+  else cablearKabita();
+})();
+</script>

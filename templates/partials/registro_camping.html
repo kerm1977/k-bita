@@ -1,0 +1,41 @@
+      <section class="registro-seccion">
+        <span class="num-paso" aria-hidden="true">11</span>
+        <h2>Tiendas de campaña — zona de camping</h2>
+        <p class="seccion-nota">Las tiendas de campaña de tu zona de camping — si no aplica, tocá el botón y este bloque queda fuera.</p>
+
+        <div class="bloque-alojamiento" id="bloqueCamping">
+          <div class="bloque-aloj-titulo">
+            <span class="grupo-titulo">Tiendas de campaña — zona de camping</span>
+            <button type="button" class="trigger-noaplica" data-bloque="bloqueCamping">no aplica</button>
+          </div>
+          <div class="bloque-aloj-cuerpo">
+            <p class="seccion-nota">Cuántas tiendas de cada capacidad, con colchón o sin colchón.</p>
+            <div class="hab-grid">
+                            <label class="hab-item"><span>Tienda una persona — con colchón</span><input type="number" name="camping_1_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda una persona — sin colchón</span><input type="number" name="camping_1_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda dos personas — con colchón</span><input type="number" name="camping_2_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda dos personas — sin colchón</span><input type="number" name="camping_2_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda tres personas — con colchón</span><input type="number" name="camping_3_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda tres personas — sin colchón</span><input type="number" name="camping_3_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda cuatro personas — con colchón</span><input type="number" name="camping_4_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda cuatro personas — sin colchón</span><input type="number" name="camping_4_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda cinco personas — con colchón</span><input type="number" name="camping_5_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda cinco personas — sin colchón</span><input type="number" name="camping_5_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda seis personas — con colchón</span><input type="number" name="camping_6_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Tienda seis personas — sin colchón</span><input type="number" name="camping_6_sin" min="0" max="99" value="0"></label>
+            </div>
+            <div class="hab-personalizadas" data-zona="camping"></div>
+            <button type="button" class="btn-agregar-personalizada" data-zona="camping">+ Agregar otra opción — personalizá una tienda que el sistema no conoce</button>
+            <span class="grupo-titulo">Condiciones del camping <small class="marca-opcional">(podés marcar varias — pueden ser variadas)</small></span>
+            <div class="checks-grid">
+              <label class="check-card"><input type="checkbox" name="camping_techo" value="bajo_techo"> Bajo techo</label>
+              <label class="check-card"><input type="checkbox" name="camping_techo" value="aire_libre"> Al aire libre</label>
+            </div>
+            <div class="checks-grid">
+              <label class="check-card"><input type="checkbox" name="camping_electricidad" value="si"> Con electricidad cercana</label>
+              <label class="check-card"><input type="checkbox" name="camping_electricidad" value="no"> Sin electricidad</label>
+            </div>
+          </div>
+        </div>
+
+      </section>

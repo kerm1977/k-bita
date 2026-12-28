@@ -1,0 +1,6 @@
+proyectos/web/cabinasymas/.env
+build/
+nucleo.db-wal
+usuarios.db-wal
+proyectos/web/cabinasymas/_clave_sesion
+_clave_sesion

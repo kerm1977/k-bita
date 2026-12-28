@@ -1,0 +1,100 @@
+<!-- ==========================================================================
+     TU CUENTA DE ANFITRIÓN — se crea de una vez con la estancia, sin rodeos
+     ======================================================================== -->
+<section class="registro-seccion" id="seccionCuenta" style="display:none;">
+        <span class="num-paso" aria-hidden="true">1</span>
+  <h2>Tu cuenta de anfitrión <span class="marca-indispensable">indispensable</span></h2>
+  <p class="nota-cuenta">Sin trámites aparte — al publicar tu estancia tu cuenta queda creada y verificada de una vez. Si ya tenés cuenta, <a href="#" id="enlaceLoginInline">ingresá acá</a> y esta sección desaparece.</p>
+  <div id="loginInline" style="display:none;">
+    <div class="campo-doble">
+      <div class="campo">
+        <label for="li_correo">Correo electrónico</label>
+        <input type="email" id="li_correo" autocomplete="email" placeholder="tu@correo.com" maxlength="120">
+      </div>
+      <div class="campo">
+        <label for="li_password">Contraseña</label>
+        <input type="password" id="li_password" autocomplete="current-password" placeholder="tu contraseña" maxlength="60">
+      </div>
+    </div>
+    <div class="campo" style="display:flex; flex-direction:row; gap:10px; align-items:center;">
+      <button type="button" id="btnLoginInline" class="btn-reserve" style="padding:11px 22px; width:auto;">Ingresar</button>
+      <a href="#" id="volverCrearCuenta" style="font-size:0.8rem; color:var(--text-secondary);">← volver a crear la cuenta</a>
+    </div>
+    <p id="loginInlineAviso" class="nota-campo" style="min-height:1em;"></p>
+  </div>
+  <div class="campo-doble">
+    <div class="campo">
+      <label for="cta_nombre">Nombre completo *</label>
+      <input type="text" id="cta_nombre" name="cta_nombre" autocomplete="name" placeholder="Como querés que te saluden" maxlength="80">
+    </div>
+    <div class="campo">
+      <label for="cta_correo">Correo electrónico *</label>
+      <input type="email" id="cta_correo" name="cta_correo" autocomplete="email" placeholder="tu@correo.com" maxlength="120">
+    </div>
+  </div>
+  <div class="campo-doble">
+    <div class="campo">
+      <label for="cta_telefono">Teléfono personal *</label>
+      <input type="tel" id="cta_telefono" name="cta_telefono" inputmode="numeric" autocomplete="tel" placeholder="8888-8888" maxlength="14">
+      <p class="nota-campo">Puede ser el mismo del comercio — es para recuperar tu cuenta.</p>
+    </div>
+    <div class="campo">
+      <label for="cta_pin">PIN de seguridad *</label>
+      <input type="text" id="cta_pin" name="cta_pin" maxlength="6" placeholder="6 letras o números" autocomplete="off">
+      <p class="nota-campo">Tu llave maestra — con él recuperás la cuenta aunque olvidés la contraseña.</p>
+      <label for="cta_pin2" style="margin-top:10px; display:block;">Verificar PIN de seguridad *</label>
+      <input type="text" id="cta_pin2" name="cta_pin2" maxlength="6" placeholder="Escribilo igualito" autocomplete="off">
+    </div>
+  </div>
+  <div class="campo-doble">
+    <div class="campo">
+      <label for="cta_password">Contraseña *</label>
+      <div class="campo-clave">
+        <input type="password" id="cta_password" name="cta_password" autocomplete="new-password" placeholder="Mínimo 4 caracteres" maxlength="60">
+        <button type="button" class="ojo-clave" data-objetivo="cta_password" aria-label="ver contraseña">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="cta_password2">Verificar contraseña *</label>
+      <div class="campo-clave">
+        <input type="password" id="cta_password2" name="cta_password2" autocomplete="new-password" placeholder="Escribila igualita" maxlength="60">
+        <button type="button" class="ojo-clave" data-objetivo="cta_password2" aria-label="ver contraseña">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- orden 2026-12-14: ojitos de ver contrasena en la cuenta de anfitrion — mismo sistema de la pagina de cuenta -->
+<style>
+  .campo-clave { position: relative; }
+  .campo-clave input { padding-right: 46px; width: 100%; }
+  .ojo-clave {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    color: var(--text-secondary, #8a7c68);
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+  }
+  .ojo-clave:hover { color: var(--accent-secondary, #a07d3a); background: rgba(160,125,58,0.08); }
+</style>
+<script>
+(function () {
+  document.querySelectorAll('#seccionCuenta .ojo-clave').forEach(function (ojo) {
+    ojo.addEventListener('click', function () {
+      const campo = document.getElementById(ojo.dataset.objetivo);
+      campo.type = campo.type === 'password' ? 'text' : 'password';
+      ojo.style.color = campo.type === 'text' ? 'var(--accent-secondary, #a07d3a)' : '';
+    });
+  });
+})();
+</script>

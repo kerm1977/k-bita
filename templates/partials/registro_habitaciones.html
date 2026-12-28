@@ -1,0 +1,34 @@
+      <section class="registro-seccion">
+        <span class="num-paso" aria-hidden="true">10</span>
+        <h2>Habitaciones y camas</h2>
+        <p class="seccion-nota">Las habitaciones de tu estancia — si no tenés habitaciones porque tu alojamiento es camping o glamping, tocá "no aplica" y este bloque queda fuera.</p>
+
+        <div class="bloque-alojamiento" id="bloqueHabitaciones">
+          <div class="bloque-aloj-titulo">
+            <span class="grupo-titulo">Habitaciones y camas</span>
+            <button type="button" class="trigger-noaplica" data-bloque="bloqueHabitaciones">no aplica</button>
+          </div>
+          <div class="bloque-aloj-cuerpo">
+            <p class="seccion-nota">Indicá cuántas habitaciones tenés de cada capacidad — poné 0 si no aplica.</p>
+            <div class="hab-grid">
+              <label class="hab-item"><span>Single (1 persona)</span><input type="number" name="hab_single" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Doble (2 personas)</span><input type="number" name="hab_doble" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Triple (3 personas)</span><input type="number" name="hab_triple" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Cuádruple (4 personas)</span><input type="number" name="hab_cuadruple" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Quíntuple (5 personas)</span><input type="number" name="hab_quintuple" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Séxtuple (6 personas)</span><input type="number" name="hab_sextuple" min="0" max="99" value="0"></label>
+            </div>
+            <div class="hab-personalizadas" data-zona="hab"></div>
+            <button type="button" class="btn-agregar-personalizada" data-zona="hab">+ Agregar otra opción — personalizá una habitación o espacio que el sistema no conoce</button>
+            <div id="capacidadCalculada" style="margin-top:10px; padding:10px 14px; border-radius:12px; background:rgba(160,125,58,0.08); border:1px solid rgba(160,125,58,0.3); font-size:0.88rem; font-weight:700; color:var(--text-primary,#2c2418); display:none;"></div>
+            <span class="grupo-titulo">Tipo de camas</span>
+            <div class="checks-grid">
+              <label class="check-card"><input type="checkbox" name="camas" value="individuales"> Camas individuales</label>
+              <label class="check-card"><input type="checkbox" name="camas" value="matrimoniales"> Camas matrimoniales</label>
+              <label class="check-card"><input type="checkbox" name="camas" value="camarotes"> Camarotes (literas)</label>
+              <label class="check-card"><input type="checkbox" name="camas" value="sofacamas"> Sofá cama</label>
+            </div>
+          </div>
+        </div>
+
+      </section>

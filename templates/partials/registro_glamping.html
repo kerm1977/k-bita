@@ -1,0 +1,36 @@
+      <section class="registro-seccion">
+        <span class="num-paso" aria-hidden="true">12</span>
+        <h2>Glamping</h2>
+        <p class="seccion-nota">Los glampings de tu estancia — si no aplica, tocá el botón y este bloque queda fuera.</p>
+
+        <div class="bloque-alojamiento" id="bloqueGlamping">
+          <div class="bloque-aloj-titulo">
+            <span class="grupo-titulo">Glampings</span>
+            <button type="button" class="trigger-noaplica" data-bloque="bloqueGlamping">no aplica</button>
+          </div>
+          <div class="bloque-aloj-cuerpo">
+            <p class="seccion-nota">Cuántos glampings de cada capacidad, con colchón o sin colchón.</p>
+            <div class="hab-grid">
+                            <label class="hab-item"><span>Glamping una persona — con colchón</span><input type="number" name="glamping_1_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping una persona — sin colchón</span><input type="number" name="glamping_1_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping dos personas — con colchón</span><input type="number" name="glamping_2_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping dos personas — sin colchón</span><input type="number" name="glamping_2_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping tres personas — con colchón</span><input type="number" name="glamping_3_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping tres personas — sin colchón</span><input type="number" name="glamping_3_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping cuatro personas — con colchón</span><input type="number" name="glamping_4_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping cuatro personas — sin colchón</span><input type="number" name="glamping_4_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping cinco personas — con colchón</span><input type="number" name="glamping_5_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping cinco personas — sin colchón</span><input type="number" name="glamping_5_sin" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping seis personas — con colchón</span><input type="number" name="glamping_6_con" min="0" max="99" value="0"></label>
+              <label class="hab-item"><span>Glamping seis personas — sin colchón</span><input type="number" name="glamping_6_sin" min="0" max="99" value="0"></label>
+            </div>
+            <div class="hab-personalizadas" data-zona="glamping"></div>
+            <button type="button" class="btn-agregar-personalizada" data-zona="glamping">+ Agregar otra opción — personalizá una glamping que el sistema no conoce</button>
+            <span class="grupo-titulo">Condiciones del glamping <small class="marca-opcional">(podés marcar varias)</small></span>
+            <div class="checks-grid">
+              <label class="check-card"><input type="checkbox" name="glamping_electricidad" value="si"> Con electricidad cercana</label>
+              <label class="check-card"><input type="checkbox" name="glamping_electricidad" value="no"> Sin electricidad</label>
+            </div>
+          </div>
+        </div>
+      </section>

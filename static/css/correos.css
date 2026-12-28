@@ -1,0 +1,107 @@
+/* bandeja interna de kabita — apariencia gmail (orden 2026-12-21) */
+.correos-marco { display: flex; gap: 0; align-items: stretch; width: 100%; max-width: none; margin: 0; padding: 0 0 0; min-height: calc(100vh - 150px); }
+.correos-lateral { width: 230px; flex: none; display: flex; flex-direction: column; gap: 18px; padding: 18px 12px 18px 4px; position: sticky; top: 12px; align-self: flex-start; }
+.correos-redactar { width: auto; align-self: flex-start; display: inline-flex; align-items: center; padding: 13px 24px; font-size: 0.88rem; font-weight: 700; border-radius: 16px; box-shadow: 0 2px 8px rgba(122,82,48,0.28); border: none; }
+.correos-redactar:hover { box-shadow: 0 4px 14px rgba(122,82,48,0.38); transform: translateY(-1px); }
+.correos-nav { display: flex; flex-direction: column; gap: 1px; }
+.corr-tab { border: none; background: none; color: var(--text-primary, #3d3225); font-weight: 500; font-size: 0.87rem; padding: 8px 14px; border-radius: 0 999px 999px 0; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; }
+.corr-tab svg { opacity: 0.75; flex: none; }
+.corr-tab:hover { background: rgba(122,82,48,0.09); }
+.corr-tab.activo { background: rgba(160,125,58,0.18); color: var(--accent-primary, #7a5230); font-weight: 700; }
+.corr-tab.activo svg { opacity: 1; }
+.corr-pill { background: #c0392b; color: #fff; font-size: 0.68rem; min-width: 19px; height: 19px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; font-weight: 800; margin-left: auto; }
+.correos-principal { flex: 1; min-width: 0; background: var(--bg-surface, #fff); border: none; border-left: 1px solid var(--border-subtle, #e5d9c8); border-radius: 0; overflow: hidden; }
+.correos-lista { display: flex; flex-direction: column; }
+.corr-fila { display: flex; align-items: center; gap: 12px; background: var(--bg-surface, #fff); border: none; border-bottom: 1px solid var(--border-subtle, #ece3d4); border-radius: 0; padding: 10px 16px; cursor: pointer; transition: box-shadow 0.12s, background 0.12s; }
+.corr-fila:last-child { border-bottom: none; }
+.corr-fila:hover { box-shadow: inset 0 0 0 999px rgba(122,82,48,0.045), 0 1px 3px rgba(0,0,0,0.08); position: relative; z-index: 1; }
+.corr-noleido { background: rgba(160,125,58,0.07); }
+.corr-noleido strong, .corr-noleido .corr-asunto { font-weight: 800; color: var(--text-primary, #2c241a); }
+.corr-fila-info { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+.corr-fila-info strong { font-size: 0.86rem; font-weight: 600; color: var(--text-primary, #3d3225); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none; max-width: 200px; }
+.corr-asunto { font-size: 0.84rem; font-weight: 500; color: var(--text-primary, #3d3225); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none; max-width: 220px; }
+.corr-frag { font-size: 0.8rem; color: var(--text-secondary, #8a7c68); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.corr-frag::before { content: '— '; }
+.corr-fecha { font-size: 0.72rem; color: var(--text-secondary, #8a7c68); flex: none; }
+.corr-noleido .corr-fecha { font-weight: 800; color: var(--accent-primary, #7a5230); }
+.corr-vacio { text-align: center; color: var(--text-secondary, #8a7c68); padding: 56px 10px; font-size: 0.9rem; }
+.corr-capa { position: fixed; inset: 0; background: rgba(20,14,8,0.55); z-index: 9990; display: flex; align-items: center; justify-content: center; padding: 18px; }
+.corr-modal { background: var(--bg-surface, #fff); border-radius: 18px; max-width: 560px; width: 100%; padding: 24px; max-height: 90vh; overflow-y: auto; box-shadow: 0 18px 60px rgba(0,0,0,0.35); }
+.corr-modal-titulo { font-family: 'Lora', Georgia, serif; color: var(--accent-primary, #7a5230); font-size: 1.15rem; margin: 0 0 12px; }
+.corr-redactar { background: var(--bg-surface, #fff); padding: 20px 22px; }
+.corr-input { width: 100%; padding: 10px 4px; border: none; border-bottom: 1.5px solid var(--border-subtle, #e5d9c8); border-radius: 0; font-size: 0.9rem; font-family: inherit; margin-bottom: 6px; background: transparent; color: var(--text-primary, #3d3225); box-sizing: border-box; }
+.corr-input:focus { outline: none; border-bottom-color: var(--accent-primary, #7a5230); }
+.corr-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 8px; }
+.corr-chip { font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; background: rgba(160,125,58,0.1); color: var(--text-secondary, #8a7c68); border: 1px solid var(--border-subtle, #e5d9c8); }
+.corr-chip-ok { background: rgba(46,125,50,0.12); color: #2e7d32; border-color: rgba(46,125,50,0.35); }
+.corr-chip-mal { background: rgba(160,60,48,0.1); color: #a03c30; border-color: rgba(160,60,48,0.35); }
+.corr-cc-fila { margin: 0 0 6px; }
+.corr-cc-boton { background: none; border: none; color: var(--accent-primary, #7a5230); font-size: 0.78rem; font-weight: 700; cursor: pointer; padding: 0; font-family: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.corr-herramientas { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 6px 6px; border: 1.5px solid var(--border-subtle, #e5d9c8); border-bottom: none; border-radius: 11px 11px 0 0; background: rgba(160,125,58,0.05); margin-top: 8px; }
+.corr-herramientas button { border: none; background: none; min-width: 30px; height: 28px; border-radius: 7px; cursor: pointer; font-size: 0.85rem; color: var(--text-primary, #3d3225); font-family: inherit; padding: 0 6px; }
+.corr-herramientas button:hover { background: rgba(160,125,58,0.16); }
+.corr-sep { width: 1px; height: 18px; background: var(--border-subtle, #e5d9c8); margin: 0 4px; }
+.corr-editor { min-height: 170px; max-height: 340px; overflow-y: auto; border: 1.5px solid var(--border-subtle, #e5d9c8); border-radius: 0 0 11px 11px; padding: 13px 14px; font-size: 0.92rem; line-height: 1.55; background: var(--bg-elevated, #fff); color: var(--text-primary, #3d3225); margin-bottom: 12px; }
+.corr-editor:focus { outline: none; border-color: var(--accent-primary, #7a5230); }
+.corr-editor blockquote { border-left: 3px solid var(--accent-primary, #7a5230); margin: 8px 0; padding: 4px 12px; color: var(--text-secondary, #8a7c68); font-style: italic; background: rgba(160,125,58,0.05); border-radius: 0 8px 8px 0; }
+.corr-error { background: rgba(160,60,48,0.09); border: 1px solid rgba(160,60,48,0.35); color: #a03c30; border-radius: 10px; padding: 9px 12px; font-size: 0.84rem; margin-bottom: 10px; }
+.corr-modal-fila { display: flex; gap: 8px; }
+.corr-btn-plano { border: 1.5px solid rgba(122,82,48,0.3); background: none; color: var(--accent-primary, #7a5230); font-weight: 700; border-radius: 999px; padding: 9px 18px; cursor: pointer; font-family: inherit; font-size: 0.85rem; }
+.corr-btn-peligro { border: 1.5px solid rgba(160,60,48,0.35); background: none; color: #a03c30; font-weight: 700; border-radius: 999px; padding: 8px 15px; cursor: pointer; font-family: inherit; font-size: 0.8rem; flex: 1; }
+.corr-meta { font-size: 0.8rem; color: var(--text-secondary, #8a7c68); line-height: 1.6; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle, #e5d9c8); }
+.corr-cuerpo-completo { font-size: 0.92rem; line-height: 1.6; color: var(--text-primary, #3d3225); word-break: break-word; }
+.corr-cuerpo-completo blockquote { border-left: 3px solid var(--accent-primary, #7a5230); margin: 8px 0; padding: 4px 12px; color: var(--text-secondary, #8a7c68); font-style: italic; }
+.corr-cuerpo-completo font[size="1"] { font-size: 0.65rem; } .corr-cuerpo-completo font[size="2"] { font-size: 0.78rem; }
+.corr-cuerpo-completo font[size="4"] { font-size: 1.1rem; } .corr-cuerpo-completo font[size="5"] { font-size: 1.3rem; }
+.corr-cuerpo-completo font[size="6"] { font-size: 1.55rem; } .corr-cuerpo-completo font[size="7"] { font-size: 1.9rem; }
+@media (max-width: 720px) {
+  .correos-marco { flex-direction: column; }
+  .correos-lateral { width: 100%; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px 2px 12px; gap: 10px; }
+  .correos-nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .corr-tab { width: auto; border-radius: 999px; padding: 7px 12px; font-size: 0.8rem; gap: 7px; }
+  .corr-pill { margin-left: 0; }
+  .corr-fila-info { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .corr-frag::before { content: ''; }
+  .corr-fila-info strong, .corr-asunto { max-width: 100%; }
+}
+
+/* pantalla completa — sin el marco centrado del perfil (orden 2026-12-21) */
+body:has(.correos-marco) .perfil-envoltura { max-width: none !important; padding-left: 8px !important; padding-right: 0 !important; width: 100% !important; }
+
+/* adjuntos del correo interno (orden 2026-12-21) */
+.corr-adjuntos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.corr-adj-chip { font-size: 0.78rem; background: rgba(160,125,58,0.1); border: 1px solid var(--border-subtle, #e5d9c8); border-radius: 999px; padding: 4px 6px 4px 12px; color: var(--text-primary, #3d3225); display: inline-flex; align-items: center; gap: 6px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.corr-adj-chip button { border: none; background: none; cursor: pointer; font-size: 1rem; color: #a03c30; padding: 0 6px; font-family: inherit; }
+.corr-adjuntos-lectura { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-subtle, #e5d9c8); display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; }
+.corr-adj-descarga { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--border-subtle, #e5d9c8); border-radius: 999px; text-decoration: none; color: var(--accent-primary, #7a5230); font-weight: 600; font-size: 0.82rem; width: fit-content; }
+.corr-adj-descarga:hover { background: rgba(160,125,58,0.08); }
+.corr-adj-imagen img { max-width: 100%; max-height: 300px; border-radius: 10px; border: 1px solid var(--border-subtle, #e5d9c8); }
+
+/* lectura en linea — la misma ventana, sin modal (orden 2026-12-21) */
+.corr-lectura { background: var(--bg-surface, #fff); }
+.corr-lectura-barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border-subtle, #ece3d4); }
+.corr-lectura-acciones { display: flex; gap: 4px; }
+.corr-accion { border: none; background: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; color: var(--text-primary, #3d3225); display: inline-flex; align-items: center; justify-content: center; }
+.corr-accion:hover { background: rgba(160,125,58,0.13); }
+.corr-lectura-cuerpo { padding: 18px 22px 26px; }
+
+/* conversaciones agrupadas por persona (orden 2026-12-21) */
+.corr-hilo-conteo { font-size: 0.7rem; background: rgba(160,125,58,0.16); color: var(--accent-primary, #7a5230); border-radius: 999px; padding: 1px 8px; font-weight: 800; margin-left: 4px; }
+.corr-mensaje { padding: 12px 0; border-bottom: 1px solid var(--border-subtle, #ece3d4); }
+.corr-mensaje:last-child { border-bottom: none; }
+.corr-meta-fecha { float: right; font-size: 0.75rem; color: var(--text-secondary, #8a7c68); }
+
+/* contactos automaticos (orden 2026-12-21) */
+.corr-buscador-zona { padding: 12px 14px 6px; }
+.corr-contacto { cursor: default; align-items: center; }
+.corr-incognito { font-size: 0.68rem; font-weight: 600; color: var(--text-secondary, #8a7c68); background: rgba(160,125,58,0.1); padding: 1px 8px; border-radius: 999px; margin-left: 5px; }
+.corr-btn-escribir { flex: none; font-size: 0.78rem; padding: 7px 14px; }
+
+/* pill de soporte tecnico — consola pegada en el chat (orden 2026-12-21) */
+.corr-pill-soporte { font-size: 0.66rem; font-weight: 800; background: rgba(160,60,48,0.12); color: #a03c30; border: 1px solid rgba(160,60,48,0.3); padding: 1px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; flex: none; }
+
+/* encabezado movil — separa botones de la zona de correos (orden 2026-12-21) */
+.corr-encabezado-movil { display: none; }
+@media (max-width: 720px) {
+  .corr-encabezado-movil { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #a07d3a; padding: 12px 14px 6px; border-top: 2px solid rgba(160,125,58,0.35); margin-top: 4px; }
+}

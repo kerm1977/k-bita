@@ -1,0 +1,51 @@
+.anu-rt-barra { display: flex; gap: 6px; margin-bottom: 6px; }
+.anu-rt-btn { border: 1px solid var(--border-subtle, #e3d9c8); background: var(--bg-surface, #fff); border-radius: 8px; padding: 5px 11px; cursor: pointer; font-size: 0.85rem; color: var(--text-primary, #33291f); }
+.anu-rt-btn:hover { background: rgba(160,125,58,0.1); }
+.anu-fechas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.anu-check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; margin: 10px 0; cursor: pointer; }
+.anu-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-subtle, #e3d9c8); border-radius: 12px; margin-bottom: 8px; background: var(--bg-elevated, #EFE9E0); flex-wrap: wrap; }
+.anu-item-info { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; min-width: 0; }
+.anu-item-tipo { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 999px; padding: 3px 10px; }
+.anu-tipo-principal { background: rgba(160,125,58,0.15); color: var(--accent-primary, #7a5230); }
+.anu-tipo-cinta { background: rgba(45,138,78,0.12); color: #2d8a4e; }
+.anu-estado { font-size: 0.75rem; font-weight: 600; }
+.anu-estado.activo { color: #2d8a4e; }
+.anu-estado.inactivo { color: #a4443c; }
+.anu-item-acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* BLINDAJE 2026-12-18 — PROHIBIDO modificar esta vista movil ni el fondo verde */
+/* vista movil — tarjetas de estancias en forma de card vertical como el home (orden 2026-12-18) */
+@media (max-width: 640px) {
+  #tituloEstancias { flex-wrap: nowrap; gap: 6px; }
+  #tituloEstancias #tituloEstanciasTexto { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .total-estancias-badge { margin-left: 0; padding: 2px 8px; font-size: 0.66rem; flex-shrink: 0; }
+
+  .mi-estancia-fila { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .mi-estancia-foto { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 0; object-fit: cover; }
+  .mi-estancia-info { padding: 12px 14px 4px; }
+  .mi-estancia-estado { align-self: flex-start; margin: 8px 14px 10px; }
+  .lapiz-estancia { top: 10px; right: 10px; transform: none; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+  .lapiz-estancia:hover { transform: scale(1.12) rotate(-8deg); }
+  .mi-estancia-acciones { padding: 0 10px 12px; }
+}
+
+/* fondo verde sutil en estancias verificadas — perfil, PC y movil (orden 2026-12-18) */
+.mi-estancia:has(.escudito-verificado) {
+  background: linear-gradient(160deg, rgba(46, 139, 87, 0.10), rgba(46, 139, 87, 0.04) 55%, transparent);
+  border-color: rgba(46, 139, 87, 0.4);
+}
+
+/* grafica de pastel por provincia — metricas superusuario (2026-12-20) */
+.pie-caja { margin-bottom: 14px; }
+.pie-flex { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.pie-svg { width: 200px; max-width: 46vw; flex-shrink: 0; }
+.pie-info { flex: 1; min-width: 210px; }
+.pie-total { font-size: 2.3rem; font-weight: 900; color: var(--accent-primary, #7a5230); line-height: 1; }
+.pie-total-sub { font-size: 0.82rem; color: #998; margin-bottom: 10px; }
+.pie-fila { display: flex; align-items: center; gap: 8px; padding: 6px 2px; border-bottom: 1px solid rgba(122, 82, 48, 0.1); }
+.pie-punto { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+.pie-nombre { flex: 1; font-weight: 700; font-size: 0.92rem; }
+.pie-cant { font-weight: 800; color: #6b5d43; }
+.pie-pildoras { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pie-pildora { color: #fff; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; padding: 10px 14px; border-radius: 9px; flex: 1 1 28%; text-align: center; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+@media (max-width: 640px) { .pie-pildora { flex-basis: 45%; font-size: 0.72rem; padding: 9px 6px; } }

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estructura de este sitio — Kábita</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f9; color: #222; }
+  .est-cabeza { background: #1a2f4a; color: #fff; padding: 18px 20px; }
+  .est-cabeza h1 { margin: 0; font-size: 20px; }
+  .est-cabeza p { margin: 4px 0 0; font-size: 12px; opacity: .8; }
+  .est-volver { color: #ffd76a; text-decoration: none; font-size: 13px; }
+  .est-busca { padding: 14px 20px 0; max-width: 860px; margin: 0 auto; }
+  .est-busca input { width: 100%; padding: 13px 16px; font-size: 16px; border: 2px solid #1a2f4a;
+    border-radius: 12px; box-sizing: border-box; }
+  .est-cuerpo { max-width: 860px; margin: 0 auto; padding: 14px 20px 60px; }
+  .est-contadores { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .est-contador { background: #fff; border-radius: 10px; padding: 10px 16px; border: 1px solid #dde;
+    font-size: 13px; }
+  .est-contador b { font-size: 19px; display: block; color: #1a2f4a; }
+  .est-ficha { background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+    border: 1px solid #dde3ea; }
+  .est-ficha h3 { margin: 0 0 4px; font-size: 15px; color: #1a2f4a; }
+  .est-archivos-ref { font-size: 11px; color: #777; font-family: monospace; margin-bottom: 6px; }
+  .est-ficha p { margin: 0; font-size: 13px; line-height: 1.5; }
+  .est-nota { margin-top: 8px; background: #fffbe8; border: 1px solid #e8d890; border-radius: 8px;
+    padding: 8px 10px; font-size: 13px; }
+  .est-nota-editar { font-size: 11px; color: #a08020; cursor: pointer; text-decoration: underline; }
+  .est-archivo { display: flex; justify-content: space-between; padding: 7px 4px; font-size: 12px;
+    font-family: monospace; border-bottom: 1px solid #eee; }
+  .est-titulo-seccion { font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+    color: #888; margin: 18px 0 8px; }
+  .est-modal-fondo { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex;
+    align-items: center; justify-content: center; z-index: 99; padding: 16px; }
+  .est-modal { background: #fff; border-radius: 12px; padding: 18px; max-width: 420px; width: 100%; }
+  .est-modal textarea { width: 100%; min-height: 90px; padding: 8px; border: 1px solid #ccc;
+    border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+  .est-modal button { padding: 9px 14px; border: 0; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+  .est-guardar { background: #218838; color: #fff; }
+  .est-cancelar { background: #eee; }
+</style>
+</head>
+<body>
+<div class="est-cabeza">
+  <a class="est-volver" href="/perfil">← volver al perfil</a>
+  <h1>Estructura de este sitio</h1>
+  <p>Manual vivo de Kábita — para quien tenga que tomar el control algún día</p>
+</div>
+<div class="est-busca"><input id="busca" placeholder="buscá en vivo: roles, correos, base de datos, pwa…" autocomplete="off"></div>
+<div class="est-cuerpo">
+  <div class="est-titulo-seccion">El proyecto en números — escaneado en vivo</div>
+  <div class="est-contadores" id="contadores"></div>
+  <div class="est-titulo-seccion">Guía de la plataforma</div>
+  <div id="fichas"></div>
+  <div class="est-titulo-seccion">Archivos del proyecto (por tamaño)</div>
+  <div id="archivos"></div>
+</div>
+<script>
+var datosEst = null;
+function esc(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+
+function pintar(filtro) {
+  filtro = (filtro || '').toLowerCase();
+  var cont = document.getElementById('contadores');
+  cont.innerHTML = Object.keys(datosEst.conteo).map(function (tipo) {
+    return '<div class="est-contador"><b>' + datosEst.conteo[tipo] + '</b>' + esc(tipo) + '</div>';
+  }).join('') + '<div class="est-contador"><b>' + datosEst.total_archivos + '</b>archivos de código</div>';
+
+  var ff = document.getElementById('fichas');
+  ff.innerHTML = datosEst.fichas.filter(function (f) {
+    return !filtro || (f.tema + ' ' + f.texto + ' ' + f.archivos + ' ' + (f.nota || '')).toLowerCase().indexOf(filtro) >= 0;
+  }).map(function (f) {
+    return '<div class="est-ficha"><h3>' + esc(f.tema) + '</h3>'
+      + (f.archivos ? '<div class="est-archivos-ref">' + esc(f.archivos) + '</div>' : '')
+      + (f.texto ? '<p>' + esc(f.texto) + '</p>' : '')
+      + '<div class="est-nota" data-tema="' + esc(f.tema) + '">'
+      + '<strong>notas de superusuarios:</strong> <span class="est-nota-texto">' + (esc(f.nota) || '<em style="color:#aaa">vacía — tocá editar para asignar datos (fechas de pago, contactos, mejoras…)</em>') + '</span> '
+      + '<span class="est-nota-editar">editar</span></div></div>';
+  }).join('') || '<p style="color:#888;font-size:13px">nada coincide con la búsqueda</p>';
+
+  ff.querySelectorAll('.est-nota-editar').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var tema = btn.closest('.est-nota').dataset.tema;
+      var ficha = datosEst.fichas.find(function (x) { return x.tema === tema; });
+      abrirModalNota(tema, ficha ? ficha.nota : '');
+    });
+  });
+
+  var ar = document.getElementById('archivos');
+  ar.innerHTML = datosEst.archivos.filter(function (a) {
+    return !filtro || a.ruta.toLowerCase().indexOf(filtro) >= 0;
+  }).slice(0, 120).map(function (a) {
+    return '<div class="est-archivo"><span>' + esc(a.ruta) + '</span><span>' + a.lineas + ' líneas</span></div>';
+  }).join('');
+}
+
+function abrirModalNota(tema, actual) {
+  var fondo = document.createElement('div');
+  fondo.className = 'est-modal-fondo';
+  fondo.innerHTML = '<div class="est-modal"><h3 style="margin:0 0 8px;font-size:15px">Nota — ' + esc(tema) + '</h3>'
+    + '<textarea id="notaTexto"></textarea>'
+    + '<button class="est-guardar">Guardar</button> <button class="est-cancelar">Cancelar</button></div>';
+  document.body.appendChild(fondo);
+  fondo.querySelector('#notaTexto').value = actual || '';
+  fondo.querySelector('.est-cancelar').onclick = function () { fondo.remove(); };
+  fondo.querySelector('.est-guardar').onclick = function () {
+    fetch('/api/admin/estructura/nota', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tema: tema, texto: fondo.querySelector('#notaTexto').value })
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (r.ok) { fondo.remove(); cargar(); } else alert(r.error || 'error');
+    });
+  };
+}
+
+function cargar() {
+  fetch('/api/admin/estructura').then(function (r) { return r.json(); }).then(function (r) {
+    if (!r.ok) { document.getElementById('fichas').innerHTML = '<p>' + esc(r.error || 'sin acceso') + '</p>'; return; }
+    datosEst = r;
+    pintar(document.getElementById('busca').value);
+  });
+}
+document.getElementById('busca').addEventListener('input', function () {
+  if (datosEst) pintar(this.value);
+});
+cargar();
+</script>
+</body>
+</html>

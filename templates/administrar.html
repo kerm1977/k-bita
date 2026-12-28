@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrar estancia — Kábita</title>
+<style>
+  :root { --cafe: #7a5230; --dorado: #a07d3a; --crema: #faf6f1; --borde: rgba(160,125,58,0.3); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--crema); font-family: 'Segoe UI', system-ui, sans-serif; color: #3d3225; }
+  .adm-cabeza { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 14px 22px; background: linear-gradient(135deg, #2b1d10, #4a3419); color: #fff; box-shadow: 0 3px 14px rgba(0,0,0,0.3); }
+  .adm-cabeza a { color: #e8c87e; text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+  .adm-cabeza strong { font-family: Georgia, serif; font-size: 1.05rem; }
+  .adm-cabeza span { font-size: 0.78rem; opacity: 0.8; }
+  .adm-cuerpo { max-width: 900px; margin: 0 auto; padding: 18px 16px 60px; }
+  details.adm-sec { background: #fffdf9; border: 1px solid var(--borde); border-radius: 16px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(120,90,40,0.08); }
+  details.adm-sec summary { cursor: pointer; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; user-select: none; }
+  details.adm-sec summary::-webkit-details-marker { display: none; }
+  details.adm-sec summary .adm-tit { display: flex; flex-direction: column; gap: 2px; }
+  details.adm-sec summary strong { font-size: 0.98rem; color: var(--cafe); }
+  details.adm-sec summary span { font-size: 0.76rem; color: #8a7c68; }
+  details.adm-sec summary .adm-flecha { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--dorado); color: var(--dorado); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: transform 0.2s; }
+  details.adm-sec[open] summary .adm-flecha { transform: rotate(180deg); }
+  details.adm-sec iframe { width: 100%; border: none; display: block; background: #fff; overflow: hidden; }
+  .adm-cargando { padding: 40px; text-align: center; color: #8a7c68; font-size: 0.9rem; }
+  .adm-cuerpo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  details.adm-sec { margin-bottom: 0; }
+  .adm-cargando { grid-column: 1 / -1; }
+  @media (max-width: 900px) {
+    .adm-cuerpo { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="adm-cabeza">
+  <a href="javascript:history.back()">‹ Volver</a>
+  <div>
+    <strong>Administrar estancia</strong><br>
+    <span id="admNombre">cargando…</span>
+  </div>
+</header>
+<main class="adm-cuerpo" id="admCuerpo">
+  <div class="adm-cargando">Preparando todas las secciones…</div>
+</main>
+<script>
+// todas las secciones desplegadas por defecto, colapsables al tocar el titulo (orden 2026-12-19)
+(function () {
+  const idEstancia = {{ estancia_id | default('null') | safe }};
+  const secciones = [
+    ['tipo', 'Tipo de alojamiento', 'cabina, hotel, glamping — se puede cambiar todo'],
+    ['instalaciones', 'Información de las instalaciones', 'nombre, teléfono y descripción'],
+    ['ubicacion', '¿Dónde está ubicado?', 'provincia, cantón y dirección'],
+    ['mapa', 'Ubicación exacta en el mapa', 'protegida — pide triple confirmación'],
+    ['precios', 'Precios y pagos', 'tarifas, sinpe y cuentas bancarias'],
+    ['temporada', 'Promoción de temporada', 'descuentos y rangos de fechas'],
+    ['horario', 'Horarios de atención', 'check-in, check-out y avisos especiales'],
+    ['habitaciones', 'Habitaciones y camas', 'capacidad y distribución'],
+    ['amenidades', 'Accesibilidad y amenidades', 'ley 7600, wifi, parqueo y más'],
+    ['normas', 'Normas e instrucciones', 'reglas de la casa con formato'],
+    ['redes', 'Redes sociales', 'facebook, instagram y demás'],
+    ['foto', 'Foto de la estancia', 'la imagen principal de tu comercio'],
+  ];
+  const cuerpo = document.getElementById('admCuerpo');
+  if (!idEstancia) {
+    cuerpo.innerHTML = '<div class="adm-cargando">Esta página necesita una estancia válida.</div>';
+    return;
+  }
+  // solo con sesion — el resto se va a la cuenta
+  fetch('/api/v1/yo').then((r) => r.json()).then((yo) => {
+    if (!yo || !yo.usuario) {
+      location.href = '/cuenta?next=' + encodeURIComponent(location.pathname);
+      return;
+    }
+    const nombreReal = (yo.nombre || '').trim();
+    document.getElementById('admNombre').textContent = nombreReal ? 'sesión de ' + nombreReal : 'todas las secciones desplegadas — tocá el título para colapsar';
+    cuerpo.innerHTML = '';
+    secciones.forEach((s) => {
+      const det = document.createElement('details');
+      det.className = 'adm-sec';
+      det.open = true;
+      det.innerHTML = '<summary><span class="adm-tit"><strong>' + s[1] + '</strong><span>' + s[2] + '</span></span><span class="adm-flecha">⌄</span></summary>';
+      const marco = document.createElement('iframe');
+      marco.loading = 'lazy';
+      marco.scrolling = 'no';
+      marco.src = '/registro?editar=' + encodeURIComponent(idEstancia) + '&embebido=1&seccion=' + encodeURIComponent(s[0]);
+      // el marco crece con su contenido — jamas barras internas, la seccion vive en la pagina (orden 2026-12-19)
+      const ajustarAlto = () => {
+        try {
+          const docM = marco.contentDocument;
+          if (!docM || !docM.body) return;
+          const alto = Math.max(docM.body.scrollHeight, docM.documentElement.scrollHeight);
+          if (alto > 100 && Math.abs((marco._alto || 0) - alto) > 8) {
+            marco._alto = alto;
+            marco.style.height = (alto + 24) + 'px';
+          }
+        } catch (eM) {}
+      };
+      marco.addEventListener('load', () => {
+        ajustarAlto();
+        try { marco._vigilante = setInterval(ajustarAlto, 900); } catch (eV) {}
+      });
+      det.appendChild(marco);
+      cuerpo.appendChild(det);
+    });
+  }).catch(() => {
+    cuerpo.innerHTML = '<div class="adm-cargando">No se pudo verificar la sesión — intentá de nuevo.</div>';
+  });
+})();
+</script>
+</body>
+</html>

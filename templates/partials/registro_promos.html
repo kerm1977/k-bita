@@ -1,0 +1,108 @@
+      <section class="registro-seccion">
+        <span class="num-paso" aria-hidden="true">7</span>
+        <h2 class="h2-colapsable" id="h2Promos">Promociones y temporadas <small class="marca-opcional">(opcional)</small> <span class="chevron-colapso">▸</span></h2>
+        <div class="promos-cuerpo colapsable-cuerpo" style="display:none;">
+        <p class="nota-campo">El precio regular es el de la tarjeta de arriba — acá definís cuándo cobrás diferente: temporada alta, temporada baja, rangos por días de semana y días específicos con descuento.</p>
+
+        <span class="grupo-titulo">Temporada alta — fechas de más demanda</span>
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="alta_desde">Desde</label>
+            <input type="date" id="alta_desde" name="alta_desde">
+          </div>
+          <div class="campo">
+            <label for="alta_hasta">Hasta</label>
+            <input type="date" id="alta_hasta" name="alta_hasta">
+          </div>
+        </div>
+        <div class="campo" style="max-width:280px;">
+          <label for="alta_precio">Precio por noche en temporada alta (colones)</label>
+          <input type="number" id="alta_precio" name="alta_precio" min="1000" step="500" placeholder="28000">
+        </div>
+        <hr class="hr-elegante">
+
+        <span class="grupo-titulo">Temporada baja — fechas más baratas</span>
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="baja_desde">Desde</label>
+            <input type="date" id="baja_desde" name="baja_desde">
+          </div>
+          <div class="campo">
+            <label for="baja_hasta">Hasta</label>
+            <input type="date" id="baja_hasta" name="baja_hasta">
+          </div>
+        </div>
+        <div class="campo" style="max-width:280px;">
+          <label for="precio_baja">Precio por noche en temporada baja (colones)</label>
+          <input type="number" id="precio_baja" name="precio_baja" min="1000" step="500" placeholder="15000">
+        </div>
+        <hr class="hr-elegante">
+
+        <hr class="hr-elegante">
+        <span class="grupo-titulo">Descuentos fuera de temporada alta</span>
+        <div class="guia-promo" style="margin-bottom:10px;">
+          <p>Si activás los descuentos, el porcentaje que elijás se aplica automáticamente <strong>sobre la totalidad del monto reservado por el cliente</strong> — la suma completa de todas las noches. La única excepción son las fechas de tu temporada alta, donde nunca hay descuento.</p>
+        </div>
+        <label class="check-card" style="display:inline-flex; margin-bottom:10px;"><input type="checkbox" id="descuento_activo" name="descuento_activo" value="si"> Sí doy descuentos en temporada no alta</label>
+        <div class="campo" id="campoPorcentaje" style="max-width:280px; display:none;">
+          <label for="descuento_pct">Porcentaje de descuento</label>
+          <select id="descuento_pct" name="descuento_pct">
+            <option value="5">5% de descuento</option>
+            <option value="10" selected>10% de descuento</option>
+            <option value="15">15% de descuento</option>
+            <option value="20">20% de descuento</option>
+          </select>
+        </div>
+        <hr class="hr-elegante">
+
+        <span class="grupo-titulo">Rangos promocionales por días de semana <small style="font-weight:400; text-transform:none; letter-spacing:0;">— opcional, podés dejarlo vacío</small></span>
+        <div class="guia-promo">
+          <p><strong>¿Para qué sirve?</strong> Para dar un precio especial en los días de menor afluencia y llenar esas noches que normalmente quedan vacías.</p>
+          <p><strong>Ejemplo:</strong> marcás miércoles, jueves y viernes, elegís un rango de fechas y un precio con descuento — esos días salen rebajados, mientras los sábados y domingos se quedan al precio normal. Podés agregar varios rangos distintos.</p>
+        </div>
+        <div class="checks-grid" style="margin-bottom:10px;">
+          <label class="check-card"><input type="checkbox" class="rango-dia" value="0"> Lunes</label>
+          <label class="check-card"><input type="checkbox" class="rango-dia" value="1"> Martes</label>
+          <label class="check-card"><input type="checkbox" class="rango-dia" value="2"> Miércoles</label>
+          <label class="check-card"><input type="checkbox" class="rango-dia" value="3"> Jueves</label>
+          <label class="check-card"><input type="checkbox" class="rango-dia" value="4"> Viernes</label>
+          <label class="check-card"><input type="checkbox" class="rango-dia" value="5"> Sábado</label>
+          <label class="check-card"><input type="checkbox" class="rango-dia" value="6"> Domingo</label>
+        </div>
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="rango_desde">Desde</label>
+            <input type="date" id="rango_desde">
+          </div>
+          <div class="campo">
+            <label for="rango_hasta">Hasta</label>
+            <input type="date" id="rango_hasta">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+          <div class="campo" style="max-width:220px; margin-bottom:0;">
+            <label for="rango_precio">Precio del rango (colones)</label>
+            <input type="number" id="rango_precio" min="1000" step="500" placeholder="17000">
+          </div>
+          <button type="button" id="btnAgregarRango" class="btn-whatsapp" style="padding:9px 16px;">Agregar rango</button>
+        </div>
+        <div id="rangoLista" class="promo-lista"></div>
+
+        <span class="grupo-titulo" style="margin-top:16px;">Días específicos con descuento</span>
+        <div id="promoCalendario" class="promo-calendario-caja"></div>
+        <div id="promoLista" class="promo-lista"></div>
+      
+        </div>
+</section>
+<script>
+(function () {
+  var h = document.getElementById('h2Promos');
+  if (!h) return;
+  h.addEventListener('click', function () {
+    var c = document.querySelector('.promos-cuerpo');
+    var abierto = c.style.display !== 'none';
+    c.style.display = abierto ? 'none' : '';
+    h.classList.toggle('abierto', !abierto);
+  });
+})();
+</script>

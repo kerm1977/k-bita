@@ -1,0 +1,269 @@
+/* pagina web del comercio — hero pantalla completa y editorial (orden 2026-12-18)
+   replica del diseno de referencia sin tocar colores ni el motor de reservas */
+.est-hero-web { min-height: 78vh; display: flex; align-items: center; justify-content: center; margin: 0; border-radius: 0 0 22px 22px; }
+.est-hero-web .est-visual { position: absolute; inset: 0; min-height: 100%; border-radius: 0; }
+.est-hero-web .est-visual img { height: 100% !important; width: 100%; object-fit: cover; }
+.est-hero-web .est-visual svg { height: 100% !important; width: 100%; object-fit: cover; }
+.est-hero-web .est-hero-tinta { background: linear-gradient(to bottom, rgba(20, 12, 4, 0.42), rgba(20, 12, 4, 0.35) 45%, rgba(20, 12, 4, 0.72)); }
+.est-hero-centro { position: relative; text-align: center; padding: 90px 22px 60px; max-width: 760px; margin: 0 auto; }
+.est-hero-eyebrow { color: #e8c87e; font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 700; margin: 0 0 14px; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+.est-hero-centro .est-titulo { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; margin: 0 0 18px; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
+.est-cabeza-centro { justify-content: center; align-items: center; gap: 12px; margin-bottom: 26px; }
+.est-hero-precio { color: #fff; font-weight: 800; font-size: 1.1rem; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+.est-hero-precio small { font-weight: 500; font-size: 0.72rem; opacity: 0.85; }
+.est-cta-reserva { display: inline-block; background: linear-gradient(135deg, #d4af37, #a07d3a); color: #fff; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.04em; padding: 13px 34px; border-radius: 999px; text-decoration: none; box-shadow: 0 8px 26px rgba(0,0,0,0.35); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.est-cta-reserva:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+.estancia-wrap:has(.est-hero-web) { max-width: 100%; padding: 0; }
+.estancia-wrap:has(.est-hero-web) .estancia-volver { margin-left: 18px; margin-top: 12px; }
+.estancia-wrap:has(.est-hero-web) .est-cuerpo { max-width: 860px; margin: 0 auto; padding: 10px 18px 0; }
+
+/* encabezados editoriales — etiqueta dorada y serif grande como la referencia */
+.est-cuerpo .est-seccion h3 { font-family: var(--font-serif, serif); font-size: 1.5rem; text-align: center; color: var(--accent-primary, #7a5230); padding-bottom: 10px; }
+.est-cuerpo .est-seccion h3::after { left: 50%; transform: translateX(-50%); width: 46px; height: 3px; }
+
+/* galeria real del comercio */
+.est-galeria-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.est-galeria-img { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; display: block; }
+.est-galeria-grande { grid-column: span 2; grid-row: span 2; height: 100%; min-height: 308px; }
+@media (max-width: 640px) {
+  .est-galeria-grid { grid-template-columns: repeat(2, 1fr); }
+  .est-galeria-img { height: 120px; }
+  .est-hero-web { min-height: 70vh; }
+}
+
+/* comentarios — franja oscura tipo testimonios */
+.comentarios-publicos { background: linear-gradient(160deg, #2b1d10, #3d2a17); border-radius: 20px; padding: 26px 22px; margin-top: 26px; color: #f3e9d8; }
+.comentarios-publicos .comentarios-titulo, .comentarios-publicos h3 { color: #e8c87e !important; }
+.comentarios-publicos p, .comentarios-publicos span, .comentarios-publicos div { color: inherit; }
+
+/* barra de navegacion del sitio del comercio — fija arriba, translucida */
+.est-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; padding: 12px 26px; background: linear-gradient(to bottom, rgba(20, 12, 4, 0.55), rgba(20, 12, 4, 0.15)); backdrop-filter: blur(8px); }
+.est-nav-marca { font-family: var(--font-serif, serif); font-size: 1.3rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: 0.02em; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+.est-nav-enlaces { display: flex; align-items: center; gap: 20px; }
+.est-nav-enlaces a { color: rgba(255,255,255,0.92); font-size: 0.84rem; font-weight: 600; text-decoration: none; letter-spacing: 0.03em; text-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+.est-nav-enlaces a:hover { color: #e8c87e; }
+.est-nav-enlaces a.est-nav-reservar { background: linear-gradient(135deg, #d4af37, #a07d3a); color: #fff; padding: 8px 20px; border-radius: 999px; font-weight: 800; box-shadow: 0 4px 14px rgba(0,0,0,0.3); text-shadow: none; }
+.est-nav-enlaces a.est-nav-reservar:hover { filter: brightness(1.08); color: #fff; }
+@media (max-width: 640px) {
+  .est-nav { padding: 10px 14px; }
+  .est-nav-enlaces { gap: 12px; }
+  .est-nav-enlaces a { font-size: 0.74rem; }
+  .est-nav-enlaces a:not(.est-nav-reservar) { display: none; }
+  .est-nav-enlaces a.est-nav-reservar { display: inline-block; padding: 7px 16px; font-size: 0.78rem; }
+}
+
+/* footer del comercio — todo el ancho, columnas como la referencia */
+.est-footer { margin: 34px 0 0 !important; border-radius: 0 !important; padding: 40px 26px 26px; width: 100%; box-sizing: border-box; }
+.est-footer-columnas { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 26px; max-width: 1100px; margin: 0 auto 20px; }
+.est-footer-col { display: flex; flex-direction: column; gap: 7px; }
+.est-footer-col h4 { color: #fff; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 4px; }
+.est-footer-col a, .est-footer-col span { color: rgba(255,255,255,0.75); font-size: 0.84rem; text-decoration: none; line-height: 1.55; }
+.est-footer-col a:hover { color: #e8c87e; }
+.est-footer-comercio strong { font-family: var(--font-serif, serif); font-size: 1.3rem; color: #fff; margin-bottom: 4px; }
+.est-footer-horario { color: rgba(255,255,255,0.75); font-size: 0.84rem; }
+.est-footer-plataforma { max-width: 1100px; margin: 0 auto; text-align: center; }
+@media (max-width: 800px) {
+  .est-footer-columnas { grid-template-columns: 1fr 1fr; gap: 18px; }
+}
+@media (max-width: 480px) {
+  .est-footer-columnas { grid-template-columns: 1fr; gap: 16px; }
+  .est-footer { padding: 30px 18px 22px; }
+}
+
+/* el hero y el footer cubren todo el ancho sin importar margenes heredados */
+.estancia-wrap:has(.est-hero-web) { margin-left: 0 !important; margin-right: 0 !important; }
+.est-hero-web { width: 100vw; margin-left: calc(50% - 50vw); }
+.est-footer { width: 100vw; margin-left: calc(50% - 50vw) !important; }
+
+/* habitaciones y amenidades con aire — nunca apelotonadas (orden 2026-12-18) */
+.est-hab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 6px; }
+.est-hab-tile { border: 1px solid rgba(160, 125, 58, 0.22); border-radius: 14px; padding: 14px 10px 12px; text-align: center; background: linear-gradient(160deg, rgba(160,125,58,0.05), transparent); }
+.est-hab-num { display: block; font-family: var(--font-serif, serif); font-size: 1.8rem; font-weight: 800; color: var(--accent-primary, #7a5230); line-height: 1.1; }
+.est-hab-nombre { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary, #8a7c68); margin-top: 4px; }
+.est-hab-capacidad { font-size: 0.92rem; color: var(--text-primary, #3d3429); margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(160,125,58,0.14); }
+.est-hab-capacidad strong { color: var(--accent-primary, #7a5230); font-size: 1.05rem; }
+.est-hab-camas { font-size: 0.9rem; color: var(--text-secondary, #8a7c68); margin: 10px 0 0; }
+.est-amen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 7px 18px; list-style: none; padding: 0; margin: 4px 0 0; }
+.est-amen-grid li { font-size: 0.9rem; color: var(--text-primary, #3d3429); padding-left: 18px; position: relative; line-height: 1.5; }
+.est-amen-grid li::before { content: ''; position: absolute; left: 0; top: 0.52em; width: 7px; height: 7px; border-radius: 2px; background: linear-gradient(135deg, #d4af37, #a07d3a); transform: rotate(45deg); }
+@media (max-width: 640px) {
+  .est-amen-grid { grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .est-amen-grid li { font-size: 0.82rem; }
+}
+
+/* normas del establecimiento centradas solo en movil (orden 2026-12-18) — pc queda como esta */
+@media (max-width: 640px) {
+  .acciones-estancia { display: flex; flex-direction: column; align-items: center; }
+  #btnNormas { margin-left: auto; margin-right: auto; }
+}
+
+/* iconos del footer — dorados, alineados al texto (orden 2026-12-18) */
+.est-pie-ico { vertical-align: -2px; margin-right: 6px; color: #d4af37; flex-shrink: 0; }
+
+/* testimonios estilo referencia — tarjetas oscuras con estrellas doradas (orden 2026-12-18) */
+.comentarios-publicos { background: linear-gradient(160deg, #241708, #31200e) !important; padding: 54px 26px !important; }
+.est-testi-cabeza { text-align: center; margin-bottom: 36px; }
+.est-testi-eyebrow { color: #d4af37; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700; }
+.est-testi-titulo { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.6rem, 3.5vw, 2.5rem); color: #fdf6e8 !important; margin: 10px 0 6px; }
+.est-testi-promedio { color: rgba(240, 230, 210, 0.55); font-size: 0.82rem; }
+.est-testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 22px; max-width: 1080px; margin: 0 auto; }
+.est-testi-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 26px 24px; }
+.est-testi-estrellas { font-size: 1rem; letter-spacing: 3px; margin-bottom: 12px; }
+.est-testi-estrella { color: #d4af37; }
+.est-testi-estrella.apagada { color: rgba(255, 255, 255, 0.18); }
+.est-testi-texto { color: rgba(243, 233, 216, 0.85) !important; font-size: 0.9rem; line-height: 1.65; font-style: italic; margin: 0 0 16px; }
+.est-testi-nombre { color: #d4af37 !important; font-family: Georgia, serif; font-weight: 700; font-size: 1rem; margin: 0; }
+.est-testi-fecha { color: rgba(243, 233, 216, 0.45) !important; font-size: 0.74rem; margin: 3px 0 0; }
+@media (max-width: 640px) { .comentarios-publicos { padding: 40px 16px !important; } }
+
+/* hero ajustado — ni gigante ni pequeno, la esencia de la imagen se conserva (orden 2026-12-18) */
+.est-hero-web { min-height: 56vh !important; }
+.est-hero-web .est-visual img { object-position: center 42% !important; }
+@media (max-width: 640px) { .est-hero-web { min-height: 46vh !important; } }
+
+/* amenidades en div oscuro elegante, accesibilidad en div claro — remarca cada bloque (orden 2026-12-18) */
+.est-seccion[data-magic="servicios"] {
+  background: linear-gradient(155deg, rgba(43, 29, 16, 0.92), rgba(61, 42, 23, 0.88));
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 18px;
+  padding: 34px 30px;
+  margin: 34px 0;
+  box-shadow: 0 10px 34px rgba(30, 18, 6, 0.25);
+}
+.est-seccion[data-magic="servicios"] h3 { color: #e8c87e !important; }
+.est-seccion[data-magic="servicios"] .est-amen-grid li,
+.est-seccion[data-magic="servicios"] .est-amen-grid div { color: #f0e6d2; }
+.est-seccion[data-magic="accesibilidad"] {
+  background: rgba(108, 75, 41, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 18px;
+  padding: 34px 30px;
+  margin: 34px 0;
+  box-shadow: 0 8px 26px rgba(120, 90, 40, 0.12);
+}
+.est-seccion[data-magic="accesibilidad"] h3 { color: #f2dc9e !important; }
+.est-seccion[data-magic="accesibilidad"] .est-amen-grid li,
+.est-seccion[data-magic="accesibilidad"] .est-amen-grid div,
+.est-seccion[data-magic="accesibilidad"] li,
+.est-seccion[data-magic="accesibilidad"] p { color: #ffffff; }
+
+@media (max-width: 640px) {
+  .est-seccion[data-magic="servicios"], .est-seccion[data-magic="accesibilidad"] { padding: 26px 18px; margin: 26px 0; }
+}
+
+/* titulo de habitaciones estilo referencia — etiqueta dorada, serif grande, subtitulo (orden 2026-12-18) */
+.est-hab-cabeza { text-align: center; margin-bottom: 30px; }
+.est-hab-eyebrow { color: #b98a2f; font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 700; }
+.est-hab-titulo { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 700; color: #2b1d10 !important; margin: 10px 0 12px; text-align: center; }
+.est-hab-titulo .est-hab-ampersand { font-style: italic; font-weight: 400; }
+.est-hab-sub { max-width: 640px; margin: 0 auto; color: #7a6a54; font-size: 0.92rem; line-height: 1.6; }
+
+/* carrusel de testimonios — flechas doradas a los lados, un comentario a la vez (orden 2026-12-18) */
+.est-testi-carrusel { position: relative; overflow: hidden; max-width: 620px; margin: 0 auto; border-radius: 16px; }
+.est-testi-pista { display: flex; transition: transform 0.45s ease; }
+.est-testi-pista .est-testi-card { flex: 0 0 100%; box-sizing: border-box; }
+.est-testi-flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.5); background: rgba(30, 20, 8, 0.75); color: #d4af37; font-size: 1.5rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding-bottom: 3px; }
+.est-testi-flecha:hover { background: rgba(212, 175, 55, 0.9); color: #241708; }
+.est-testi-flecha.izq { left: 10px; }
+.est-testi-flecha.der { right: 10px; }
+@media (max-width: 640px) { .est-testi-carrusel { max-width: 100%; } .est-testi-flecha { width: 34px; height: 34px; font-size: 1.2rem; } }
+
+/* anclas del nav — compensar la barra fija al bajar (orden 2026-12-18) */
+#serviciosSec, #testimoniosSec, #galeriaSec, #reservaCalendario, [data-magic="accesibilidad"] { scroll-margin-top: 92px; }
+html { scroll-behavior: smooth; }
+
+/* marca pequena con firma de costa rica — no se impone sobre la pagina del comercio (orden 2026-12-18) */
+.est-nav-marca { font-size: 1.02rem !important; display: flex; align-items: baseline; gap: 7px; }
+.est-nav-cr { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; color: rgba(255,255,255,0.75); text-transform: uppercase; }
+
+/* botones del nav ordenados — campana y engranaje en la fila de enlaces, sin pelota (orden 2026-12-18) */
+.est-nav-enlaces { gap: 14px !important; }
+.est-nav-enlaces #campanaNoti { position: static !important; display: inline-flex; align-items: center; margin: 0; }
+.est-nav-enlaces #btnInfoFlotante { position: static !important; width: 34px; height: 34px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; margin: 0; }
+.est-nav-enlaces #btnInfoFlotante svg { width: 18px; height: 18px; }
+@media (max-width: 640px) {
+  .est-nav-enlaces #campanaNoti span { display: none; }
+  .est-nav-enlaces { gap: 10px !important; }
+}
+
+/* saludo en texto plano — hola pequeno, nombre del lugar mas grande (orden 2026-12-18) */
+.est-saludo-hola { display: block; font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 1.02rem; font-weight: 500; color: inherit; opacity: 0.92; letter-spacing: 0.015em; }
+.est-saludo-lugar { display: block; font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 1.3rem; font-weight: 600; margin-top: 2px; letter-spacing: 0.01em; }
+
+/* firma en una sola linea compacta — kabita, bandera, costa rica, bandera (orden 2026-12-18) */
+.est-nav-cr { display: inline-flex; align-items: center; gap: 1px; font-size: 0.6rem; }
+
+/* firma apilada — kabita arriba, bandera costa rica bandera abajo (orden 2026-12-18) */
+.est-nav-marca { flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; line-height: 1.15; }
+.est-nav-cr { font-size: 0.56rem; margin-top: 1px; }
+
+/* icono de usuario del nav — redondo dorado (orden 2026-12-18) */
+.est-nav-usuario { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(212, 175, 55, 0.65); background: rgba(30, 20, 8, 0.4); color: #e8c87e; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.est-nav-usuario:hover { background: rgba(212, 175, 55, 0.85); color: #241708; }
+@media (max-width: 640px) { .est-nav-usuario { display: inline-flex !important; } }
+
+/* tarjeta de formas de pago — mismo aire oscuro elegante que amenidades (orden 2026-12-18) */
+.est-seccion[data-magic="pagos"] {
+  background: rgba(108, 75, 41, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 18px;
+  padding: 34px 30px;
+  margin: 34px 0;
+  box-shadow: 0 8px 26px rgba(30, 18, 6, 0.22);
+}
+.est-seccion[data-magic="pagos"] h3 { color: #f2dc9e !important; }
+.est-seccion[data-magic="pagos"] .est-pago-item { color: #ffffff; }
+.est-pago-clic { cursor: pointer; text-decoration: underline dotted rgba(242, 220, 158, 0.65); text-underline-offset: 3px; }
+.est-pago-clic:hover { color: #f2dc9e !important; }
+@media (max-width: 640px) { .est-seccion[data-magic="pagos"] { padding: 26px 18px; margin: 26px 0; } }
+
+/* campana flash dorada — flotante elegante bajo la barra, solo el icono (orden 2026-12-18) */
+.campana-flash {
+  position: fixed; top: 76px; right: 16px; z-index: 1200;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, #a07d3a, #d4af37);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 5px 18px rgba(160, 125, 58, 0.55);
+  cursor: pointer; color: #fff;
+}
+.campana-flash span:not(.campana-contador) { display: none; }
+.campana-flash svg { width: 18px; height: 18px; }
+.campana-flash .campana-contador {
+  position: absolute; top: -4px; right: -4px;
+  background: #c0392b; color: #fff; font-size: 0.62rem; font-weight: 800;
+  min-width: 17px; height: 17px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; padding: 0 4px;
+}
+
+/* saludo en texto plano — sin pildora, nombre del lugar con tipografia serif estetica (orden 2026-12-18) */
+.est-saludo {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 2px !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  margin-top: 74px !important;
+  display: block;
+}
+@media (max-width: 768px) {
+  .est-saludo { margin-top: 66px !important; }
+}
+.est-saludo-hola { font-size: 0.88rem; font-weight: 500; letter-spacing: 0.02em; opacity: 0.8; }
+.est-saludo-lugar { font-family: Georgia, 'Times New Roman', serif; font-size: 1.45rem; font-weight: 700; font-style: italic; letter-spacing: 0.01em; margin-top: 1px; color: var(--accent-primary, #7a5230); }
+
+/* tarifas del hero — adultos izquierda, ninos derecha; sola centrada en pc y movil (orden 2026-12-18) */
+.est-hero-tarifas { display: flex; justify-content: center; align-items: flex-start; gap: 34px; margin: 4px 0 10px; }
+.est-hero-tarifa { display: flex; flex-direction: column; align-items: center; }
+.est-hero-tarifa-etq { color: #e8c87e; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; margin-bottom: 3px; text-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+.est-hero-tarifas.doble .est-hero-tarifa:first-child { text-align: right; align-items: flex-end; }
+.est-hero-tarifas.doble .est-hero-tarifa:last-child { text-align: left; align-items: flex-start; }
+@media (max-width: 640px) { .est-hero-tarifas { gap: 22px; } }
+
+/* cabeza del footer ordenado — nombre del lugar centrado en movil (orden 2026-12-18) */
+.est-footer-cabeza { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 22px; }
+.est-footer-cabeza strong { font-size: 1.05rem; display: inline-flex; align-items: center; gap: 7px; }
+.est-footer-desc { font-size: 0.82rem; opacity: 0.85; line-height: 1.5; }
+@media (max-width: 640px) {
+  .est-footer-cabeza { align-items: center; text-align: center; }
+}

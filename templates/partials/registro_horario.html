@@ -1,0 +1,48 @@
+      <section class="registro-seccion">
+        <span class="num-paso" aria-hidden="true">8</span>
+        <h2>Horario de atención</h2>
+        <span class="grupo-titulo">Disponibilidad especial</span>
+        <div class="checks-grid">
+          <label class="check-card"><input type="checkbox" name="disponibilidad" value="Abierto 24/7 — todos los días"> Abierto 24/7 — todos los días</label>
+          <label class="check-card"><input type="checkbox" name="disponibilidad" value="feriados"> Atendemos feriados y días festivos</label>
+          <label class="check-card"><input type="checkbox" name="disponibilidad" value="personalizado"> Personalizado — configurar cada día</label>
+        </div>
+        <p class="seccion-nota" id="notaHorario" style="display:none;">Configurá cada día por separado — si un día no abrís, marcá "cerrado".</p>
+        <div id="horarioSemana" style="display:none;"></div>
+        <div class="grupo-form">
+    <span class="grupo-titulo">Fechas especiales — personalizadas <small class="marca-opcional">(opcional)</small></span>
+    <div class="guia-promo" style="margin-bottom:10px;">
+      <p>Las fechas personalizadas son días en los que tus instalaciones no atienden con normalidad por una razón particular — por ejemplo la celebración de fin de año con tus empleados, por cuestiones religiosas, mantenimiento programado o cualquier otro motivo. Quien mire tu estancia verá el aviso en esas fechas.</p>
+    </div>
+    <div class="esp-fila">
+      <input type="date" id="espFecha" />
+      <select id="espTipo">
+        <option value="cerrado">Cerrado</option>
+        <option value="mantenimiento">Mantenimiento</option>
+        <option value="medio">Medio servicio</option>
+        <option value="limitada">Afluencia limitada</option>
+      </select>
+      <input type="text" id="espNota" maxlength="80" placeholder="Nota (opcional)" />
+      <button type="button" id="btnEspAgregar">Agregar</button>
+    </div>
+    <ul id="listaEspeciales" class="lista-especiales"></ul>
+  </div>
+</section>
+
+      <section class="registro-seccion">
+        <span class="num-paso" aria-hidden="true">9</span>
+        <h2>Check-in / Check-out</h2>
+        <div class="guia-promo" style="margin-bottom:12px;">
+          <p><strong>Check-in</strong> es la hora de entrada: el momento a partir del cual tus huéspedes pueden llegar y recibir su habitación. <strong>Check-out</strong> es la hora de salida: el límite para que el huésped entregue la habitación el día que se va. De estas dos horas salen los avisos automáticos de entrega que la app envía a tus huéspedes — elegilas con cuidado.</p>
+        </div>
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="checkin">Check-in — hora de entrada de huéspedes</label>
+            <input type="time" id="checkin" name="checkin" value="14:00">
+          </div>
+          <div class="campo">
+            <label for="checkout">Check-out — hora de salida de huéspedes</label>
+            <input type="time" id="checkout" name="checkout" value="12:00">
+          </div>
+        </div>
+      </section>

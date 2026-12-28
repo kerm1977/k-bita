@@ -1,0 +1,347 @@
+@font-face {
+  font-family: 'Ronda';
+  src: url('/static/Ronda-Medium.otf') format('opentype');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ronda';
+  src: url('/static/Ronda-Bold.otf') format('opentype');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* KÁBITA — la marca se escribe con la tipografía Ronda (orden 2026-12-14) */
+/* pin completo — icono + precio siempre visible + titulo progresivo */
+.pin-completo { position: relative; cursor: pointer; }
+.pin-linea { display: flex; align-items: flex-end; gap: 4px; }
+.pin-precio {
+  background: rgba(20, 16, 12, 0.88); color: #f5efe6;
+  font-size: 0.66rem; font-weight: 700; font-family: var(--font-sans, system-ui);
+  padding: 3px 7px; border-radius: 20px; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25); transform: translateY(-4px);
+}
+.pin-titulo-mapa {
+  display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  margin-top: 3px; background: rgba(20,16,12,0.85); color: #f5efe6;
+  font-size: 0.62rem; padding: 2px 8px; border-radius: 10px; white-space: nowrap;
+  max-width: 150px; overflow: hidden; text-overflow: ellipsis;
+}
+.pin-completo.zoom-cercano .pin-titulo-mapa { display: block; }
+.pin-completo.zoom-lejano .pin-precio { font-size: 0.6rem; padding: 2px 5px; }
+.pin-completo.zoom-lejano .pin-cuerpo { width: 24px !important; height: 24px !important; }
+.pin-completo.zoom-lejano .pin-cuerpo svg { width: 10px; height: 10px; }
+html.dark .pin-precio, html.dark .pin-titulo-mapa { background: rgba(245, 235, 220, 0.92); color: #1c1611; }
+
+/* selector de tipo de pin en el registro */
+.selector-pin { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pin-opcion {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--surface, #faf6f1); border: 1.5px solid var(--borde, #e5d9c8);
+  border-radius: 22px; padding: 6px 13px 6px 7px; cursor: pointer;
+  font-size: 0.8rem; font-weight: 600; color: inherit; font-family: inherit;
+  transition: all 0.2s;
+}
+.pin-opcion:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+.pin-opcion.activo { border-color: var(--cafe, #7a5230); box-shadow: 0 0 0 2px rgba(122,82,48,0.25); background: rgba(122,82,48,0.08); }
+.pin-mini {
+  width: 24px; height: 24px; border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg); display: flex; align-items: center; justify-content: center;
+  color: #fff; flex: none;
+}
+.pin-mini svg { transform: rotate(45deg); }
+
+/* firma de la tribu — corazon rojo con latido */
+.footer-tribu {
+  text-align: center; font-size: 0.72rem; color: var(--text-secondary, #8a7a68);
+  padding: 14px 0 6px; letter-spacing: 0.04em;
+}
+.corazon-latiente {
+  color: #d43a3a; display: inline-block; font-size: 0.85rem;
+  animation: latido 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.3); }
+  70% { transform: scale(1); }
+}
+
+/* telefono directo en el modal — tocable para llamar en movil */
+.modal-telefono {
+  display: flex; align-items: center; gap: 9px;
+  margin: 10px 0 12px; padding: 11px 14px;
+  background: var(--surface, #faf6f1); border: 1.5px solid var(--borde, #e5d9c8);
+  border-radius: 12px; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.03em;
+  color: var(--cafe, #7a5230); text-decoration: none;
+  transition: all 0.2s;
+}
+.modal-telefono:hover { box-shadow: 0 4px 14px rgba(122, 82, 48, 0.2); transform: translateY(-1px); }
+.modal-telefono svg { flex: none; }
+
+/* filtro de rango de precios — doble deslizador */
+.rango-precios-wrap { width: 100%; max-width: 520px; margin: 4px auto 10px; }
+.rango-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+.rango-titulo { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
+.rango-valores { font-size: 0.82rem; color: var(--cafe, #7a5230); }
+.rango-slider-doble { position: relative; height: 34px; }
+.rango-pista { position: absolute; top: 15px; left: 0; right: 0; height: 4px; border-radius: 4px; background: var(--borde, #e5d9c8); }
+.rango-relleno { position: absolute; top: 15px; height: 4px; border-radius: 4px; background: var(--cafe, #7a5230); }
+.rango-slider-doble input[type=range] {
+  position: absolute; top: 6px; left: 0; width: 100%; margin: 0;
+  -webkit-appearance: none; appearance: none; background: transparent; pointer-events: none; height: 22px;
+}
+.rango-slider-doble input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; pointer-events: auto;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: var(--cafe, #7a5230); border: 3px solid var(--bg, #fff);
+  box-shadow: 0 2px 7px rgba(0,0,0,0.3); cursor: grab;
+}
+.rango-slider-doble input[type=range]::-moz-range-thumb {
+  pointer-events: auto; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--cafe, #7a5230); border: 3px solid var(--bg, #fff);
+  box-shadow: 0 2px 7px rgba(0,0,0,0.3); cursor: grab;
+}
+
+/* marca de agua — el mapa es de la tribu */
+.marca-agua-mapa {
+  position: absolute; bottom: 8px; left: 10px; z-index: 5;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em;
+  color: rgba(122, 82, 48, 0.55); pointer-events: none;
+  font-family: var(--font-serif, Georgia, serif); font-style: italic;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+html.dark .marca-agua-mapa { color: rgba(220, 190, 150, 0.5); text-shadow: none; }
+
+#mapaBusqueda, #mapaRegistro { position: relative; }
+
+/* velo anti-scroll accidental — se quita al tocar el mapa */
+.velo-mapa {
+  position: absolute; inset: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 14, 8, 0.0); cursor: pointer;
+  transition: background 0.3s;
+}
+.velo-mapa span {
+  background: rgba(20, 16, 12, 0.82); color: #f5efe6;
+  font-size: 0.68rem; font-weight: 600; padding: 6px 12px; border-radius: 18px;
+  max-width: 78%; text-align: center; line-height: 1.3;
+  opacity: 0; transition: opacity 0.25s; pointer-events: none;
+  font-family: var(--font-sans, system-ui);
+}
+.velo-mapa:hover { background: rgba(20, 14, 8, 0.12); }
+.velo-mapa:hover span { opacity: 1; }
+.velo-mapa.oculto { display: none; }
+@media (pointer: coarse) { .velo-mapa span { opacity: 0.85; } }
+
+/* botones de redes sociales en el modal */
+.modal-redes { display: flex; gap: 9px; margin: 8px 0 4px; flex-wrap: wrap; }
+.btn-red-social {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface, #faf6f1); border: 1.5px solid var(--borde, #e5d9c8);
+  color: var(--cafe, #7a5230); transition: all 0.2s; text-decoration: none;
+}
+.btn-red-social:hover { background: var(--cafe, #7a5230); color: #fff; transform: translateY(-2px); box-shadow: 0 5px 12px rgba(122,82,48,0.3); }
+
+/* pin amarillo — fecha especial proxima */
+.pin-estancia.pin-especial { filter: hue-rotate(35deg) saturate(2.2) brightness(1.05); }
+.pin-estancia.pin-especial::after {
+  content: ''; position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid #d4a020; animation: pulsoEspecial 1.6s ease-out infinite; pointer-events: none;
+}
+@keyframes pulsoEspecial { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* responsivo flexbox — pestañas, filtros y footer en pantallas pequeñas */
+@media (max-width: 640px) {
+  .cat-tab { padding: 9px 13px; font-size: 0.78rem; gap: 6px; }
+  .cat-tab svg { width: 13px; height: 13px; flex: none; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-pill { flex: 1 1 calc(50% - 6px); justify-content: center; text-align: center; font-size: 0.76rem; padding: 8px 8px; white-space: normal; }
+  .filter-bar { overflow: hidden; }
+  .filter-meta { flex-wrap: wrap; gap: 8px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 0.82rem; }
+  .footer-inner > div { max-width: 100%; }
+  .search-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .filter-pill { flex: 1 1 100%; }
+}
+
+/* candado del mapa — reloj visual del bloqueo anti accidentes */
+.btn-candado-mapa { display: flex; align-items: center; justify-content: center; }
+.btn-candado-mapa.candado-activo { color: var(--accent-primary, #7a5230); background: rgba(122, 82, 48, 0.12); }
+
+/* arrastre pestañas — fila unica horizontal con desplazamiento organico */
+.category-tabs { cursor: grab; -webkit-overflow-scrolling: touch; }
+.category-tabs.arrastrando { cursor: grabbing; scroll-behavior: auto; user-select: none; }
+.category-tabs.arrastrando .cat-tab { pointer-events: none; }
+
+/* carrusel infinito — tarjetas compactas en fila horizontal con avance automatico */
+.listings-grid {
+  display: flex !important;
+  gap: 26px;
+  overflow-x: auto;
+  scroll-behavior: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.listings-grid::-webkit-scrollbar { display: none; }
+.listings-grid.arrastrando { cursor: grabbing; user-select: none; }
+.listings-grid .property-card {
+  flex: 0 0 292px;
+  width: 292px;
+}
+.listings-grid .card-visual { height: 164px; }
+.listings-grid .card-title { font-size: 0.92rem; }
+.listings-grid .card-desc { font-size: 0.76rem; }
+.listings-grid-inversa { margin-top: 14px; }
+@media (max-width: 640px) {
+  .listings-grid .property-card { flex-basis: 238px; width: 238px; }
+  .listings-grid .card-visual { height: 134px; }
+}
+
+/* tarjeta compacta — precio grande protagonista */
+.price-grande { font-size: 1.6rem !important; font-weight: 800; color: var(--accent-primary, #7a5230); }
+.price-grande span { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary, #8a7c68); }
+.listings-grid .card-body { padding: 12px 14px 8px; }
+.listings-grid .card-tags { margin-top: 8px; }
+.listings-grid .card-footer { padding: 10px 14px 13px; }
+.listings-grid .card-rating { font-size: 0.72rem; }
+.listings-grid .card-location { font-size: 0.74rem; }
+
+/* insignia verificado — debajo de la imagen, ya no encima */
+.badge-verified-abajo { position: static !important; display: inline-flex; align-items: center; gap: 5px; margin: 0 0 8px; padding: 4px 10px; font-size: 0.68rem; border-radius: 20px; background: rgba(91, 117, 83, 0.12); border: 1px solid rgba(91, 117, 83, 0.35); color: var(--verde-bosque, #5b7553); font-weight: 700; backdrop-filter: none; animation: parpadeoVerificado 2.8s ease-in-out infinite; }
+
+@keyframes parpadeoVerificado {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(91, 117, 83, 0.25); }
+  50% { opacity: 0.72; box-shadow: 0 0 8px 1px rgba(91, 117, 83, 0.3); }
+}
+
+/* calificacion debajo del boton de detalles */
+.card-pie-col { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.estrella-card { display: flex; align-items: center; gap: 4px; color: #d4a020; font-size: 1.08rem; margin-top: auto; padding-top: 6px; }
+.estrella-card strong { font-size: 1.18rem; font-weight: 800; color: var(--text-primary, #3d3429); }
+.estrella-card svg { width: 18px; height: 18px; }
+.likes-card { font-size: 0.95rem; font-weight: 700; color: var(--text-secondary, #8a7c68); }
+
+/* calificanos en la pagina de estancia — estrellas tipo booking */
+.calif-caja { display: flex; flex-direction: column; gap: 10px; }
+.calif-estrellas { display: flex; gap: 6px; }
+.calif-estrellas button { background: none; border: none; cursor: pointer; padding: 2px; color: #c9bfa8; transition: transform 0.15s, color 0.15s; }
+.calif-estrellas button:hover { transform: scale(1.18); }
+.calif-estrellas button.encendida { color: #d4a020; }
+.calif-estrellas button svg { display: block; }
+.calif-resumen { font-size: 0.92rem; color: var(--text-secondary, #8a7c68); }
+.calif-resumen strong { color: var(--text-primary, #3d3429); font-size: 1.05rem; }
+.calif-gracias { color: #4a7a3d; font-size: 0.88rem; font-weight: 600; min-height: 1.1em; }
+
+/* precio-protagonista — centrado, grande, con brillo que respira */
+.est-precio-caja { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 10px; border-radius: 14px; background: linear-gradient(135deg, rgba(160,125,58,0.08), rgba(160,125,58,0.03)); border: 1px solid rgba(160,125,58,0.25); margin: 10px 0; animation: respiraPrecio 3.4s ease-in-out infinite; }
+.est-precio-grande { font-size: 2.3rem; font-weight: 800; color: var(--accent-secondary, #a07d3a); letter-spacing: -0.5px; line-height: 1.1; }
+.est-precio-nota { font-size: 0.82rem; color: var(--text-secondary, #8a7c68); margin-top: 3px; }
+@keyframes respiraPrecio {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(160,125,58,0.28); }
+  50% { box-shadow: 0 0 18px 3px rgba(160,125,58,0.22); }
+}
+
+/* calendario de reservacion */
+.res-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+.res-cal-dia-nombre { text-align: center; font-size: 0.7rem; color: var(--text-secondary, #8a7c68); font-weight: 600; padding: 2px 0; }
+.res-dia { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; border-radius: 8px; border: 1px solid rgba(0,0,0,0.06); background: var(--bg-card, #fff); cursor: pointer; transition: transform 0.1s, background 0.15s; user-select: none; }
+.res-dia:hover { transform: scale(1.08); }
+.res-dia.vacio { border: none; background: none; cursor: default; }
+.res-dia.vacio:hover { transform: none; }
+.res-dia.ocupado { background: rgba(180, 60, 50, 0.12); color: #a03c30; border-color: rgba(180,60,50,0.3); cursor: not-allowed; text-decoration: line-through; }
+.res-dia.ocupado:hover { transform: none; }
+.res-dia.pasado { opacity: 0.35; cursor: default; }
+.res-dia.pasado:hover { transform: none; }
+.res-dia.elegido { background: var(--accent-secondary, #a07d3a); color: #fff; border-color: var(--accent-secondary, #a07d3a); font-weight: 700; }
+.res-dia.en-rango { background: rgba(160,125,58,0.2); }
+.res-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.res-nav button { background: none; border: 1px solid rgba(0,0,0,0.12); border-radius: 8px; padding: 4px 12px; cursor: pointer; font-size: 1rem; color: var(--text-primary, #3d3429); }
+.res-nav strong { font-size: 0.92rem; }
+.res-leyenda { display: flex; gap: 12px; font-size: 0.75rem; color: var(--text-secondary, #8a7c68); margin-top: 8px; flex-wrap: wrap; }
+.res-punto { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+.res-resumen { margin-top: 10px; font-size: 0.9rem; min-height: 1.2em; }
+.res-boton { margin-top: 8px; width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--accent-secondary, #a07d3a); color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+.res-boton:disabled { opacity: 0.4; cursor: default; }
+
+/* monto por noche en cada dia del calendario */
+.res-dia { flex-direction: column; gap: 0; line-height: 1.05; padding: 2px 0; }
+.res-dia-monto { font-size: 0.55rem; color: var(--text-secondary, #8a7c68); font-weight: 500; }
+.res-dia.elegido .res-dia-monto, .res-dia.en-rango .res-dia-monto { color: inherit; opacity: 0.85; }
+
+/* dias baratos — verde tenue de temporada baja o promo */
+.res-dia.barato { background: rgba(91, 140, 90, 0.14); border-color: rgba(91,140,90,0.35); }
+.res-dia.barato .res-dia-monto { color: #3d6b3d; font-weight: 700; }
+.res-dia.en-promo { background: rgba(91, 140, 90, 0.18); border-color: rgba(91,140,90,0.45); }
+
+/* lista de promos del registro */
+.promo-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; background: rgba(91,140,90,0.08); border: 1px solid rgba(91,140,90,0.25); border-radius: 9px; margin-top: 6px; font-size: 0.88rem; }
+.promo-item strong { margin-left: auto; color: #3d6b3d; }
+.promo-quitar { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #a03c30; padding: 0 4px; line-height: 1; }
+.temporada-meses { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); }
+
+/* pin con promocion — verdecito cuando se buscan economicos */
+.pin-promo .pin-cuerpo { background: #4a8c5c !important; box-shadow: 0 0 10px 2px rgba(74, 140, 92, 0.45); }
+.pin-promo .pin-precio { color: #2f6b3f; font-weight: 800; }
+
+/* simbolito de novedad — la estancia tiene anuncio o actividad */
+.badge-novedad { display: inline-flex; align-items: center; gap: 4px; font-size: 0.68rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #c9762c, #a0531d); padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; animation: parpadeoVerificado 2.6s ease-in-out infinite; }
+
+/* campana de notificaciones */
+.campana-noti { position: relative; cursor: pointer; padding: 4px; }
+.campana-contador { position: absolute; top: -4px; right: -6px; background: #b03a2e; color: #fff; font-size: 0.62rem; font-weight: 800; min-width: 16px; height: 16px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+.noti-dropdown { position: absolute; top: 34px; right: 0; width: 320px; max-height: 400px; overflow-y: auto; background: var(--bg-card, #fff); border: 1px solid rgba(0,0,0,0.12); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.25); z-index: 9998; padding: 8px; }
+.noti-item { padding: 9px 10px; border-radius: 9px; font-size: 0.83rem; line-height: 1.35; margin-bottom: 4px; }
+.noti-item.sin-leer { background: rgba(160,125,58,0.1); font-weight: 600; }
+.noti-item small { display: block; color: var(--text-secondary, #8a7c68); font-size: 0.68rem; margin-top: 2px; }
+.noti-vacia { text-align: center; padding: 18px; font-size: 0.83rem; color: var(--text-secondary, #8a7c68); }
+
+/* anuncios en la pagina de la estancia */
+.anuncio-item { padding: 9px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.88rem; border-left: 4px solid; }
+.anuncio-item.mantenimiento { background: rgba(212,160,32,0.1); border-color: #d4a020; }
+.anuncio-item.cerrado { background: rgba(176,58,46,0.1); border-color: #b03a2e; }
+.anuncio-item.tormenta { background: rgba(61,110,140,0.1); border-color: #3d6e8c; }
+.anuncio-item.openhouse { background: rgba(91,140,90,0.12); border-color: #5b8c5a; }
+.anuncio-item.noticia { background: rgba(160,125,58,0.08); border-color: #a07d3a; }
+
+/* pildora de notificaciones — elegante, junto al selector de moneda */
+.pill-notificaciones { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.14); background: var(--bg-card, #fff); font-size: 0.78rem; font-weight: 600; color: var(--text-primary, #3d3429); cursor: pointer; position: relative; user-select: none; transition: background 0.2s; }
+.pill-notificaciones:hover { background: rgba(160,125,58,0.08); }
+.pill-notificaciones svg { opacity: 0.75; }
+.pill-notificaciones .campana-contador { top: -5px; right: -4px; }
+.pill-notificaciones .noti-dropdown { right: -6px; }
+
+/* tipografia editorial del titulo — playfair display auto-hospedada, cero cdns */
+@font-face {
+  font-family: 'Lora';
+  src: url('/static/vendor/fuentes/Lora.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ============================================================
+   ENCABEZADO SERIO — marca centrada con aire, acciones a la derecha
+   ============================================================ */
+.site-header { padding: 6px 0; }
+/* rejilla de tres zonas — la marca va en la celda central real, nada flota encima de nada */
+.header-inner { display: flex; align-items: center; min-height: 76px; gap: 8px; }
+.brand-centrada { flex: 1 1 auto; display: flex; justify-content: center; text-decoration: none; color: inherit; min-width: 0; }
+.brand-centrada > div { min-width: 0; }
+.brand-centrada .brand-title { font-family: "Ronda", "Lora", var(--font-serif, serif); font-size: clamp(0.95rem, 3.8vw, 1.65rem); font-weight: 700; letter-spacing: 0.3px; line-height: 1.1; color: var(--accent-primary, #7a5230); white-space: nowrap; }
+.brand-centrada .brand-sub { font-size: clamp(0.5rem, 1.1vw, 0.66rem); letter-spacing: clamp(1px, 0.5vw, 2.6px); text-transform: uppercase; color: var(--text-secondary, #8a7c68); margin-top: 3px; }
+.header-actions { flex: 0 0 auto; display: flex; align-items: center; gap: clamp(4px, 0.8vw, 8px); flex-wrap: nowrap; }
+#themeToggle { position: static; }
+.currency-opt { padding: 5px clamp(6px, 1vw, 12px); font-size: clamp(0.7rem, 1.2vw, 0.85rem); }
+
+/* fondo verde sutil en tarjetas verificadas — home y perfil, PC y movil (orden 2026-12-18) */
+.property-card:has(.escudito-verificado) {
+  background: linear-gradient(160deg, rgba(46, 139, 87, 0.10), rgba(46, 139, 87, 0.04) 55%, transparent);
+  border-color: rgba(46, 139, 87, 0.35);
+}

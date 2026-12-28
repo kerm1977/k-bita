@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/static/favicon-144.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/favicon-192.png">
+  <link rel="shortcut icon" href="/static/favicon.ico">
+  <link rel="apple-touch-icon" href="/static/favicon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Correos — Kábita</title>
+  <link rel="stylesheet" href="{{ PAQUETE_PERFIL_CSS }}" />
+  <link rel="stylesheet" href="/static/css/correos.css" />
+  <style>
+    @font-face { font-family: 'Lora'; src: url('/static/vendor/fuentes/Lora.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <div class="brand-fila brand-fila-logo" style="display:flex;align-items:center;">
+          <img src="/static/logo_kabita.png" alt="Kábita" style="height:clamp(28px,3.4vw,36px);width:auto;display:inline-block;">
+          <div class="brand-sub" style="display:inline-flex;align-items:center;margin-top:0;"><span style="margin:0 5px;color:var(--text-secondary,#8a7c68);font-weight:700;">—</span><svg class="bandera-cr" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="3.33" y="0" fill="#002B7F"/><rect width="30" height="3.33" y="3.33" fill="#fff"/><rect width="30" height="6.67" y="6.66" fill="#CE1126"/><rect width="30" height="3.33" y="13.33" fill="#fff"/><rect width="30" height="3.34" y="16.66" fill="#002B7F"/></svg> Costa Rica <svg class="bandera-cr" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="3.33" y="0" fill="#002B7F"/><rect width="30" height="3.33" y="3.33" fill="#fff"/><rect width="30" height="6.67" y="6.66" fill="#CE1126"/><rect width="30" height="3.33" y="13.33" fill="#fff"/><rect width="30" height="3.34" y="16.66" fill="#002B7F"/></svg></div>
+        </div>
+      </a>
+      <div class="header-actions"></div>
+    </div>
+  </header>
+  <main class="perfil-envoltura">
+    <a href="/perfil" class="btn-volver">‹ Volver a mi perfil</a>
+    <div class="correos-marco">
+      <aside class="correos-lateral">
+        <button type="button" class="btn-reserve correos-redactar" id="btnRedactar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-right:7px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Redactar</button>
+        <nav class="correos-nav" id="bandejaNav">
+          <button type="button" class="corr-tab activo" data-bandeja="recibidos"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>Recibidos <span id="corrSinLeer" class="corr-pill" style="display:none;"></span></button>
+          <button type="button" class="corr-tab" data-bandeja="enviados"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>Enviados</button>
+          <button type="button" class="corr-tab" data-bandeja="archivados"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>Archivados</button>
+          <button type="button" class="corr-tab" data-bandeja="eliminados"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg>Eliminados</button>
+          <button type="button" class="corr-tab" data-bandeja="errores"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Errores</button>
+          <button type="button" class="corr-tab" data-bandeja="contactos"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Contactos</button>
+        </nav>
+      </aside>
+      <div class="corr-encabezado-movil">Correos electrónicos</div>
+      <section class="correos-principal">
+        <div id="correosLista" class="correos-lista"></div>
+
+        <div id="lecturaEnLinea" class="corr-lectura" style="display:none;">
+          <div class="corr-lectura-barra">
+            <button type="button" id="btnVolverLista" class="corr-accion" title="Volver a la lista"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+            <span class="corr-lectura-acciones">
+              <button type="button" id="btnArchivarCorreo" class="corr-accion" title="Archivar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></button>
+              <button type="button" id="btnEliminarCorreo" class="corr-accion" title="Eliminar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg></button>
+              <button type="button" id="btnResponder" class="corr-accion" title="Responder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 015 5v1"/></svg></button>
+              <button type="button" id="btnReenviar" class="corr-accion" title="Reenviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5"/><path d="M20 12H9a5 5 0 00-5 5v1"/></svg></button>
+            </span>
+          </div>
+          <div id="lecturaCuerpo" class="corr-lectura-cuerpo"></div>
+        </div>
+        <div id="redactarEnLinea" class="corr-redactar" style="display:none;">
+          <h2 class="corr-modal-titulo">Correo nuevo</h2>
+          <input type="text" id="redPara" class="corr-input" placeholder="Para — correos separados por coma" autocomplete="off">
+          <div id="redParaChips" class="corr-chips"></div>
+          <div class="corr-cc-fila"><button type="button" id="btnMostrarCc" class="corr-cc-boton">Agregar CC (copia oculta — nadie sabrá que les llegó)</button></div>
+          <div id="redCcZona" style="display:none;">
+            <input type="text" id="redCc" class="corr-input" placeholder="CC — copia oculta, correos separados por coma" autocomplete="off">
+            <div id="redCcChips" class="corr-chips"></div>
+          </div>
+          <input type="text" id="redAsunto" class="corr-input" placeholder="Asunto" maxlength="150">
+          <div class="corr-herramientas" id="wysBarra">
+            <button type="button" data-cmd="undo" title="Deshacer">↶</button>
+            <button type="button" data-cmd="redo" title="Rehacer">↷</button>
+            <span class="corr-sep"></span>
+            <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button>
+            <button type="button" data-cmd="italic" title="Itálica"><i>I</i></button>
+            <button type="button" data-cmd="underline" title="Subrayar"><u>U</u></button>
+            <button type="button" data-cmd="strikeThrough" title="Tachar"><s>S</s></button>
+            <span class="corr-sep"></span>
+            <button type="button" data-cmd="tamMenos" title="Achicar texto">A−</button>
+            <button type="button" data-cmd="tamMas" title="Agrandar texto">A+</button>
+            <span class="corr-sep"></span>
+            <button type="button" data-cmd="insertUnorderedList" title="Lista de viñetas">•≡</button>
+            <button type="button" data-cmd="insertOrderedList" title="Lista enumerada">1≡</button>
+            <button type="button" data-cmd="cita" title="Cita">❝</button>
+          </div>
+          <div id="redCuerpo" class="corr-editor" contenteditable="true"></div>
+          <div id="redError" class="corr-error" style="display:none;"></div>
+          <div class="corr-modal-fila">
+            <button type="button" class="btn-reserve" id="btnEnviarCorreo" style="flex:1;">Enviar</button>
+            <button type="button" class="corr-btn-plano" id="btnCancelarRedactar">Cancelar</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+</main>
+  <script src="/static/js/correos_redactar.js"></script>
+  <script src="/static/js/correos.js"></script>
+</body>
+</html>

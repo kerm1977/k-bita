@@ -1,0 +1,16 @@
+[
+ {
+  "correo": "kenth1977@gmail.com",
+  "hash": "$2b$12$cySLwJefj7pPyX..KwnW5uR/5QCceUtgg.iIQQ1.g6iuhkd8/x4bS",
+  "datos": {
+   "nombre": "Kenneth"
+  }
+ },
+ {
+  "correo": "lthikingcr@gmail.com",
+  "hash": "$2b$12$tPTBw8dm9w59X/kByVeWYOnoqTS9B1ViCrWfsc6K45K3lyhamshn6",
+  "datos": {
+   "nombre": "La Tribu Hiking"
+  }
+ }
+]

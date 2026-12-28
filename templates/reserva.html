@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi reservación — Kábita</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f6f0e7; color: #2c2418; }
+  .rv-envoltura { max-width: 640px; margin: 0 auto; padding: 16px 14px 60px; }
+  .rv-volver { display: inline-block; margin: 8px 0 14px; color: #7a5230; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .rv-tarjeta { background: #FCF9F5; border: 1px solid #DFD5C7; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 12px 32px -10px rgba(44,33,27,.10); }
+  .rv-tarjeta h2 { margin: 0 0 10px; font-size: 16px; color: #7a5230; }
+  .rv-fila { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0e8da; font-size: 14px; flex-wrap: wrap; }
+  .rv-fila:last-child { border-bottom: 0; }
+  .rv-fila b { color: #7a5230; }
+  .rv-comprobante { width: 100%; border-radius: 12px; border: 1px solid #e8dcc8; }
+  .rv-metodos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .rv-metodo { flex: 1; min-width: 100px; padding: 11px 8px; border-radius: 11px; border: 1.5px solid #d8c9a8; background: #fff; cursor: pointer; font-weight: 700; font-size: 13px; text-align: center; }
+  .rv-metodo.activo { border-color: #7a5230; background: #7a5230; color: #fff; }
+  .rv-campo { width: 100%; padding: 11px; border: 1.5px solid #d8c9a8; border-radius: 10px; font-size: 14px; box-sizing: border-box; margin-top: 8px; }
+  .rv-nota { font-size: 12px; color: #8a7c68; margin-top: 6px; }
+  .rv-guardar { width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 11px; background: #218838; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .rv-aviso { font-size: 13px; margin-top: 8px; min-height: 18px; }
+  .rv-monedas { display: flex; gap: 8px; margin-top: 8px; }
+  .rv-moneda { flex: 1; padding: 9px; border-radius: 10px; border: 1.5px solid #d8c9a8; background: #fff; cursor: pointer; font-size: 13px; font-weight: 700; }
+  .rv-moneda.activo { border-color: #7a5230; background: #f0e6d2; }
+  .rv-peligro { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rv-btn-peligro { flex: 1; min-width: 140px; padding: 12px; border-radius: 11px; border: 1.5px solid #c0392b; background: #fff; color: #c0392b; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .rv-btn-peligro.eliminar { background: #c0392b; color: #fff; }
+  .rv-descargar { width: 100%; margin-top: 10px; padding: 12px; border: 0; border-radius: 11px; background: #7a5230; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; text-align: center; display: block; text-decoration: none; box-sizing: border-box; }
+  .rv-modal-fondo { position: fixed; inset: 0; background: rgba(44,36,24,.55); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 18px; box-sizing: border-box; }
+  .rv-modal { background: #fff; border-radius: 16px; padding: 22px 18px; max-width: 380px; width: 100%; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+  .rv-modal h3 { margin: 0 0 8px; color: #7a5230; font-size: 16px; }
+  .rv-modal p { margin: 0 0 14px; font-size: 14px; color: #5a4c3a; line-height: 1.45; }
+  .rv-modal-botones { display: flex; gap: 10px; margin-top: 14px; }
+  .rv-modal-botones button { flex: 1; padding: 11px; border-radius: 10px; border: 1.5px solid #d8c9a8; font-weight: 700; font-size: 13.5px; cursor: pointer; background: #fff; }
+  .rv-modal-botones .rv-confirma { background: #c0392b; border-color: #c0392b; color: #fff; }
+  .rv-modal input { width: 100%; padding: 11px; border: 1.5px solid #d8c9a8; border-radius: 10px; font-size: 14px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div class="rv-envoltura">
+  <a class="rv-volver" href="/mis-reservaciones" id="rvVolver">← volver atrás</a>
+  <div id="rvContenido"><p style="text-align:center;color:#8a7c68;">cargando tu reservación…</p></div>
+</div>
+<script src="/static/vendor/qrcode.min.js"></script>
+<script>
+var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+function fmtF(f) {
+  if (!f) return '';
+  var d = new Date(f + 'T12:00:00');
+  return d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear();
+}
+function fmtCreada(ts) {
+  if (!ts) return '—';
+  try {
+    return new Date(ts * 1000).toLocaleString('es-CR', { timeZone: 'America/Costa_Rica', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+  } catch (e) { return '—'; }
+}
+var idRes = location.pathname.split('/').pop();
+var reserva = null;
+var metodoElegido = '';
+var monedaElegida = 'colones';
+
+function pintar() {
+  var r = reserva;
+  var pago = r.pago || {};
+  var metodoTxt = pago.metodo ? ({sinpe: 'SINPE Móvil', transferencia: 'Transferencia bancaria', efectivo: 'Efectivo'})[pago.metodo] : '';
+  document.getElementById('rvContenido').innerHTML =
+    '<div class="rv-tarjeta"><h2>' + esc(r.estancia) + '</h2>'
+    + '<div class="rv-fila"><span>huésped</span><b>' + esc(r.huesped_nombre || '—') + '</b></div>'
+    + '<div class="rv-fila"><span>correo</span><b>' + esc(r.huesped_correo) + '</b></div>'
+    + '<div class="rv-fila"><span>teléfono</span><b>' + esc(r.huesped_telefono || '—') + '</b></div>'
+    + '<div class="rv-fila"><span>número de reservación</span><b>' + esc(r.referencia || '—') + '</b></div>'
+    + '<div class="rv-fila"><span>hospedaje</span><b>' + fmtF(r.entrada) + ' → ' + fmtF(r.salida) + '</b></div>'
+    + '<div class="rv-fila"><span>noches · personas</span><b>' + (r.noches || '') + ' · ' + (r.personas || 1) + '</b></div>'
+    + '<div class="rv-fila"><span>precio cancelado</span><b>₡' + Number(r.precio || 0).toLocaleString('es-CR') + '</b></div>'
+    + '<div class="rv-fila"><span>estado de la reservación</span><b>' + esc(r.estado || 'confirmada') + '</b></div>'
+    + '<div class="rv-fila"><span>reservación creada</span><b>' + fmtCreada(r.momento) + '</b></div>'
+    + (metodoTxt ? '<div class="rv-fila"><span>forma de pago registrada</span><b>' + metodoTxt + (pago.detalle ? ' — ' + esc(pago.detalle) : '') + (pago.moneda ? ' (' + pago.moneda + ')' : '') + '</b></div>' : '')
+    + '</div>'
+    + '<div class="rv-tarjeta"><h2>Comprobante</h2><img class="rv-comprobante" id="rvImg" alt="comprobante de la reservación">'
+    + '<a class="rv-descargar" id="rvDescargar" download="comprobante-kabita.png">Descargar comprobante</a>'
+    + '<p class="rv-nota">Presentalo al llegar al comercio.</p></div>'
+    + '<div class="rv-tarjeta"><h2>¿Cómo cancelaste?</h2>'
+    + '<div class="rv-metodos">'
+    + '<button type="button" class="rv-metodo" data-m="sinpe">SINPE Móvil</button>'
+    + '<button type="button" class="rv-metodo" data-m="transferencia">Transferencia</button>'
+    + '<button type="button" class="rv-metodo" data-m="efectivo">Efectivo</button>'
+    + '</div>'
+    + '<div id="rvDetallePago"></div>'
+    + '<button type="button" class="rv-guardar" id="rvGuardar" style="display:none;">Guardar forma de pago</button>'
+    + '<div class="rv-aviso" id="rvAviso"></div></div>'
+    + '<div class="rv-tarjeta"><h2>Estado de la reservación</h2>'
+    + '<div class="rv-peligro">'
+    + '<button type="button" class="rv-btn-peligro" id="rvCancelar">Cancelar reservación</button>'
+    + '<button type="button" class="rv-btn-peligro eliminar" id="rvEliminar">Eliminar reservación</button>'
+    + '</div>'
+    + '<p class="rv-nota">cancelar la quita de tu lista pero queda en el registro del anfitrión; eliminar la borra por completo — las dos piden doble confirmación.</p>'
+    + '<div class="rv-aviso" id="rvAvisoPeligro"></div></div>';
+
+  pintarComprobante(r);
+  document.querySelectorAll('.rv-metodo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      metodoElegido = btn.dataset.m;
+      document.querySelectorAll('.rv-metodo').forEach(function (x) { x.classList.toggle('activo', x === btn); });
+      pintarDetallePago();
+    });
+  });
+  document.getElementById('rvCancelar').addEventListener('click', function () { flujoPeligro('cancelar'); });
+  document.getElementById('rvEliminar').addEventListener('click', function () { flujoPeligro('eliminar'); });
+  if (pago.metodo) {
+    metodoElegido = pago.metodo;
+    monedaElegida = pago.moneda || 'colones';
+    document.querySelectorAll('.rv-metodo').forEach(function (x) { x.classList.toggle('activo', x.dataset.m === pago.metodo); });
+    pintarDetallePago(pago.detalle || '');
+  }
+}
+
+function pintarDetallePago(detallePrevio) {
+  var zona = document.getElementById('rvDetallePago');
+  var btnG = document.getElementById('rvGuardar');
+  btnG.style.display = metodoElegido ? '' : 'none';
+  if (metodoElegido === 'sinpe') {
+    zona.innerHTML = '<input class="rv-campo" id="rvDetalle" placeholder="número de SINPE con que se realizó" inputmode="tel" value="' + esc(detallePrevio || '') + '">'
+      + '<p class="rv-nota">el número de teléfono SINPE desde el que hiciste el pago</p>';
+  } else if (metodoElegido === 'transferencia') {
+    zona.innerHTML = '<input class="rv-campo" id="rvDetalle" placeholder="número de cuenta que recibió el pago" inputmode="numeric" value="' + esc(detallePrevio || '') + '">'
+      + '<p class="rv-nota">la cuenta bancaria del comercio a la que transferiste</p>';
+  } else if (metodoElegido === 'efectivo') {
+    zona.innerHTML = '<div class="rv-monedas">'
+      + '<button type="button" class="rv-moneda' + (monedaElegida === 'colones' ? ' activo' : '') + '" data-mon="colones">₡ colones</button>'
+      + '<button type="button" class="rv-moneda' + (monedaElegida === 'dolares' ? ' activo' : '') + '" data-mon="dolares">$ dólares</button>'
+      + '</div><p class="rv-nota">la moneda en que cancelaste en efectivo</p>';
+    zona.querySelectorAll('.rv-moneda').forEach(function (bm) {
+      bm.addEventListener('click', function () {
+        monedaElegida = bm.dataset.mon;
+        zona.querySelectorAll('.rv-moneda').forEach(function (x) { x.classList.toggle('activo', x === bm); });
+      });
+    });
+  } else {
+    zona.innerHTML = '';
+  }
+  btnG.onclick = async function () {
+    var detalle = '';
+    var inp = document.getElementById('rvDetalle');
+    if (inp) detalle = inp.value.trim();
+    var r = await fetch('/api/v1/reserva-detalle/' + idRes + '/pago', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ metodo: metodoElegido, detalle: detalle, moneda: monedaElegida })
+    }).then(function (x) { return x.json(); });
+    var aviso = document.getElementById('rvAviso');
+    if (r.ok) {
+      aviso.textContent = 'forma de pago guardada';
+      aviso.style.color = '#218838';
+      reserva.pago = r.pago;
+      setTimeout(pintar, 900);
+    } else {
+      aviso.textContent = r.error || 'no se pudo guardar';
+      aviso.style.color = '#c0392b';
+    }
+  };
+}
+
+function pintarComprobante(r) {
+  var lienzo = document.createElement('canvas');
+  lienzo.width = 840; lienzo.height = 472;
+  var ctx = lienzo.getContext('2d');
+  ctx.fillStyle = '#f6f0e7'; ctx.fillRect(0, 0, 840, 472);
+  var dg = ctx.createLinearGradient(0, 0, 840, 0);
+  dg.addColorStop(0, '#a07d3a'); dg.addColorStop(1, '#7a5230');
+  ctx.fillStyle = dg; ctx.fillRect(0, 0, 840, 86);
+  ctx.fillStyle = '#fff'; ctx.font = '700 30px system-ui, sans-serif';
+  ctx.fillText('KÁBITA', 34, 44);
+  ctx.font = '400 17px system-ui, sans-serif';
+  ctx.fillText('Comprobante de reservación — Kábita', 34, 70);
+  var fE = new Date(r.entrada + 'T12:00:00');
+  var fS = new Date(r.salida + 'T12:00:00');
+  ctx.fillStyle = '#2c2418'; ctx.font = '800 26px system-ui, sans-serif';
+  ctx.fillText((r.estancia || '').slice(0, 32), 34, 140);
+  ctx.fillStyle = '#8a7c68'; ctx.font = '400 15px system-ui, sans-serif';
+  ctx.fillText('ENTRADA', 34, 185); ctx.fillText('SALIDA', 250, 185); ctx.fillText('NOCHES', 450, 185);
+  ctx.fillStyle = '#7a5230'; ctx.font = '800 24px system-ui, sans-serif';
+  ctx.fillText(fE.getDate() + ' ' + MESES[fE.getMonth()].slice(0, 3), 34, 216);
+  ctx.fillText(fS.getDate() + ' ' + MESES[fS.getMonth()].slice(0, 3), 250, 216);
+  ctx.fillText(String(r.noches || ''), 450, 216);
+  ctx.fillStyle = '#8a7c68'; ctx.font = '400 15px system-ui, sans-serif';
+  ctx.fillText('HUÉSPEDES', 34, 260); ctx.fillText('TOTAL', 250, 260);
+  ctx.fillStyle = '#2c2418'; ctx.font = '700 20px system-ui, sans-serif';
+  ctx.fillText(String(r.personas || 1) + (r.personas > 1 ? ' personas' : ' persona'), 34, 288);
+  ctx.fillText('₡' + Number(r.precio || 0).toLocaleString('es-CR'), 250, 288);
+  ctx.fillStyle = '#8a7c68'; ctx.font = '400 15px system-ui, sans-serif';
+  ctx.fillText('HUÉSPED', 34, 320);
+  ctx.fillStyle = '#2c2418'; ctx.font = '700 18px system-ui, sans-serif';
+  ctx.fillText((r.huesped_nombre || '').slice(0, 40), 34, 344);
+  ctx.font = '400 14px system-ui, sans-serif'; ctx.fillStyle = '#5a4c3a';
+  ctx.fillText(((r.huesped_correo || '') + (r.huesped_telefono ? '  ·  ' + r.huesped_telefono : '')).slice(0, 52), 34, 366);
+  ctx.fillStyle = '#8a7c68'; ctx.font = '400 13px system-ui, sans-serif';
+  ctx.fillText('Presentá este comprobante al llegar al comercio.', 34, 398);
+  ctx.fillStyle = '#7a5230'; ctx.font = '700 15px system-ui, sans-serif';
+  ctx.fillText('REFERENCIA', 610, 140);
+  ctx.font = '800 22px system-ui, sans-serif';
+  ctx.fillText(r.referencia || '—', 610, 170);
+  try {
+    var qr = qrcode(0, 'M');
+    qr.addData(r.referencia || '');
+    qr.make();
+    var modulos = qr.getModuleCount();
+    var margen = 3;
+    var celda = Math.max(4, Math.floor(150 / (modulos + margen * 2)));
+    var lado = celda * modulos;
+    var cajaQr = lado + celda * margen * 2;
+    var x0 = 610 + Math.floor((180 - cajaQr) / 2) + celda * margen;
+    var y0 = 196 + celda * margen;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x0 - celda * margen, y0 - celda * margen, cajaQr, cajaQr);
+    ctx.fillStyle = '#2c2418';
+    for (var filaQ = 0; filaQ < modulos; filaQ++) {
+      for (var colQ = 0; colQ < modulos; colQ++) {
+        if (qr.isDark(filaQ, colQ)) ctx.fillRect(x0 + colQ * celda, y0 + filaQ * celda, celda, celda);
+      }
+    }
+    ctx.fillStyle = '#8a7c68';
+    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.fillText('ESCANEÁ TU RESERVA', x0 - celda * margen, y0 + lado + celda * margen + 16);
+  } catch (e) {
+    ctx.fillStyle = '#8a7c68';
+    ctx.font = '400 12px system-ui, sans-serif';
+    ctx.fillText('presentá esta referencia al llegar', 610, 260);
+  }
+  ctx.font = '400 12px system-ui, sans-serif'; ctx.fillStyle = '#8a7c68';
+  ctx.fillText(fmtF(r.entrada) + ' — ' + fmtF(r.salida), 34, 446);
+  ctx.fillText('kábita · costa rica', 610, 446);
+  var urlImg = lienzo.toDataURL('image/png');
+  document.getElementById('rvImg').src = urlImg;
+  var desc = document.getElementById('rvDescargar');
+  if (desc) desc.href = urlImg;
+}
+
+function modalFondo(html) {
+  var fondo = document.createElement('div');
+  fondo.className = 'rv-modal-fondo';
+  fondo.innerHTML = '<div class="rv-modal">' + html + '</div>';
+  document.body.appendChild(fondo);
+  return fondo;
+}
+
+function flujoPeligro(tipo) {
+  // doble confirmacion: primero la pregunta y despues la palabra exacta en mayusculas (orden literal 2026-12-25)
+  var esCancelar = tipo === 'cancelar';
+  var verbo = esCancelar ? 'cancelar' : 'eliminar';
+  var m1 = modalFondo(
+    '<h3>¿Estás seguro?</h3>'
+    + '<p>Vas a <b>' + verbo + '</b> esta reservación. ' + (esCancelar ? 'Desaparece de tu lista pero queda en el registro del anfitrión.' : 'Esta acción la borra por completo y no se puede deshacer.') + '</p>'
+    + '<div class="rv-modal-botones"><button type="button" data-x="no">no, volver</button>'
+    + '<button type="button" class="rv-confirma" data-x="si">sí, continuar</button></div>');
+  m1.addEventListener('click', function (ev) {
+    var x = ev.target.dataset && ev.target.dataset.x;
+    if (!x) { if (ev.target === m1) m1.remove(); return; }
+    m1.remove();
+    if (x !== 'si') return;
+    var palabra = esCancelar ? 'CANCELAR' : (reserva.referencia || '');
+    var pide = esCancelar
+      ? 'Escribí <b>CANCELAR</b> en mayúsculas para confirmar.'
+      : 'Escribí la referencia exacta de la reservación en mayúsculas: <b>' + esc(reserva.referencia || '') + '</b>';
+    var m2 = modalFondo(
+      '<h3>Confirmación final</h3><p>' + pide + '</p>'
+      + '<input id="rvPalabra" autocomplete="off" placeholder="' + (esCancelar ? 'CANCELAR' : 'referencia exacta') + '">'
+      + '<div class="rv-aviso" id="rvAvisoModal" style="color:#c0392b;"></div>'
+      + '<div class="rv-modal-botones"><button type="button" data-x="no">volver</button>'
+      + '<button type="button" class="rv-confirma" data-x="si">' + verbo + '</button></div>');
+    m2.addEventListener('click', async function (ev2) {
+      var x2 = ev2.target.dataset && ev2.target.dataset.x;
+      if (!x2) { if (ev2.target === m2) m2.remove(); return; }
+      if (x2 === 'no') { m2.remove(); return; }
+      var escrito = (document.getElementById('rvPalabra').value || '').trim();
+      var avisoM = document.getElementById('rvAvisoModal');
+      var cuerpo = esCancelar ? { confirmacion: escrito } : { referencia: escrito };
+      var r = await fetch('/api/v1/reserva-detalle/' + idRes + '/' + tipo, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cuerpo)
+      }).then(function (xx) { return xx.json(); });
+      if (r.ok) {
+        m2.remove();
+        document.getElementById('rvContenido').innerHTML = '<p style="text-align:center;color:#218838;padding:30px 0;">reservación ' + (esCancelar ? 'cancelada' : 'eliminada') + ' — volviendo a tu perfil…</p>';
+        setTimeout(function () { location.href = '/mis-reservaciones'; }, 1400);
+      } else {
+        avisoM.textContent = r.error || 'no se pudo';
+      }
+    });
+  });
+}
+
+
+document.getElementById('rvVolver').addEventListener('click', function (ev) {
+  if (window.history.length > 1) { ev.preventDefault(); window.history.back(); }
+});
+fetch('/api/v1/reserva-detalle/' + idRes).then(function (x) { return x.json(); }).then(function (d) {
+  if (!d.ok) {
+    document.getElementById('rvContenido').innerHTML = '<p style="text-align:center;color:#c0392b;">' + esc(d.error || 'no se pudo cargar') + '</p>';
+    return;
+  }
+  reserva = d.reserva;
+  pintar();
+});
+</script>
+<script src="/static/js/traductor.js"></script>
+</body>
+</html>

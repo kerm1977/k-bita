@@ -1,0 +1,9 @@
+# lo que jamas viaja al contenedor — las bases son del volumen, no del repo
+*.db
+*.db-wal
+*.db-shm
+.env
+static/uploads
+__pycache__
+*.pyc
+.git

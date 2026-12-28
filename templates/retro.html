@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>¿Cómo te sentiste en {{ nombre }}?</title>
+  <link rel="stylesheet" href="{{ PAQUETE_RETRO_CSS }}" />
+  <style>
+    body { background: var(--bg-surface, #fcf9f5); margin: 0; font-family: inherit; }
+
+    .retro-caja {
+      width: min(430px, 100vw); margin: 0 auto; padding: 5vh 16px 60px; box-sizing: border-box;
+    }
+    .retro-carta {
+      background: var(--bg-card, #fff); border-radius: 18px; padding: 26px 22px;
+      box-shadow: 0 4px 24px rgba(122,82,48,0.12); border: 1px solid rgba(160,125,58,0.16);
+    }
+    .retro-corazon { font-size: 2rem; text-align: center; margin-bottom: 6px; }
+    .retro-carta h1 { font-size: 1.25rem; text-align: center; margin: 0 0 6px; color: var(--text-primary, #3d2c1e); }
+    .retro-carta .retro-sub { text-align: center; font-size: 0.92rem; color: var(--text-secondary, #8a7c68); margin: 0 0 18px; line-height: 1.5; }
+    .retro-ficha-local { text-align: center; }
+    .retro-local-datos { font-size: 0.88rem; color: var(--accent-primary, #a07d3a); font-weight: 700; margin: 0 0 6px; }
+    .retro-local-tel {
+      display: inline-flex; align-items: center; gap: 2px; margin-bottom: 8px;
+      color: #25d366; font-weight: 800; font-size: 0.92rem; text-decoration: none;
+      padding: 5px 12px; border-radius: 999px; background: rgba(37,211,102,0.08);
+      border: 1px solid rgba(37,211,102,0.3);
+    }
+    .retro-estrellas { display: flex; justify-content: center; gap: 8px; margin: 10px 0 18px; }
+    .retro-estrellas button {
+      background: none; border: none; cursor: pointer; padding: 4px;
+      transition: transform 0.12s;
+    }
+    .retro-estrellas button:hover { transform: scale(1.18); }
+    .retro-estrellas svg { width: 40px; height: 40px; fill: #ddd0bd; transition: fill 0.15s; }
+    .retro-estrellas button.encendida svg { fill: #d4af37; }
+    .retro-carta textarea {
+      width: 100%; box-sizing: border-box; min-height: 110px; border-radius: 12px;
+      border: 1.5px solid rgba(160,125,58,0.3); padding: 12px; font-family: inherit;
+      font-size: 0.95rem; resize: vertical; background: var(--bg-surface, #fcf9f5);
+    }
+    .retro-etiquetas-titulo { text-align: center; font-weight: 700; font-size: 0.95rem; color: var(--text-primary, #3d2c1e); margin: 4px 0 10px; }
+    .retro-etiquetas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+    .retro-etiqueta {
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-family: inherit;
+      font-size: 0.85rem; font-weight: 700; border: 1.5px solid rgba(160,125,58,0.4);
+      background: var(--bg-surface, #fcf9f5); color: var(--text-secondary, #8a7c68);
+      transition: all 0.15s;
+    }
+    .retro-etiqueta.elegida {
+      background: linear-gradient(135deg, #a07d3a, #d4af37); color: #fff;
+      border-color: transparent; box-shadow: 0 3px 10px rgba(160,125,58,0.3);
+    }
+    .retro-consent {
+      display: none; margin: 12px 0; padding: 12px; border-radius: 12px;
+      background: rgba(45,138,78,0.07); border: 1.5px dashed #2d8a4e;
+      font-size: 0.88rem; line-height: 1.45;
+    }
+    .retro-consent label { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; }
+    .retro-consent input { margin-top: 3px; }
+    .retro-boton {
+      width: 100%; padding: 14px; margin-top: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #a07d3a, #d4af37); color: #fff;
+      font-weight: 800; font-size: 1rem; cursor: pointer; font-family: inherit;
+    }
+    .retro-boton:disabled { opacity: 0.55; cursor: default; }
+    .retro-aviso { text-align: center; font-size: 0.88rem; margin-top: 10px; min-height: 20px; }
+    .retro-gracias { display: none; text-align: center; padding: 20px 6px; }
+    .retro-gracias h2 { color: #2d8a4e; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main class="retro-caja">
+    <div class="retro-carta" id="retroCarta">
+      <div class="retro-corazon">🌿</div>
+      <div class="retro-ficha-local">
+        <h1>¿Cómo te sentiste con {{ nombre }}?</h1>
+        {% if tipo or zona %}
+        <p class="retro-local-datos">{% if tipo %}{{ tipo }}{% endif %}{% if tipo and zona %} · {% endif %}{% if zona %}{{ zona }}{% endif %}</p>
+        {% endif %}
+        {% if telefono %}
+        <a class="retro-local-tel" href="https://wa.me/506{{ telefono[-8:] }}" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px; margin-right:4px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+          +506 {{ telefono[-8:] }}
+        </a>
+        {% endif %}
+      </div>
+      <p class="retro-sub">Gracias por haberte hospedado con nosotros. ¿Cómo te sentiste durante toda tu estadía? Cualquier detalle que querás mencionarnos para nuestra propia retroalimentación y mejora es bienvenido — y te agradeceríamos que nos califiqués.</p>
+      <div class="retro-estrellas" id="retroEstrellas">
+        <button type="button" data-n="1" aria-label="1 estrella"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" data-n="2" aria-label="2 estrellas"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" data-n="3" aria-label="3 estrellas"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" data-n="4" aria-label="4 estrellas"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" data-n="5" aria-label="5 estrellas"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+      </div>
+      <p class="retro-etiquetas-titulo">Contanos cómo estuvo tu estadía</p>
+      <div class="retro-etiquetas" id="retroEtiquetas">
+        <button type="button" class="retro-etiqueta" data-eti="Estuvo excelente">Estuvo excelente</button>
+        <button type="button" class="retro-etiqueta" data-eti="Estuvo muy buena">Estuvo muy buena</button>
+        <button type="button" class="retro-etiqueta" data-eti="Estuvo perfecto">Estuvo perfecto</button>
+        <button type="button" class="retro-etiqueta" data-eti="Estuvo más o menos">Estuvo más o menos</button>
+        <button type="button" class="retro-etiqueta" data-eti="No estuvo bien">No estuvo bien</button>
+        <button type="button" class="retro-etiqueta" data-eti="Prefiero no comentarlo">Prefiero no comentarlo</button>
+      </div>
+      <textarea id="retroComentario" maxlength="800" placeholder="O contanos con tus palabras cómo te sentiste en tu estadía — es privado para el anfitrión (opcional)"></textarea>
+      <div class="retro-consent" id="retroConsent">
+        <label>
+          <input type="checkbox" id="retroPublico">
+          <span>¡Qué alegría que la pasaste tan bien! ¿Permitís que tu comentario sea <strong>público</strong> para que otras personas vean tu experiencia junto a las estrellas?</span>
+        </label>
+      </div>
+      <button type="button" class="retro-boton" id="retroEnviar" disabled>Enviar calificación</button>
+      <p class="retro-aviso" id="retroAviso"></p>
+    </div>
+    <div class="retro-carta retro-gracias" id="retroGracias">
+      <div style="font-size:2.4rem;">💚</div>
+      <h2>¡Gracias de corazón!</h2>
+      <p style="color:var(--text-secondary,#8a7c68); font-size:0.95rem; line-height:1.5;">Tu calificación ya suma para {{ nombre }} — y tu retroalimentación llegó directo al anfitrión. Pura vida por ayudar a crecer a la comunidad.</p>
+      <a href="/estancia/{{ estancia_id }}" style="display:inline-block; margin-top:12px; color:var(--accent-primary,#7a5230); font-weight:800;">Ver el comercio</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      const idEstancia = '{{ estancia_id }}';
+      // el anfitrion jamas se autocalifica — si abre su propio enlace de calificacion,
+      // modal con salida a su estancia o a su cuenta (orden 2026-12-20)
+      fetch('/api/v1/perfil').then((r) => r.json()).then((d) => {
+        if (!d || !d.ok) return;
+        const mia = (d.estancias || []).some((x) => String(x.id) === String(idEstancia));
+        if (!mia) return;
+        const velo = document.createElement('div');
+        velo.style.cssText = 'position:fixed; inset:0; background:rgba(20,14,8,0.72); z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px;';
+        velo.innerHTML =
+          '<div style="background:#fffdf8; border-radius:16px; max-width:380px; width:100%; padding:26px 22px; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,0.35); font-family:inherit;">' +
+            '<div style="font-size:2.2rem; margin-bottom:8px;">⭐</div>' +
+            '<h2 style="margin:0 0 10px; font-size:1.15rem; color:#4a3826;">No podés autocalificarte</h2>' +
+            '<p style="margin:0 0 18px; font-size:0.92rem; line-height:1.55; color:#7a6a55;">Esta es tu propia estancia — las calificaciones las dejan tus huéspedes. Compartí este enlace con ellos después de su estadía.</p>' +
+            '<a href="/estancia/' + encodeURIComponent(idEstancia) + '" style="display:block; padding:12px; margin-bottom:10px; border-radius:10px; background:linear-gradient(135deg,#2d8a4e,#34a853); color:#fff; font-weight:800; text-decoration:none;">Volver a tu estancia</a>' +
+            '<a href="/perfil" style="display:block; padding:12px; border-radius:10px; border:2px solid #c9b99a; color:#6a5638; font-weight:800; text-decoration:none;">Volver a tu cuenta</a>' +
+          '</div>';
+        document.body.appendChild(velo);
+      }).catch(() => {});
+      let estrellas = 0;
+      const botones = document.querySelectorAll('#retroEstrellas button');
+      const comentario = document.getElementById('retroComentario');
+      const consent = document.getElementById('retroConsent');
+      const enviar = document.getElementById('retroEnviar');
+      const aviso = document.getElementById('retroAviso');
+
+      // huella de invitado — un voto por navegador, sin cuenta necesaria
+      let huella = localStorage.getItem('retro_huella');
+      if (!huella) {
+        huella = Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem('retro_huella', huella);
+      }
+
+      let etiquetaElegida = '';
+      function textoTotal() {
+        // el comentario es la etiqueta elegida mas el texto libre — cualquiera de los dos cuenta
+        const partes = [];
+        if (etiquetaElegida) partes.push(etiquetaElegida);
+        const libre = comentario.value.trim();
+        if (libre) partes.push(libre);
+        return partes.join(' — ');
+      }
+      function revisarConsent() {
+        // la doble condicion exacta: 4-5 estrellas Y hay comentario (etiqueta o texto) — si no, jamas aparece
+        const hayTexto = textoTotal().length > 0;
+        consent.style.display = (estrellas >= 4 && hayTexto) ? 'block' : 'none';
+      }
+      document.querySelectorAll('.retro-etiqueta').forEach((eti) => {
+        eti.addEventListener('click', () => {
+          const activa = eti.classList.contains('elegida');
+          document.querySelectorAll('.retro-etiqueta').forEach((x) => x.classList.remove('elegida'));
+          if (!activa) {
+            eti.classList.add('elegida');
+            etiquetaElegida = eti.dataset.eti;
+          } else {
+            etiquetaElegida = '';
+          }
+          revisarConsent();
+        });
+      });
+
+      botones.forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          const n = parseInt(btn.dataset.n, 10);
+          botones.forEach((b) => b.classList.toggle('encendida', parseInt(b.dataset.n, 10) <= n));
+        });
+        btn.addEventListener('click', () => {
+          estrellas = parseInt(btn.dataset.n, 10);
+          botones.forEach((b) => b.classList.toggle('encendida', parseInt(b.dataset.n, 10) <= estrellas));
+          enviar.disabled = false;
+          revisarConsent();
+        });
+      });
+      document.getElementById('retroEstrellas').addEventListener('mouseleave', () => {
+        botones.forEach((b) => b.classList.toggle('encendida', parseInt(b.dataset.n, 10) <= estrellas));
+      });
+      comentario.addEventListener('input', revisarConsent);
+
+      enviar.addEventListener('click', async () => {
+        if (!estrellas) return;
+        enviar.disabled = true;
+        aviso.textContent = 'Enviando…';
+        aviso.style.color = 'var(--text-secondary,#8a7c68)';
+        try {
+          const res = await fetch('/api/v1/estancias/' + encodeURIComponent(idEstancia) + '/calificar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              estrellas: estrellas,
+              comentario: textoTotal(),
+              publico: document.getElementById('retroPublico').checked,
+              invitado: huella,
+            }),
+          });
+          const d = await res.json();
+          if (d.ok) {
+            document.getElementById('retroCarta').style.display = 'none';
+            document.getElementById('retroGracias').style.display = 'block';
+            // regreso automatico a los detalles del comercio que se califico
+            setTimeout(() => { window.location.href = '/estancia/' + encodeURIComponent(idEstancia); }, 2200);
+          } else {
+            aviso.textContent = d.error || 'No se pudo enviar — intentá de nuevo';
+            aviso.style.color = '#c0392b';
+            enviar.disabled = false;
+          }
+        } catch (e) {
+          aviso.textContent = 'Sin conexión — intentá de nuevo';
+          aviso.style.color = '#c0392b';
+          enviar.disabled = false;
+        }
+      });
+    })();
+  </script>
+<script src="{{ PAQUETE_RETRO_JS }}"></script>
+</body>
+</html>

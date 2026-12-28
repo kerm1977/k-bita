@@ -1,0 +1,24 @@
+[
+  {
+    "reporte_id": 3,
+    "propiedad": 2,
+    "reportante": "anonimo",
+    "etiqueta": "fraude",
+    "detalle": "Prueba del sistema de gestion de reportes",
+    "momento": 1797026173,
+    "resolucion": "resuelto",
+    "resuelto_por": "kenth1977@gmail.com",
+    "momento_resolucion": 1797026178
+  },
+  {
+    "reporte_id": 4,
+    "propiedad": 2,
+    "reportante": "anonimo",
+    "etiqueta": "fraude",
+    "detalle": "Prueba del sistema de gestion de reportes",
+    "momento": 1797026248,
+    "resolucion": "resuelto",
+    "resuelto_por": "kenth1977@gmail.com",
+    "momento_resolucion": 1797026252
+  }
+]

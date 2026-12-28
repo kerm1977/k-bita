@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/static/favicon-144.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/favicon-192.png">
+  <link rel="shortcut icon" href="/static/favicon.ico">
+  <link rel="apple-touch-icon" href="/static/favicon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Estancia — Kábita Costa Rica</title>
+  <link rel="stylesheet" href="{{ PAQUETE_ESTANCIA_CSS }}" />
+</head>
+<body>
+  {% if estancia_id %}<script>window._estanciaIdServidor = "{{ estancia_id }}";</script>{% endif %}
+  <main class="estancia-wrap">
+    <a href="/" class="estancia-volver">← Volver a estancias</a>
+    <div id="estanciaContenido" class="estancia-contenido">
+      <p class="estancia-cargando">Cargando la estancia…</p>
+    </div>
+  </main>
+<script src="{{ PAQUETE_ESTANCIA_JS }}"></script>
+</body>
+</html>

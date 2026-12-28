@@ -1,0 +1,343 @@
+/* pagina completa de estancia — sobria y consistente con el tema */
+body { background: var(--bg-primary, #f3ede3); }
+.estancia-wrap { max-width: 860px; margin: 0 auto; padding: 26px 18px 0; }
+.estancia-volver { display: inline-block; margin-bottom: 16px; font-size: 0.88rem; font-weight: 600; color: var(--accent-primary, #7a5230); text-decoration: none; }
+.estancia-volver:hover { text-decoration: underline; }
+.estancia-cargando { color: var(--text-secondary, #8a7c68); font-size: 0.95rem; padding: 40px 0; text-align: center; }
+.est-visual { border-radius: 18px; overflow: hidden; position: relative; min-height: 260px; }
+.est-visual svg { width: 100%; height: auto; display: block; }
+.est-cabeza { margin: 18px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.est-titulo { font-family: var(--font-serif, serif); font-size: 2rem; margin: 8px 0 4px; color: var(--text-primary, #3d3429); }
+.est-ubicacion { color: var(--text-secondary, #8a7c68); font-size: 0.92rem; margin-bottom: 12px; }
+.est-desc { font-size: 0.98rem; line-height: 1.65; color: var(--text-primary, #3d3429); margin-bottom: 18px; }
+.est-seccion { background: var(--bg-surface, #fffdf9); border: 1px solid var(--border-subtle, #e5d9c8); border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
+.est-seccion h3 { margin: 0 0 12px; font-size: 1.02rem; color: var(--text-primary, #3d3429); }
+.est-telefono { display: flex; align-items: center; gap: 9px; padding: 13px 16px; margin: 12px 0; border-radius: 12px; background: var(--surface, #f6f0e7); border: 1px solid var(--border-subtle, #e5d9c8); color: var(--accent-primary, #7a5230); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.est-redes { display: flex; gap: 8px; margin: 12px 0; }
+.est-horario-tabla { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.est-horario-tabla td { padding: 7px 4px; border-bottom: 1px solid var(--border-subtle, #e5d9c8); color: var(--text-primary, #3d3429); }
+.est-horario-tabla td:last-child { text-align: right; color: var(--text-secondary, #8a7c68); }
+.est-dia-cerrado { color: #a33 !important; }
+.est-precio-caja { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 14px 0; }
+.est-precio-grande { font-size: 2.25rem; font-weight: 900; color: var(--accent-primary, #7a5230); }
+.est-precio-nota { font-size: 0.82rem; color: var(--text-secondary, #8a7c68); }
+.est-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.est-servicios { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 0; }
+.est-servicios li { padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; background: var(--surface, #f6f0e7); border: 1px solid var(--border-subtle, #e5d9c8); color: var(--text-primary, #3d3429); }
+.est-habitaciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; font-size: 0.88rem; }
+.est-habitacion-item { padding: 9px 12px; border-radius: 10px; background: var(--surface, #f6f0e7); border: 1px solid var(--border-subtle, #e5d9c8); color: var(--text-primary, #3d3429); }
+.est-error { text-align: center; padding: 60px 20px; color: var(--text-secondary, #8a7c68); }
+@media (max-width: 640px) {
+  .est-titulo { font-size: 1.55rem; }
+  .estancia-wrap { padding: 18px 12px 60px; }
+  .est-seccion { padding: 16px; }
+}
+
+
+/* ============ rediseno pagina web del comercio — iteracion 1 ============ */
+/* hero inmersivo — la foto a todo ancho con el nombre encima en degradado */
+.est-hero { position: relative; margin: 6px 2px 0; border-radius: 20px; overflow: hidden; }
+.est-hero .est-visual { line-height: 0; }
+.est-hero .est-visual svg { width: 100%; height: 340px; display: block; object-fit: cover; }
+.est-hero-tinta { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, rgba(20, 12, 4, 0.35) 88%, rgba(20, 12, 4, 0.5) 100%); pointer-events: none; }
+.est-hero-contenido { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 16px; }
+.est-hero-contenido .est-cabeza { margin-bottom: 6px; }
+.est-hero-contenido .attr-tag { background: rgba(255, 255, 255, 0.92); color: var(--accent-primary, #7a5230); font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+.est-hero-contenido .est-titulo { color: #fff; font-size: 1.9rem; line-height: 1.12; margin: 0 0 4px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); letter-spacing: -0.01em; }
+.est-hero-contenido .est-ubicacion { color: rgba(255, 255, 255, 0.92); font-size: 0.86rem; font-weight: 600; margin: 0; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+.est-hero .escudito-detalle { background: rgba(255,255,255,0.92); }
+
+/* el cuerpo — aire editorial y jerarquia de revista */
+.est-cuerpo { padding-top: 18px; }
+.est-direccion { font-size: 0.85rem; color: var(--text-secondary, #8a7c68); margin: 0 0 4px; font-weight: 600; }
+.est-desc { font-size: 1.02rem; line-height: 1.65; color: var(--text-primary, #3d3429); margin: 10px 0 4px; }
+.est-cuerpo .est-seccion { border: none; border-top: 1px solid rgba(160, 125, 58, 0.14); border-radius: 0; padding: 22px 2px 8px; margin-top: 14px; background: transparent; box-shadow: none; }
+.est-cuerpo .est-seccion h3 { font-size: 1.18rem; letter-spacing: -0.01em; margin: 0 0 12px; color: var(--accent-primary, #7a5230); position: relative; padding-bottom: 8px; }
+.est-cuerpo .est-seccion h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 2.5px; border-radius: 2px; background: linear-gradient(to right, var(--accent-secondary, #a07d3a), transparent); }
+
+/* la tarjeta de reserva elevada — el corazon comercial de la pagina */
+.est-cuerpo .est-seccion:has(#reservaCalendario) { background: var(--surface, #f6f0e7); border: 1px solid rgba(160, 125, 58, 0.2); border-radius: 18px; padding: 20px 16px; margin-top: 20px; }
+.est-cuerpo .est-seccion:has(#reservaCalendario) h3::after { display: none; }
+
+/* el footer propio del comercio — cierre de la pagina web */
+.est-footer { margin: 34px -16px -30px; padding: 26px 20px 30px; background: linear-gradient(160deg, #2c2418, #3d3125); color: rgba(255, 255, 255, 0.85); border-radius: 22px 22px 0 0; }
+.est-footer-comercio { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.est-footer-comercio strong { font-size: 1.15rem; color: #fff; letter-spacing: -0.01em; }
+.est-footer-comercio span { font-size: 0.83rem; opacity: 0.8; }
+.est-footer-tel { color: #25d366; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+.est-footer-tel:hover { text-decoration: underline; }
+.est-footer-plataforma { border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 12px; font-size: 0.74rem; opacity: 0.65; letter-spacing: 0.02em; }
+
+@media (max-width: 640px) {
+  .est-hero { margin: 4px 0 0; }
+  .est-hero-contenido .est-titulo { font-size: 1.55rem; }
+  .est-hero .est-visual svg, .est-hero .est-visual img { height: 290px !important; }
+  .est-footer { margin: 30px -12px -16px; }
+}
+
+/* sin espacio muerto — el footer del comercio es el final visual de la pagina */
+.estancia-wrap { padding-bottom: 30px !important; }
+#estanciaContenido { padding-bottom: 0; margin-bottom: 0; }
+
+
+/* ============ barra magic — neumorfismo de la tabla magica, paleta crema ============ */
+.magic-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; gap: 4px; z-index: 240; justify-content: space-between;
+  background: var(--page-bg, #f0e9db);
+  border-radius: 20px 20px 0 0; padding: 9px 26px calc(9px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -7px 18px rgba(122, 82, 48, 0.2);
+}
+.magic-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: none; border: 0; cursor: pointer; padding: 2px 7px;
+  color: #8a7c68; font-family: inherit; min-width: 54px;
+}
+.magic-rueda {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--page-bg, #f0e9db);
+  box-shadow: 4px 4px 9px rgba(122, 82, 48, 0.22), -3px -3px 8px rgba(255, 255, 255, 0.9);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.magic-icono { display: flex; }
+.magic-nombre { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.02em; }
+.magic-item.activo { color: var(--accent-primary, #7a5230); }
+.magic-item.activo .magic-rueda {
+  box-shadow: inset 3px 3px 7px rgba(122, 82, 48, 0.28), inset -3px -3px 6px rgba(255, 255, 255, 0.85);
+  color: var(--accent-primary, #7a5230);
+}
+.magic-item:active .magic-rueda { box-shadow: inset 3px 3px 7px rgba(122, 82, 48, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.85); }
+
+/* la barra convive con los flotantes de la derecha — el footer respira por encima */
+.est-footer { margin-bottom: 0 !important; border-radius: 22px 22px 0 0 !important; margin-left: -18px !important; margin-right: -18px !important; }
+.estancia-wrap { padding-bottom: 16px !important; }
+
+/* la seccion de contacto — pieza propia de la pagina */
+.est-contacto-sec .est-telefono { margin: 4px 0 0; }
+
+@media (max-width: 640px) {
+  .magic-item { min-width: 48px; padding: 2px 4px; }
+  .magic-nombre { font-size: 0.57rem; }
+}
+
+/* la rueda central — reservar es el corazon comercial: un toque mas grande
+   pero SIEMPRE dentro de la barra, centrada verticalmente como las demas */
+.magic-central .magic-rueda { width: 46px; height: 46px; box-shadow: 4px 5px 11px rgba(122, 82, 48, 0.3), -3px -3px 8px rgba(255, 255, 255, 0.9); }
+.magic-central .magic-icono svg { width: 22px; height: 22px; }
+
+/* botones fijos centrados verticalmente — nada sobresale de la barra jamas */
+.magic-bar { align-items: center; }
+.magic-item { justify-content: center; }
+
+
+/* la cita del anfitrión — la descripción como voz citada con su línea */
+.est-cita-linea { border: none; height: 1.5px; margin: 22px 0 0; background: linear-gradient(to right, transparent, rgba(160, 125, 58, 0.55) 25%, rgba(160, 125, 58, 0.55) 75%, transparent); }
+.est-cita { margin: 14px 6px 4px; padding: 4px 0 4px 18px; border-left: 3px solid rgba(160, 125, 58, 0.45); font-style: italic; font-size: 1.02rem; line-height: 1.65; color: var(--text-secondary, #6b5d4a); quotes: '\201C' '\201D'; }
+.est-cita::before { content: open-quote; font-size: 1.7rem; line-height: 0; vertical-align: -0.32em; margin-right: 3px; color: var(--accent-secondary, #a07d3a); font-weight: 800; }
+.est-cita::after { content: close-quote; font-size: 1.7rem; line-height: 0; vertical-align: -0.32em; margin-left: 3px; color: var(--accent-secondary, #a07d3a); font-weight: 800; }
+
+/* reportar — al final absoluto de la página, centrado, 25px antes de la barra magic */
+#reportarFinalWrap { margin-bottom: 25px; }
+#reportarFinalWrap hr:last-child { display: none; }
+
+/* fila de acciones del comercio en el footer — compartir y favoritos anclados al final */
+.est-footer-acciones { display: flex; gap: 12px; align-items: center; margin: 4px 0 14px; }
+.est-footer-acciones button { margin: 0; }
+
+/* anclaje final del footer — los espaciadores anti-chat no aplican en paginas de comercio
+   porque el chat no existe aqui y los botones viven dentro del footer mismo */
+body:has(.est-footer):has(.acciones-estancia) main,
+body:has(.est-footer) main.estancia-wrap,
+body:has(.est-footer) .estancia-detalle {
+  padding-bottom: 0 !important;
+}
+body:has(.est-footer)::after {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* los ultimos 8px — el margen por defecto del navegador tampoco separa el footer del borde */
+body:has(.est-footer) { margin-bottom: 0 !important; }
+
+/* horario en el footer — el muñequito de diadema acompaña la linea */
+.est-footer-horario {
+  display: flex; align-items: center; gap: 7px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+}
+.est-footer-horario svg { opacity: 0.9; }
+
+/* la frase de la tribu — centrada y con el corazon latiendo */
+.est-footer-plataforma {
+  text-align: center !important;
+}
+@keyframes latidoCorazon {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.28); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.22); }
+  56% { transform: scale(1); }
+}
+.est-footer-plataforma span {
+  display: inline-block;
+  animation: latidoCorazon 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* tarifa protagonista — centrada en vista movil */
+@media (max-width: 720px) {
+  .est-precio-caja { justify-content: center; text-align: center; width: 100%; }
+  .est-precio-nota { width: 100%; text-align: center; }
+}
+
+/* card de compartir — un tono mas oscuro que las demas, separada 25px del reportar */
+.est-compartir-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0 25px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(122, 82, 48, 0.14);
+  border: 1px solid rgba(122, 82, 48, 0.22);
+}
+.est-compartir-textos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.est-compartir-textos strong {
+  font-size: 0.95rem;
+  color: var(--text-primary, #3d3125);
+}
+.est-compartir-textos span {
+  font-size: 0.76rem;
+  color: var(--text-secondary, #8a7c68);
+}
+
+/* el buscador dentro de los detalles — fechas, huespedes y capacidad siempre visible */
+.res-buscador {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(160, 125, 58, 0.07);
+  border: 1px solid rgba(160, 125, 58, 0.2);
+}
+.res-busca-fechas { display: flex; gap: 10px; margin-bottom: 10px; }
+.res-busca-campo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary, #8a7c68);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.res-busca-campo input {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(160, 125, 58, 0.4);
+  background: var(--bg-card, #fff);
+  color: var(--text-primary, #2c2418);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.res-busca-huespedes { position: relative; }
+.res-busca-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(160, 125, 58, 0.4);
+  background: var(--bg-card, #fff);
+  color: var(--text-primary, #2c2418);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.res-busca-trigger svg:last-child { margin-left: auto; }
+.res-busca-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: var(--bg-card, #fff);
+  border: 1.5px solid rgba(160, 125, 58, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(44, 36, 24, 0.18);
+}
+.res-pop-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+}
+.res-pop-fila strong { font-size: 0.88rem; display: block; }
+.res-pop-fila span { font-size: 0.7rem; color: var(--text-secondary, #8a7c68); }
+.res-pop-controles { display: flex; align-items: center; gap: 10px; }
+.res-pop-controles button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(160, 125, 58, 0.5);
+  background: transparent;
+  color: var(--accent-primary, #7a5230);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.res-pop-controles b { min-width: 18px; text-align: center; font-size: 0.95rem; }
+.res-pop-listo {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent-primary, #7a5230);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.res-capacidad {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(74, 122, 61, 0.08);
+  border: 1px solid rgba(74, 122, 61, 0.22);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary, #2c2418);
+}
+.res-capacidad .res-cap-num { font-size: 1.05rem; font-weight: 900; }
+
+/* minimalista — texto plano sin tarjetas dentro de tarjetas (orden 2026-12-18) */
+.est-precio-caja { padding: 0; background: none; border: none; border-radius: 0; animation: none; flex-direction: row; align-items: baseline; justify-content: flex-start; text-align: left; margin: 4px 0 12px; width: auto; }
+.est-precio-grande { font-size: 1.9rem; }
+.est-precio-nino { font-size: 0.88rem; color: var(--text-secondary, #8a7c68); margin-left: 12px; font-weight: 600; }
+.est-telefono { background: none; border: none; border-radius: 0; padding: 4px 0; margin: 4px 0; font-size: 1.02rem; }
+.est-redes-bloque { background: none; border: none; border-radius: 0; padding: 0; margin: 6px 0 4px; box-shadow: none; }
+.est-redes-titulo { font-size: 0.72rem; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-secondary, #8a7c68); font-weight: 700; }
+.est-servicios { gap: 2px 0; }
+.est-servicios li { background: none; border: none; border-radius: 0; padding: 0; font-size: 0.88rem; }
+.est-servicios li:not(:last-child)::after { content: '·'; margin: 0 9px; color: var(--accent-secondary, #a07d3a); font-weight: 800; }
+.est-habitaciones { display: block; font-size: 0.9rem; line-height: 1.9; }
+.est-habitacion-item { background: none; border: none; border-radius: 0; padding: 0; display: inline; }
+.est-habitacion-item:not(:last-child)::after { content: '·'; margin: 0 9px; color: var(--accent-secondary, #a07d3a); font-weight: 800; }
+.est-cuerpo .est-seccion[data-magic="contacto"] .est-redes-bloque { border: none; }
+.btn-red-estancia { padding: 4px 10px; font-size: 0.8rem; }
+@media (max-width: 640px) {
+  .est-precio-caja { justify-content: flex-start; text-align: left; width: auto; }
+  .est-precio-grande { font-size: 1.65rem; }
+}

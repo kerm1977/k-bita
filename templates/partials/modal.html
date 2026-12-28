@@ -1,0 +1,87 @@
+  <!-- ========================================================================
+       DETAIL & DIRECT BOOKING MODAL
+       ======================================================================== -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Cerrar ventana">&times;</button>
+      <div id="modalVisual" class="modal-visual"></div>
+      <div class="modal-content">
+        <div class="card-meta-row">
+          <span id="modalCategory" class="attr-tag"></span>
+          <span id="modalLocation" class="card-location"></span>
+        </div>
+        <h2 id="modalTitle" class="card-title" style="font-size: 1.65rem; margin-top: 6px;"></h2>
+        <p id="modalDesc" class="card-desc"></p>
+
+        <a id="modalTelefono" class="modal-telefono" href="#" style="display:none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> <span id="modalTelefonoNum"></span></a>
+        <div id="modalRedes" class="modal-redes" style="display:none;"></div>
+        <div id="modalTags" class="card-tags"></div>
+
+        <div class="host-box">
+          <div class="host-info">
+            <div id="modalHostAvatar" class="host-avatar">CR</div>
+            <div>
+              <div id="modalHostName" style="font-weight: 700; font-size: 0.92rem;"></div>
+              <div id="modalHostBadge" style="font-size: 0.76rem; color: var(--accent-secondary); font-weight: 600;"></div>
+            </div>
+          </div>
+          <div id="modalHostResponse" style="font-size: 0.76rem; color: var(--text-secondary);"></div>
+        </div>
+
+        <div class="breakdown-box">
+          <div class="breakdown-line">
+            <span id="breakdownRateLabel">Tarifa base</span>
+            <span id="breakdownRateVal"></span>
+          </div>
+          <div class="breakdown-line">
+            <span>Comisión de plataforma TicoStay</span>
+            <span style="color: var(--accent-secondary); font-weight: 700;">₡0 (0% Comisión)</span>
+          </div>
+          <div class="breakdown-line">
+            <span>Método de pago aceptado</span>
+            <span>SINPE Móvil / Efectivo / Transferencia</span>
+          </div>
+          <div class="breakdown-line total">
+            <span id="breakdownTotalLabel">Total estimado</span>
+            <span id="breakdownTotalVal"></span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="modalWhatsappBtn" class="btn-whatsapp" type="button">
+            <span>Contactar por WhatsApp Directo</span>
+          </button>
+          <button id="modalReserveBtn" class="btn-reserve" type="button">
+            <span>Reservar sin Comisión</span>
+          </button>
+        </div>
+
+        <div id="modalFeedback" class="modal-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+<!-- Modal de Cantones por Provincia -->
+<div id="cantonModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Elegir cantón">
+  <div class="modal-card" style="max-width: 480px;">
+    <button id="closeCantonBtn" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+    <div class="modal-content" style="padding: 28px;">
+      <span class="attr-tag" id="cantonProvinciaTitulo">Provincia</span>
+      <h2 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 10px 0 4px;">Elegí el cantón</h2>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">Las estancias de abajo se filtran a la zona que elijas.</p>
+      <div id="cantonLista" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 320px; overflow-y: auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Provincias — selector tematico en dos niveles -->
+<div id="provinciaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Elegir provincia">
+  <div class="modal-card modal-provincias">
+    <button id="closeProvinciaBtn" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+    <div class="modal-content" style="padding: 26px;">
+      <h2 class="provincia-modal-titulo">¿A qué rincón de Costa Rica?</h2>
+      <p class="provincia-modal-nota">Elegí la provincia y después el cantón — las estancias y el mapa se filtran solas.</p>
+      <div id="provinciaLista" class="provincia-lista"></div>
+    </div>
+  </div>
+</div>

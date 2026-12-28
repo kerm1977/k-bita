@@ -1,0 +1,120 @@
+  <!-- ========================================================================
+       EDITORIAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-marca">
+        <div class="footer-titulo"><img src="/static/logo_kabita_blanco.png" alt="Kábita" style="height:34px;width:auto;display:inline-block;vertical-align:middle;"></div>
+        <div class="footer-sub"><svg class="bandera-cr" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="3.33" y="0" fill="#002B7F"/><rect width="30" height="3.33" y="3.33" fill="#fff"/><rect width="30" height="6.67" y="6.66" fill="#CE1126"/><rect width="30" height="3.33" y="13.33" fill="#fff"/><rect width="30" height="3.34" y="16.66" fill="#002B7F"/></svg> Costa Rica <svg class="bandera-cr" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="3.33" y="0" fill="#002B7F"/><rect width="30" height="3.33" y="3.33" fill="#fff"/><rect width="30" height="6.67" y="6.66" fill="#CE1126"/><rect width="30" height="3.33" y="13.33" fill="#fff"/><rect width="30" height="3.34" y="16.66" fill="#002B7F"/></svg></div>
+        <p class="footer-nota">Plataforma para anfitriones nacionales.</p>
+      </div>
+      <div class="footer-columna">
+        <span class="footer-columna-titulo">Nuestro manifiesto</span>
+        <div class="footer-pastillas">
+          <span class="footer-pastilla">Sin inteligencia artificial</span>
+          <span class="footer-pastilla">Sin bots</span>
+          <span class="footer-pastilla">Independiente y open source</span>
+        </div>
+      </div>
+      <div class="footer-columna">
+        <span class="footer-columna-titulo">Compromiso</span>
+        <ul class="footer-lista">
+          <li>Inclusión Ley 7600</li>
+          <li>Verificación Cédula / DIMEX / Pasaporte</li>
+          <li>Pago directo sin intermediarios</li>
+        </ul>
+      </div>
+      <div class="footer-columna footer-instala">
+        <span class="footer-columna-titulo">Instalá mi aplicación</span>
+        <button type="button" id="btnInstalarAndroid" class="footer-btn-instalar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Instalá mi aplicación en Android
+        </button>
+        <button type="button" id="btnInstalarIphone" class="footer-btn-iphone">¿Tenés iPhone? Mirá cómo instalarla</button>
+      </div>
+    </div>
+    <div class="footer-tribu">Hecho con <span class="corazon-latiente" aria-label="amor">&#10084;</span> amor por la Tribu de los Libres</div>
+    <div id="footerRegistradas" class="footer-registradas"></div>
+
+  <script>
+  (function () {
+    window._pwaPromptInstalar = null;
+    // instalacion directa y sin pasos: si la app ya esta instalada el boton desaparece
+    // para siempre — por el modo standalone y por la marca local (orden 2026-12-21)
+    function ocultarBloqueInstalar() {
+      var bloque = document.querySelector('.footer-instala');
+      if (bloque) bloque.style.display = 'none';
+    }
+    function yaInstalada() {
+      try {
+        if (localStorage.getItem('kabita_instalada') === '1') return true;
+      } catch (e0) {}
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window._pwaPromptInstalar = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      try { localStorage.setItem('kabita_instalada', '1'); } catch (e1) {}
+      window._pwaPromptInstalar = null;
+      ocultarBloqueInstalar();
+    });
+    if (yaInstalada()) ocultarBloqueInstalar();
+    function modalInstalar(titulo, pasos) {
+      var viejo = document.getElementById('modalInstalar');
+      if (viejo) viejo.remove();
+      var capa = document.createElement('div');
+      capa.id = 'modalInstalar';
+      capa.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(20,14,8,0.6);display:flex;align-items:center;justify-content:center;padding:20px;';
+      capa.innerHTML = '<div style="background:#fffdf8;border-radius:16px;max-width:400px;width:100%;padding:24px 22px;box-shadow:0 18px 50px rgba(0,0,0,0.35);text-align:left;border:1.5px solid rgba(160,125,58,0.35);">'
+        + '<h3 style="margin:0 0 12px;color:#6b5320;font-size:1.05rem;">' + titulo + '</h3>'
+        + pasos
+        + '<button type="button" id="btnCerrarInstalar" style="margin-top:16px;width:100%;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,#a07d3a,#d4af37);color:#fff;font-weight:800;cursor:pointer;font-family:inherit;">Entendido</button>'
+        + '</div>';
+      document.body.appendChild(capa);
+      capa.addEventListener('click', function (ev) { if (ev.target === capa) capa.remove(); });
+      document.getElementById('btnCerrarInstalar').addEventListener('click', function () { capa.remove(); });
+    }
+    function paso(n, txt) {
+      return '<p style="margin:0 0 9px;font-size:0.9rem;color:#5c5142;line-height:1.5;"><strong style="color:#a07d3a;">' + n + '.</strong> ' + txt + '</p>';
+    }
+    document.addEventListener('click', function (ev) {
+      var btnA = ev.target.closest('#btnInstalarAndroid');
+      if (btnA) {
+        if (yaInstalada()) { ocultarBloqueInstalar(); return; }
+        if (window._pwaPromptInstalar) {
+          // directo y sin pasos — el dialogo nativo de instalacion sale de una vez
+          window._pwaPromptInstalar.prompt();
+          window._pwaPromptInstalar.userChoice.then(function (eleccion) {
+            if (eleccion && eleccion.outcome === 'accepted') {
+              try { localStorage.setItem('kabita_instalada', '1'); } catch (e2) {}
+              ocultarBloqueInstalar();
+            }
+            window._pwaPromptInstalar = null;
+          });
+        } else {
+          modalInstalar('Instalá Kábita en Android',
+            paso(1, 'Abrí <strong>kabita.fly.dev</strong> en <strong>Google Chrome</strong>.')
+            + paso(2, 'Tocá el menú de los <strong>tres puntitos</strong> arriba a la derecha.')
+            + paso(3, 'Elegí <strong>«Instalar app»</strong> o <strong>«Añadir a pantalla principal»</strong>.')
+            + paso(4, 'Confirmá con <strong>Instalar</strong> — el ícono de Kábita aparece en tu pantalla como cualquier app.'));
+        }
+        return;
+      }
+      if (ev.target.closest('#btnInstalarIphone')) {
+        modalInstalar('Instalá Kábita en iPhone',
+          paso(1, 'En iPhone las apps web se instalan únicamente desde <strong>Safari</strong> — abrí <strong>kabita.fly.dev</strong> ahí.')
+          + paso(2, 'Tocá el botón de <strong>compartir</strong> — el cuadradito con la flecha hacia arriba, en la barra de abajo.')
+          + paso(3, 'Bajá en la lista y elegí <strong>«Agregar a pantalla de inicio»</strong>.')
+          + paso(4, 'Tocá <strong>Agregar</strong> — el ícono de Kábita queda en tu pantalla y abre a pantalla completa, como una app nativa.'));
+      }
+    });
+  })();
+  </script>
+
+  </footer>
+
+  <!-- ========================================================================
+       SELF-CONTAINED APPLICATION LOGIC
+       ======================================================================== -->
